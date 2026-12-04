@@ -1,0 +1,6 @@
+Python AST: 23 files passed
+Bash syntax: 5 files passed
+Unittest: 48 tests passed (28 new, 20 existing)
+Network/paid-model/physical-experiment calls: none
+Baseline test input: local pinned upstream Online Boutique release manifest
+SHA256: ae3c20181c051048e6a5cae51fa530681affa4043ba60ae95d4f39e1262f2744

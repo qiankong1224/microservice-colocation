@@ -1,0 +1,56 @@
+test_bound_rejected_before_network_access (test_ax_experiments.NetemTests.test_bound_rejected_before_network_access) ... ok
+test_child_timeout_terminates_group_and_restores_network (test_ax_experiments.NetemTests.test_child_timeout_terminates_group_and_restores_network) ... ok
+test_legacy_on_off_cannot_change_network (test_ax_experiments.NetemTests.test_legacy_on_off_cannot_change_network) ... ok
+test_second_host_failure_restores_both_attempted_hosts (test_ax_experiments.NetemTests.test_second_host_failure_restores_both_attempted_hosts) ... ok
+test_incomplete_result_is_saved_as_failed (test_ax_experiments.OrchestrationTests.test_incomplete_result_is_saved_as_failed) ... ok
+test_layout_mismatch_never_starts_measurement (test_ax_experiments.OrchestrationTests.test_layout_mismatch_never_starts_measurement) ... ok
+test_success_persists_a_QC_eligible_result (test_ax_experiments.OrchestrationTests.test_success_persists_a_QC_eligible_result) ... ok
+test_exclusive_pool_ack_required (test_ax_experiments.OwnershipTests.test_exclusive_pool_ack_required) ... ok
+test_foreign_tasks_block_before_first_pool_mutation (test_ax_experiments.OwnershipTests.test_foreign_tasks_block_before_first_pool_mutation) ... ok
+test_layout_parser_and_pool_counts (test_ax_experiments.OwnershipTests.test_layout_parser_and_pool_counts) ... ok
+test_new_foreign_task_blocks_resize_and_keeps_recovery_lock (test_ax_experiments.OwnershipTests.test_new_foreign_task_blocks_resize_and_keeps_recovery_lock) ... ok
+test_partial_pool_patch_failure_restores_both_pools (test_ax_experiments.OwnershipTests.test_partial_pool_patch_failure_restores_both_pools) ... ok
+test_tasks_owned_and_pools_restored_after_failure (test_ax_experiments.OwnershipTests.test_tasks_owned_and_pools_restored_after_failure) ... ok
+test_upload_credential_uses_stdin_never_argv (test_ax_experiments.OwnershipTests.test_upload_credential_uses_stdin_never_argv) ... ok
+test_agent_real_missing_key_fails_before_model_or_http (test_ax_experiments.QualityTests.test_agent_real_missing_key_fails_before_model_or_http) ... ok
+test_incomplete_and_wrong_mode_fail (test_ax_experiments.QualityTests.test_incomplete_and_wrong_mode_fail) ... ok
+test_pipeline_golden_revenue_without_AX (test_ax_experiments.QualityTests.test_pipeline_golden_revenue_without_AX) ... ok
+test_real_missing_key_never_calls_cluster_or_mock (test_ax_experiments.QualityTests.test_real_missing_key_never_calls_cluster_or_mock) ... ok
+test_responder_finishes_exact_rounds_without_extra_timeout_poll (test_ax_experiments.QualityTests.test_responder_finishes_exact_rounds_without_extra_timeout_poll) ... ok
+test_unready_pod_never_proves_placement (test_ax_experiments.QualityTests.test_unready_pod_never_proves_placement) ... ok
+test_degenerate_variance_is_not_claimed_significant (test_ax_experiments.StatisticsTests.test_degenerate_variance_is_not_claimed_significant) ... ok
+test_different_rounds_not_pooled (test_ax_experiments.StatisticsTests.test_different_rounds_not_pooled) ... ok
+test_explicit_exclusion_has_all_eligible_sensitivity (test_ax_experiments.StatisticsTests.test_explicit_exclusion_has_all_eligible_sensitivity) ... ok
+test_fast_run_is_retained_and_singleton_is_supported (test_ax_experiments.StatisticsTests.test_fast_run_is_retained_and_singleton_is_supported) ... ok
+test_invalid_run_excluded_consistently_from_mean_and_difference (test_ax_experiments.StatisticsTests.test_invalid_run_excluded_consistently_from_mean_and_difference) ... ok
+test_legacy_is_opt_in_and_never_inferential (test_ax_experiments.StatisticsTests.test_legacy_is_opt_in_and_never_inferential) ... ok
+test_unknown_valid_and_failed_cleanup_are_rejected (test_ax_experiments.StatisticsTests.test_unknown_valid_and_failed_cleanup_are_rejected) ... ok
+test_welch_matches_closed_form_df_two_reference (test_ax_experiments.StatisticsTests.test_welch_matches_closed_form_df_two_reference) ... ok
+test_base_image_requires_live_matching_runner (test_ax_verification.AXVerificationTests.test_base_image_requires_live_matching_runner) ... ok
+test_default_image_is_preserved (test_ax_verification.AXVerificationTests.test_default_image_is_preserved) ... ok
+test_unpinned_base_image_rejected (test_ax_verification.AXVerificationTests.test_unpinned_base_image_rejected) ... ok
+test_analysis_excludes_health_checks_but_keeps_legacy_experiments (test_cloudlab.CloudLabTests.test_analysis_excludes_health_checks_but_keeps_legacy_experiments) ... /tmp/colocation-pr1-review-xBTBL2/cloudlab/online-boutique/analyze.py:22: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpvfh3yj8g/old-experiment/summary.csv' mode='r' encoding='UTF-8'>
+  for r in csv.DictReader(path.open()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cni_both_downloads_fail_without_applying (test_cloudlab.CloudLabTests.test_cni_both_downloads_fail_without_applying) ... ok
+test_cni_download_fallback_preserves_pinned_url_and_private_iface (test_cloudlab.CloudLabTests.test_cni_download_fallback_preserves_pinned_url_and_private_iface) ... ok
+test_netem_restore_only_owned_handle (test_cloudlab.CloudLabTests.test_netem_restore_only_owned_handle) ... ok
+test_policy_has_no_cni_installer_or_router (test_cloudlab.CloudLabTests.test_policy_has_no_cni_installer_or_router) ... ok
+test_probe_namespace_accepts_tempfile_underscores (test_cloudlab.CloudLabTests.test_probe_namespace_accepts_tempfile_underscores) ... ok
+test_public_ip_rejected (test_cloudlab.CloudLabTests.test_public_ip_rejected) ... ok
+test_remote_scripts_parse (test_cloudlab.CloudLabTests.test_remote_scripts_parse) ... ok
+test_resource_units (test_cloudlab.CloudLabTests.test_resource_units) ... ok
+test_two_worker_layouts (test_cloudlab.CloudLabTests.test_two_worker_layouts) ... ok
+test_verify_duplicate_fails (test_cloudlab.CloudLabTests.test_verify_duplicate_fails) ... ok
+test_verify_missing_fails (test_cloudlab.CloudLabTests.test_verify_missing_fails) ... ok
+test_verify_ready (test_cloudlab.CloudLabTests.test_verify_ready) ... ok
+test_verify_terminating_fails (test_cloudlab.CloudLabTests.test_verify_terminating_fails) ... ok
+test_verify_unready_fails (test_cloudlab.CloudLabTests.test_verify_unready_fails) ... ok
+test_verify_wrong_node_fails (test_cloudlab.CloudLabTests.test_verify_wrong_node_fails) ... ok
+test_workloads_preserved (test_cloudlab.CloudLabTests.test_workloads_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.277s
+
+OK

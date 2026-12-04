@@ -1,5 +1,7 @@
 # AX on CloudLab
 
+> 2026-12-04 更新：[PR #1 审查修复、当前入口与历史结果订正](../docs/pr1-review-20261204.md)。新增代码经离线回归，尚未实机验收；下文有日期的状态仍是当时快照。
+
 项目身份：用户已明确确认 https://github.com/google/ax 。最初仓库无 Agent Executor 引用，现已无需继续猜测其他候选。Task 7 的完整分析多 Agent 系统与 Task 8 放置优化不在本次范围。
 
 依赖与架构：AX CLI → ax-server gRPC/healthz → PostgreSQL + Agent Substrate；Substrate 管理 Actor、WorkerPool、gVisor 沙箱、网络代理与快照。AX Task 是 AX API 资源，不是 Kubernetes CRD，不可直接用 kubectl apply Task。AX 并不自行把普通 Pod 多开副本当作 Agent 集群。
