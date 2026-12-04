@@ -10,15 +10,17 @@ import argparse
 import json
 import subprocess
 import time
+import uuid
+from pathlib import Path
 
 KC = ["kubectl", "--kubeconfig=/etc/kubernetes/admin.conf"]
 IMG = ("docker.io/library/python:3.12-slim@sha256:"
        "5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016")
 PORTS = {"a": 9200, "b": 9201, "c": 9202}
-NS = "coloc-exp"
+NS = None  # selected only by main, never a shared fixed namespace
 
 
-def k(*args, timeout=120, check=False):
+def k(*args, timeout=120, check=True):
     p = subprocess.run(KC + list(args), capture_output=True, text=True, timeout=timeout)
     if check and p.returncode != 0:
         raise SystemExit("kubectl %s failed: %s %s" % (" ".join(args), p.stdout, p.stderr))
@@ -39,7 +41,7 @@ def configmap(agent_src):
             "data": {"agent.py": open(agent_src).read()}}
 
 
-def pod(role, node):
+def pod(role, node, llm_ms=25):
     nxt = {"a": "http://agent-b:9201", "b": "http://agent-c:9202", "c": ""}
     return {
         "apiVersion": "v1", "kind": "Pod",
@@ -54,7 +56,7 @@ def pod(role, node):
                 "command": ["python3", "/code/agent.py",
                             "--role", role, "--port", str(PORTS[role]),
                             "--next", nxt[role],
-                            "--llm-ms", "25", "--rounds", "60", "--payload-kb", "32"],
+                            "--llm-ms", str(llm_ms), "--rounds", "60", "--payload-kb", "32"],
                 "ports": [{"containerPort": PORTS[role]}],
                 "resources": {"requests": {"cpu": "500m", "memory": "256Mi"}},
                 "volumeMounts": [{"name": "code", "mountPath": "/code"}],
@@ -74,17 +76,28 @@ def service(role):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--layout", choices=["same", "split"], required=True)
-    ap.add_argument("--reps", type=int, default=3)
-    ap.add_argument("--rounds", type=int, default=200)
+    ap.add_argument("--reps", type=int, default=1)
+    ap.add_argument("--rounds", type=int, default=2)
     ap.add_argument("--llm-ms", type=int, default=25)
     ap.add_argument("--payload-kb", type=int, default=32)
-    ap.add_argument("--agent-src", default="/tmp/agent.py")
+    ap.add_argument("--agent-src", default=str(Path(__file__).with_name("agent.py")))
+    ap.add_argument("--context", required=True)
     ap.add_argument("--keep", action="store_true")
     ap.add_argument("--out", default="/tmp/pods-result.json")
     args = ap.parse_args()
 
-    k("create", "namespace", NS, check=False)
-    k("label", "namespace", NS, "cloudlab-owner=colocation", "--overwrite")
+    global NS, KC
+    NS = "coloc-pods-" + uuid.uuid4().hex[:12]
+    KC += ["--context", args.context]
+    k("create", "namespace", NS)
+    try:
+        experiment(args)
+    finally:
+        if not args.keep:
+            k("delete", "namespace", NS, "--wait=false")
+
+
+def experiment(args):
 
     nodes = {"a": "node1", "b": "node1",
              "c": "node1" if args.layout == "same" else "node2"}
@@ -95,11 +108,15 @@ def main():
     results = []
     for rep in range(args.reps):
         k("delete", "pod", "agent-a", "agent-b", "agent-c", "-n", NS,
-          "--ignore-not-found", "--grace-period=0", "--force")
+          "--ignore-not-found")
         for role in ("a", "b", "c"):
-            apply(pod(role, nodes[role]))
+            apply(pod(role, nodes[role], args.llm_ms))
         k("wait", "--for=condition=Ready", "pod", "agent-a", "agent-b", "agent-c",
           "-n", NS, "--timeout=180s", check=True)
+        actual = json.loads(k("get", "pods", "-n", NS, "-o", "json"))["items"]
+        actual_nodes = {p["metadata"]["name"].removeprefix("agent-"): p["spec"]["nodeName"] for p in actual}
+        if actual_nodes != nodes:
+            raise RuntimeError("Pod placement differs from requested layout")
         time.sleep(2)
         trigger = ("import json,urllib.request;d=json.dumps({'rounds':%d,'payload_kb':%d}).encode();"
                    "r=urllib.request.Request('http://127.0.0.1:%d/start',data=d,"
@@ -113,7 +130,7 @@ def main():
         if line:
             rec.update(json.loads(line[-1]))
         else:
-            rec["error"] = out[-300:]
+            raise RuntimeError("Missing Pod agent result")
         print("RESULT", json.dumps(rec), flush=True)
         results.append(rec)
 
@@ -121,7 +138,7 @@ def main():
         json.dump(results, f, indent=2)
     if not args.keep:
         k("delete", "pod", "agent-a", "agent-b", "agent-c", "-n", NS,
-          "--ignore-not-found", "--grace-period=0", "--force")
+          "--ignore-not-found")
     print("WROTE", args.out)
 
 

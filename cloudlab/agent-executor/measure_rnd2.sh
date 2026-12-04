@@ -1,21 +1,15 @@
-#!/bin/bash
-# C stage: netem 10ms already applied from the control host (node1/node2).
-# 6 local + 6 split in RANDOM order, 20 rounds each, placement asserted per round.
-set -u
-cd /tmp/agentx
-OUT=/tmp/coloc3
-mkdir -p "$OUT"
-
-echo "=== deploy $(date +%H:%M:%S)"
-sudo -n python3 run_ax.py --layout local --rounds 2 --outdir /tmp/warm >/dev/null 2>&1
-echo "=== start $(date +%H:%M:%S)"
-
+#!/usr/bin/env bash
+# Deliberate repeated mock batch. Baseline only unless wrapped by calibrated netem.
+set -euo pipefail
+HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+if [[ "${1:-}" != --run-batch ]]; then
+  echo 'Usage: measure_rnd2.sh --run-batch --context CONTEXT --exclusive-pools --outdir DIR' >&2
+  echo '12 runs x 20 rounds. Review experiment plan first; never wrap a long batch in a 15-minute netem lease.' >&2
+  exit 2
+fi
+shift
 ORDER=$(python3 -c "import random; xs=['local']*6+['split']*6; random.Random(1203).shuffle(xs); print(' '.join(xs))")
-echo "ORDER $ORDER"
-
-for L in $ORDER; do
-  echo "=== $L $(date +%H:%M:%S)"
-  sudo -n timeout 600 python3 run_ax.py --layout "$L" --rounds 20 --outdir "$OUT" --skip-deploy 2>&1 | tail -3
+printf 'ORDER %s\n' "$ORDER"
+for layout in $ORDER; do
+  timeout --signal=TERM --kill-after=60s 600s python3 "$HERE/run_ax.py" "$@" --layout "$layout" --rounds 20
 done
-
-echo DONE $(date +%H:%M:%S)

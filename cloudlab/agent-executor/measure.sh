@@ -1,11 +1,8 @@
-#!/bin/bash
-set -u
-cd /tmp/agentx
-python3 run_ax.py --layout local --rounds 50 --outdir /tmp/coloc >/dev/null 2>&1
-for i in 1 2 3; do
-  for L in local split; do
-    echo "=== rep $i $L $(date +%H:%M:%S) ==="
-    python3 run_ax.py --layout "$L" --rounds 50 --outdir /tmp/coloc --skip-deploy
-  done
+#!/usr/bin/env bash
+# Small baseline smoke pair. Extra arguments are explicit context/coordination/output.
+set -euo pipefail
+HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+if (( $# == 0 )); then echo 'Usage: measure.sh --context CONTEXT --exclusive-pools --outdir DIR' >&2; exit 2; fi
+for layout in local split; do
+  timeout --signal=TERM --kill-after=60s 600s python3 "$HERE/run_ax.py" "$@" --layout "$layout" --rounds 2
 done
-echo "=== done $(date +%H:%M:%S) ==="

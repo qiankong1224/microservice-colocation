@@ -1,5 +1,7 @@
 # Agent Executor 内的 agent co-location 测量（2026-12-02 夜）
 
+> 2026-12-04 审查订正：本页保留历史现场记录与旧命令，不是当前运行手册。复现入口、数据限制及结论以 [PR #1 审查修复](pr1-review-20261204.md) 为准；不得按旧命令清空共享任务/worker或直接开启 netem。
+
 目标：在 Agent Executor（AX）里真实运行多个 agent，测量「agent 同节点 vs 跨节点」对端到端
 完成时间的影响，作为第二阶段任务 7、任务 8 的证据。
 
@@ -22,7 +24,7 @@
 ```
         ┌──────────── node1 ────────────┐        ┌──── node2 ────┐
         │  ax-worker (sandbox)          │        │ ax-worker     │
-        │   └─ coloc-a: 三角色驱动       │        │  └─ coloc-b   │
+        │   └─ coloc-a: analysis驱动       │        │  └─ coloc-b   │
         └───────────┬───────────────────┘        └───────┬───────┘
                     │  长轮询                            │
                     ▼                                    ▼
@@ -31,8 +33,7 @@
 
 - `relay.py`：`/send`、`/poll`（长轮询）、`/stats`、`/reset`。沙箱没有入站端口，
   由 relay 沿 agent 自己建立的那条连接把消息推回去。
-- `agent_llm.py`：三角色（SQL → 分析 → 报告）prompt 循环，模型是固定 25 ms 的 mock，
-  驱动角色发起 N 轮，每轮交 32 KB 数据给下一个角色并等回复。
+- `agent_llm.py`：analysis/report两个角色的prompt循环，模型为固定25ms的mock；消息为短文本（例如`analysis total=160`），不是32KB。三角色32KB属于普通Pod实验。
 - `run_ax.py`：部署 relay 与 Gateway、按布局增删 WorkerPool、建 Task、推脚本、跑一轮存 JSON。
 
 ## 3. 实验设计
@@ -40,7 +41,7 @@
 | 项 | local | split |
 | --- | --- | --- |
 | `ax-workers`(node1) / `cloudlab-node2`(node2) 副本 | 2 / 0 | 1 / 1 |
-| 每轮消息 | 32 KB | 32 KB |
+| 每轮消息 | 短文本 | 短文本 |
 | 模型延迟 | mock 25 ms | mock 25 ms |
 | 轮数 | 50 | 50 |
 
@@ -100,9 +101,9 @@ python3 analyze_coloc.py '/tmp/coloc/*.json'
 
 原始数据：`cloudlab/results/ax-coloc-20261202/`（13 个 JSON + 运行日志）。
 
-## 10. netem 阶梯：收益随注入延迟单调增长
+## 10. 历史 netem 条件汇总（混合轮数，不能推断单调规律）
 
-同一套代码、同一套测量脚本，只改注入延迟（`tc qdisc ... netem delay`，node1 与 node2 同时施加），20 轮/次：
+历史表混合50轮与20轮条件，存在重复次数标注不一致，不能直接比较总耗时或推断线性规律。旧netem值是出口单向延迟，不能直接当附加RTT；具体证据和限制见页首订正。
 
 | 注入延迟 | local（同节点） | split（跨节点） | 差值 | 判定 |
 |---|---|---|---|---|

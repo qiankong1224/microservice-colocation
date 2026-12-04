@@ -1,0 +1,43 @@
+{
+  "scope": "Historical arithmetic/sensitivity audit only; not new experiments or validated causal inference",
+  "source_repository": "https://github.com/accel-accel/srtp-cloudlab-20261129-",
+  "source_commit": "e0aefa31d5d07651bc9de5b6e5a1cd867b177b6a",
+  "input_hashes": {
+    "local-1796298899.json": "e4efe206044cbe55f50b56f10ede4ddf24bcce996ff57a1249e3907efdcf13aa",
+    "local-1796298994.json": "76fa6494f5514dc6f9b1c5f523f570352304e81a0bb1522becd1bb406638868e",
+    "local-1796299564.json": "45cf743297d313756523ea5fe05834e3b2baf7e896d122b9a350c28767749b2d",
+    "local-1796299658.json": "d9ab9d5ee4cb762de2401cec6b9f28482d18833aed7a9c6a421a88dba8ae576b",
+    "local-1796299752.json": "e1d260c0c3ef85ccdd04d45210f8c961c97bcbc2d5bc60a6eea164d98cef8281",
+    "local-1796299846.json": "0bff2608e963a16a132c996f31e6df1e88eba6375dd9b04e0739903e88d4d553",
+    "split-1796298620.json": "4fc1841299103e9126fed3c01706e6b2609b60df57e5c89331a2515fec9bdef1",
+    "split-1796298802.json": "3ac608eca9c2c4fa8362b9583b44bba4f5fedd56611d1295117480768cc4084e",
+    "split-1796299092.json": "72ec5ec30da9888132688f1d6b7c8b2d68713cdafb47eeb3ad7fd6e246636d11",
+    "split-1796299186.json": "2c49adf0158a3a1a77e214eb21a3ad239f7a40309c69b28206f0b8a2381185f7",
+    "split-1796299281.json": "4bbee47b26459eeb11dacb2f431d7d1db8ef007f1b79f27aff069bc45cab35a1",
+    "split-1796299375.json": "13d45dbd41a6ade8b4e34b1d08bbfa257b2bfac5c9b0472d4aef29a4001603ec",
+    "split-1796299470.json": "f5a7d644f3dc1aee8e40c841f8206cb9512d5e5cab226211d7f79b591e5223f3",
+    "split-1796300028.json": "d3e85ae9b391d841f2a0cd737ebbd661e6aea335c12a1944e8fcd68a00570cb5",
+    "split-1796300122.json": "8af91d4281151ffe8a5e5dc82f76c9d723382cedb37473f0a090f572e201e56d",
+    "split-1796300217.json": "9fbddc092c603c7190688b333bb308ee0bad56599e66df48f58d927aaf8e96f0"
+  },
+  "all_records": {
+    "local_n": 6,
+    "local_mean_ms": 8271.816666666668,
+    "split_n": 10,
+    "split_mean_ms": 8202.82,
+    "split_minus_local_ms": -68.9966666666678,
+    "relative_to_local_percent": -0.8341174550532164,
+    "exploratory_welch_t": -0.16387271746097484,
+    "exploratory_welch_p": 0.8733968795821214
+  },
+  "historical_conditional_exclusion_4478_3": {
+    "local_n": 6,
+    "local_mean_ms": 8271.816666666668,
+    "split_n": 9,
+    "split_mean_ms": 8616.655555555555,
+    "split_minus_local_ms": 344.8388888888876,
+    "relative_to_local_percent": 4.168841051307402,
+    "exploratory_welch_t": 4.07335331917422,
+    "exploratory_welch_p": 0.0017465862483729876
+  }
+}

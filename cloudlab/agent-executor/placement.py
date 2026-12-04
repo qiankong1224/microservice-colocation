@@ -33,6 +33,8 @@ def worker_map():
             continue
         ready = any(c["type"] == "Ready" and c["status"] == "True"
                     for c in p["status"].get("conditions", []))
+        if not ready:
+            continue
         out[ip] = {"pod": p["metadata"]["name"],
                    "node": p["spec"].get("nodeName"),
                    "ready": ready}

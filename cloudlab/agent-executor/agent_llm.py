@@ -1,13 +1,13 @@
 """Prompt-driven agent loop that runs inside an AX sandbox.
 
-With DEEPSEEK_API_KEY in the environment the agent really calls the model and
-acts on what it says; without it the model is a fixed-latency stand-in so that
-co-location can be measured with the model delay held constant.
+The explicit --real switch requires a credential and calls the model.
+The default is a fixed-latency stand-in, even if a credential is available.
 """
 import argparse
 import json
 import os
 import socket
+from pathlib import Path
 import time
 import urllib.parse
 import urllib.request
@@ -34,11 +34,11 @@ SYSTEM_PROMPTS = {
 def _load_key():
     key = os.environ.get("DEEPSEEK_API_KEY", "")
     if not key and os.path.exists("/tmp/dk"):
-        key = open("/tmp/dk").read().strip()
+        key = Path("/tmp/dk").read_text().strip()
     return key
 
 
-KEY = _load_key()
+KEY = ""  # loaded only when --real is explicitly selected
 
 
 def http_get(url, timeout):
@@ -83,33 +83,43 @@ def model_step(role, prompt):
         step = json.loads(text[text.index("{"):text.rindex("}") + 1])
     except Exception:
         step = {"tool": "finish", "msg": text[:200]}
+    if step.get("tool") != "send_message" or not isinstance(step.get("msg"), str) or not step["msg"]:
+        raise ValueError("Model returned an invalid send_message action")
     step["_usage"] = usage
     step["_model_text"] = text[:400]
     return step
 
 
 def main():
+    global KEY, MODEL
     ap = argparse.ArgumentParser()
-    ap.add_argument("--role", required=True)
+    ap.add_argument("--role", required=True, choices=tuple(SYSTEM_PROMPTS))
     ap.add_argument("--name", required=True)
     ap.add_argument("--peer", default="")
     ap.add_argument("--relay", required=True)
     ap.add_argument("--rounds", type=int, default=50)
     ap.add_argument("--latency-ms", type=float, default=25.0)
     ap.add_argument("--real", action="store_true")
+    ap.add_argument("--model", default=MODEL)
     ap.add_argument("--start", action="store_true")
     ap.add_argument("--out", default="/tmp/result.json")
     a = ap.parse_args()
 
-    use_model = bool(a.real and KEY)
+    if a.rounds < 1 or a.latency_ms < 0:
+        ap.error("rounds must be positive and latency nonnegative")
+    KEY = _load_key() if a.real else ""
+    MODEL = a.model
+    if a.real and not KEY:
+        ap.error("--real requires a credential; refusing mock fallback")
+    use_model = a.real
     step_fn = (lambda p: model_step(a.role, p)) if use_model else \
               (lambda p: mock_step(a.role, p, a.latency_ms))
     result = {"role": a.role, "name": a.name, "node": socket.gethostname(),
-              "mode": "llm" if use_model else "mock", "rounds": 0, "turns": [],
+              "mode": "llm" if use_model else "mock", "model": MODEL if use_model else None, "rounds": 0, "turns": [],
               "usage": {"prompt_tokens": 0, "completion_tokens": 0}}
 
     if a.start:
-        t0 = time.time()
+        t0 = time.monotonic()
         for i in range(a.rounds):
             prompt = "request %d\n" % i + "widget 100 gizmo 40 gadget 20\n"
             step = step_fn(prompt)
@@ -125,8 +135,8 @@ def main():
                                      "prompt": prompt[:160],
                                      "model_text": step.get("_model_text", "")[:400]})
             result["rounds"] = i + 1
-            json.dump(result, open(a.out, "w"))
-        result["elapsed_ms"] = round((time.time() - t0) * 1000.0, 1)
+            Path(a.out).write_text(json.dumps(result))
+        result["elapsed_ms"] = round((time.monotonic() - t0) * 1000.0, 1)
     else:
         seen = 0
         deadline = time.time() + 1200
@@ -143,15 +153,20 @@ def main():
             result["turns"].append({"got": msg, "sent": out,
                                      "prompt": (SYSTEM_PROMPTS[a.role] + "\n" + msg)[:160],
                                      "model_text": step.get("_model_text", "")[:400]})
-            json.dump(result, open(a.out, "w"))
+            Path(a.out).write_text(json.dumps(result))
             seen += 1
-            if seen >= a.rounds * 2:
+            if seen >= a.rounds:
                 break
         result["rounds"] = seen
 
+    result["status"] = "ok" if result["rounds"] == a.rounds and not result.get("error") else "failed"
+    if result["status"] != "ok":
+        result.setdefault("error", "incomplete rounds")
     with open(a.out, "w") as f:
         json.dump(result, f)
     print("RESULT " + json.dumps(result))
+    if result["status"] != "ok":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -79,8 +79,9 @@ def ping_matrix(c):
     return result
 
 
-def execute(c,delay,command,out):
+def execute(c,delay,command,out,max_seconds=600):
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    assert 1 <= max_seconds <= 600, 'Bound child to <=600 seconds, below the 15-minute recovery timer'
     assert delay in (5,10)
     assert c.get('NETWORK_CHANGE_APPROVED')=='yes', 'Review plan and obtain approval before setting NETWORK_CHANGE_APPROVED=yes'
     targets,scripts=plan(c,delay,out)
@@ -116,7 +117,7 @@ def execute(c,delay,command,out):
         env=dict(os.environ,CLOUDLAB_NETEM_EVIDENCE=str(out))
         child=subprocess.Popen(command,env=env,start_new_session=True)
         try:
-            rc=child.wait()
+            rc=child.wait(timeout=max_seconds)
             if rc: raise subprocess.CalledProcessError(rc,command)
         except BaseException:
             if child.poll() is None:
@@ -145,16 +146,17 @@ def execute(c,delay,command,out):
 
 def main():
     a=argparse.ArgumentParser(); a.add_argument('action',choices=['plan','run','status']);a.add_argument('--delay',type=int,choices=[5,10],default=5)
+    a.add_argument('--max-seconds',type=int,default=600)
     v,command=a.parse_known_args();v.command=command;c=cl.config();out=cl.result_dir('netem-'+v.action);print(out,flush=True)
     if v.action=='plan': plan(c,v.delay,out)
     elif v.action=='status': print(json.dumps(inspect(c),indent=2))
     else:
         command=v.command[1:] if v.command[:1]==['--'] else v.command
-        assert command, 'Supply a bounded command after --; maximum 15 minutes per invocation'
-        execute(c,v.delay,command,out)
+        assert command, 'Supply a bounded command after --; maximum child runtime 600 seconds per invocation'
+        execute(c,v.delay,command,out,v.max_seconds)
 
 
 if __name__=='__main__':
     try: main()
-    except (ValueError,AssertionError,subprocess.CalledProcessError) as e:
+    except (ValueError,AssertionError,subprocess.CalledProcessError,subprocess.TimeoutExpired) as e:
         print('ERROR: '+(str(e) if not isinstance(e,subprocess.CalledProcessError) else 'remote command failed'),file=sys.stderr);sys.exit(1)
