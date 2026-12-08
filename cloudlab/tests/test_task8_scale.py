@@ -19,11 +19,49 @@ from task7_data import CASES
 import task8_scale as scale
 import task8_scale_agent as agent
 import task8_scale_run as runner
+import task8_scale_control as control
+import ax_runtime
+import argparse
+from unittest.mock import Mock
 from task8_scale_reference import golden
 from ax_runtime import pool_counts
 
 
 class ScaleWorkflowTests(unittest.TestCase):
+    def test_interruption_signals_controller_only_once_and_keeps_forward(self):
+        import signal
+        run='coloc-000000000000';label='scale-unit';pidfile='/tmp/owned-unit.pid'
+        expected=(control.CODE+'/task8_scale_run.py').encode()
+        for ready in (True,False):
+            files={pidfile:'300','/proc/300/task/300/children':'400 401',
+                   '/proc/400/cmdline':b'python3\0'+expected+b'\0--experiment-label\0'+label.encode()+b'\0',
+                   '/proc/401/cmdline':b'kubectl\0port-forward\0'+label.encode()+b'\0'}
+            if ready:files[control.RESULTS+'/'+run+'/MEASUREMENT_READY']=json.dumps({'controller_pid':400})
+            class FakePath:
+                def __init__(self,value):self.value=str(value)
+                def __truediv__(self,value):return FakePath(self.value+'/'+str(value))
+                def exists(self):return self.value in files
+                def read_text(self):return files[self.value]
+                def read_bytes(self):return files[self.value]
+                def open(self,mode):
+                    if self.value in files:raise FileExistsError(self.value)
+                    files[self.value]='created';return io.StringIO()
+            with patch('pathlib.Path',FakePath),patch('os.kill') as kill:
+                code=control.stop_controller_script(pidfile,label,run)
+                exec(compile(code,'owned-stop','exec'),{})
+                exec(compile(code,'owned-stop','exec'),{})
+                kill.assert_called_once_with(400,signal.SIGTERM)
+
+    def test_failed_actor_cleanup_keeps_native_templates_for_recovery(self):
+        with tempfile.TemporaryDirectory() as td:
+            args=argparse.Namespace(exclusive_pools=True,context='unit',layout='split',outdir=Path(td))
+            session=ax_runtime.Session(args);session.tasks.append('owned')
+            session.release=Mock(side_effect=RuntimeError('temporary client failure'))
+            session.native_manager=Mock()
+            with self.assertRaises(RuntimeError):session.__exit__(None,None,None)
+            session.native_manager.close.assert_not_called()
+            self.assertTrue(any('template cleanup blocked' in e for e in session.audit['cleanup_errors']))
+
     def test_readonly_queries_and_independent_large_fixture_answers(self):
         with tempfile.TemporaryDirectory() as td:
             db=Path(td)/'sales.db';scale.create_database(db,100)

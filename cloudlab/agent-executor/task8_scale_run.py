@@ -103,7 +103,7 @@ def run(args):
             if args.measurement_barrier:
                 ready=session.out/'MEASUREMENT_READY'
                 temporary=session.out/'ready.pending'
-                temporary.write_text(json.dumps({'run_id':session.id,'roles':roles,'actor_count':9}))
+                temporary.write_text(json.dumps({'run_id':session.id,'roles':roles,'actor_count':9,'controller_pid':os.getpid()}))
                 os.replace(temporary,ready)
                 for _ in range(240):
                     if (session.out/'GO').exists():break

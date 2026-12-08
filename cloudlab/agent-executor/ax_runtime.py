@@ -273,7 +273,9 @@ class Session:
                 self.release(name)
             except Exception:
                 errors.append('task cleanup failed: ' + name)
-        if self.native_manager is not None:
+        if self.native_manager is not None and self.tasks:
+            errors.append('native template cleanup blocked until owned tasks are removed')
+        elif self.native_manager is not None:
             try:
                 self.native_manager.close()
             except Exception:

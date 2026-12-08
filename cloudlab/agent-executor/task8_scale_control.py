@@ -19,6 +19,56 @@ CODE=m.REMOTE+'/task8-scale-code'
 RESULTS=m.REMOTE+'/task8-scale-results'
 
 
+def refresh_controls(c):
+    """Reauthenticate idle measurement channels after slow actor provisioning.
+
+    These are local RPC SSH processes, distinct from the foreground workflow
+    connection. No measured workflow has started, and no remote mutation is
+    retried. Reuse the same context object so its eventual exit closes them.
+    """
+    pool=c.get('_rpc')
+    if pool is None:return
+    for process in pool.processes.values():
+        try:process.stdin.close()
+        except (OSError,BrokenPipeError):pass
+        if process.poll() is None:process.terminate()
+    for process in pool.processes.values():
+        try:process.wait(timeout=5)
+        except subprocess.TimeoutExpired:process.kill();process.wait()
+    pool.processes.clear();pool.locks.clear();pool.__enter__()
+
+
+def stop_controller_script(pidfile,label,run):
+    # Signal the Python controller only. Killing GNU timeout's process group
+    # also kills its AX forward and prevents the controller from cleaning up.
+    return f'''from pathlib import Path
+import os,signal,json
+label={label.encode()!r};expected={str(CODE+'/task8_scale_run.py').encode()!r};candidates=set()
+ready=Path('{RESULTS}')/str({run!r})/'MEASUREMENT_READY'
+if ready.exists():
+ pid=json.loads(ready.read_text()).get('controller_pid')
+ if pid:candidates.add(int(pid))
+p=Path({pidfile!r})
+if p.exists():
+ wrapper=int(p.read_text());children=Path('/proc')/str(wrapper)/'task'/str(wrapper)/'children'
+ if children.exists():candidates.update(map(int,children.read_text().split()))
+verified=[]
+for pid in candidates:
+ cmd=Path('/proc')/str(pid)/'cmdline'
+ if cmd.exists():
+  args=cmd.read_bytes().split(bytes([0]))
+  if expected in args and label in args:verified.append(pid)
+assert len(verified)<=1,'Ambiguous controller identity'
+marker=(Path('{RESULTS}')/str({run!r})/'STOP_REQUESTED') if {run!r} else Path({(pidfile+'.stop')!r})
+for pid in verified:
+ try:
+  with marker.open('x') as f:f.write(str(pid))
+ except FileExistsError:continue
+ try:os.kill(pid,signal.SIGTERM)
+ except ProcessLookupError:pass
+'''
+
+
 def prepare(c,binary=Path('/tmp/colocation-placement-helper')):
     files=['ax_runtime.py','placement.py','relay.py','task7_data.py','task7_tools.py','task7_agent.py',
            'task8_plan.py','task8_native.py','task8_scale.py','task8_scale_reference.py','task8_scale_agent.py','task8_scale_run.py']
@@ -64,7 +114,8 @@ def execute(c,out,copies=100,strategy='staged',plan_path=None,mode='scripted',ke
     seen=json.loads(m.remote(c,'node0',f"from pathlib import Path;import json;print(json.dumps([p.name for p in Path('{RESULTS}').glob('coloc-*')]))"))
     script='trap '+shlex.quote('rm -f '+shlex.quote(pidfile)+' '+shlex.quote(secret))+' EXIT\n'
     script+='timeout --signal=TERM --kill-after=120s 1200s '+shlex.join(args)+' &\nchild=$!\nprintf "%s" "$child" > '+shlex.quote(pidfile)+'\nwait "$child"'
-    result={'label':label,'actor_count':9,'strategy':strategy,'fixture_copies':copies,'mode':mode,'plan_sha256':sha,'status':'failed'}
+    result={'label':label,'actor_count':9,'strategy':strategy,'fixture_copies':copies,'mode':mode,'plan_sha256':sha,'status':'failed',
+            'measurement_started':False,'connection_protocol':'fresh SSH RPC channels at READY, before idle/counter windows'}
     run=None;process=None;deadline=time.monotonic()+900
     try:
         if mode=='llm':
@@ -82,8 +133,10 @@ def execute(c,out,copies=100,strategy='staged',plan_path=None,mode='scripted',ke
                 if process.poll() is not None:raise RuntimeError('Nine-actor run failed before READY')
                 time.sleep(1)
             else:raise TimeoutError('Readiness deadline')
+            refresh_controls(c)
             result['topology_before']=m.topology(c)
             idle=m.counters(c);time.sleep(5);before=m.counters(c)
+            result['measurement_started']=True
             m.marker(c,run,'GO')
             while time.monotonic()<deadline:
                 current=m.inspect(c,seen)
@@ -108,8 +161,13 @@ def execute(c,out,copies=100,strategy='staged',plan_path=None,mode='scripted',ke
     except BaseException as exc:
         result.update(run_id=run,error_type=type(exc).__name__)
         if process and process.poll() is None:
-            stop=f"from pathlib import Path;import os,signal;p=Path('{pidfile}');pid=int(p.read_text()) if p.exists() else None;cmd=Path('/proc')/str(pid)/'cmdline';os.kill(pid,signal.SIGTERM) if pid and cmd.exists() and b'{label}' in cmd.read_bytes() else None"
-            try:m.remote(c,'node0',stop);process.wait(timeout=240)
+            stop=stop_controller_script(pidfile,label,run)
+            try:
+                try:m.remote(c,'node0',stop)
+                except (RuntimeError,OSError,TimeoutError):
+                    fresh={k:v for k,v in c.items() if k!='_rpc'}
+                    m.remote(fresh,'node0',stop)
+                process.wait(timeout=240)
             except Exception:pass
         if run:
             try:m.collect(c,run,out)
@@ -117,7 +175,10 @@ def execute(c,out,copies=100,strategy='staged',plan_path=None,mode='scripted',ke
         (out/(label+'-failed.json')).write_text(json.dumps(result,indent=2)+'\n')
         raise
     finally:
-        if mode=='llm':m.remote(c,'node0',f"from pathlib import Path;p=Path('{secret}');p.unlink(missing_ok=True);assert not p.exists()")
+        if mode=='llm':
+            unlink=f"from pathlib import Path;p=Path('{secret}');p.unlink(missing_ok=True);assert not p.exists()"
+            try:m.remote(c,'node0',unlink)
+            except (RuntimeError,OSError,TimeoutError):m.remote({k:v for k,v in c.items() if k!='_rpc'},'node0',unlink)
 
 
 def main():
