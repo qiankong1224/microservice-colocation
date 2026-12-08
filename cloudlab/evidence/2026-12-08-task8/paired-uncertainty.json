@@ -1,0 +1,459 @@
+{
+  "difference": "recommended minus baseline",
+  "interval_method": "exploratory paired Student-t, 95%",
+  "conditions": [
+    {
+      "mode": "scripted",
+      "sql_context_bytes": 0,
+      "pairs": 8,
+      "metrics": {
+        "private_nic_tx_bytes": {
+          "baseline_mean": 1252042,
+          "recommended_mean": 1243703.875,
+          "difference_mean": -8338.125,
+          "difference_median": 38467.5,
+          "difference_sd": 253968.7581126227,
+          "difference_min": -553991,
+          "difference_max": 334937,
+          "difference_ci95_t": [
+            -220661.3200794495,
+            203985.0700794495
+          ],
+          "negative": 3,
+          "zero": 0,
+          "positive": 5
+        },
+        "private_nic_rx_bytes": {
+          "baseline_mean": 1245838.625,
+          "recommended_mean": 1246016.625,
+          "difference_mean": 178,
+          "difference_median": 52298.5,
+          "difference_sd": 296516.4011614101,
+          "difference_min": -605140,
+          "difference_max": 460597,
+          "difference_ci95_t": [
+            -247715.91481030866,
+            248071.91481030866
+          ],
+          "negative": 3,
+          "zero": 0,
+          "positive": 5
+        },
+        "case_mean_ms": {
+          "baseline_mean": 386.587375,
+          "recommended_mean": 393.1122916666667,
+          "difference_mean": 6.524916666666684,
+          "difference_median": 4.028833333333324,
+          "difference_sd": 23.440027959752268,
+          "difference_min": -20.362666666666655,
+          "difference_max": 46.28733333333332,
+          "difference_ci95_t": [
+            -13.071437098071723,
+            26.12127043140509
+          ],
+          "negative": 4,
+          "zero": 0,
+          "positive": 4
+        },
+        "controller_wall_ms": {
+          "baseline_mean": 5007.164875,
+          "recommended_mean": 5000.727375,
+          "difference_mean": -6.4375,
+          "difference_median": -49.851500000000215,
+          "difference_sd": 124.19665133856996,
+          "difference_min": -151.14599999999973,
+          "difference_max": 250.88900000000012,
+          "difference_ci95_t": [
+            -110.26849884545578,
+            97.39349884545578
+          ],
+          "negative": 5,
+          "zero": 0,
+          "positive": 3
+        },
+        "cross_actor_envelope_bytes": {
+          "baseline_mean": 11575.75,
+          "recommended_mean": 11314.125,
+          "difference_mean": -261.625,
+          "difference_median": -261.5,
+          "difference_sd": 1.685018016012207,
+          "difference_min": -264,
+          "difference_max": -259,
+          "difference_ci95_t": [
+            -263.0337103137603,
+            -260.2162896862397
+          ],
+          "negative": 8,
+          "zero": 0,
+          "positive": 0
+        },
+        "estimated_private_application_bytes": {
+          "baseline_mean": 11575.75,
+          "recommended_mean": 11314.125,
+          "difference_mean": -261.625,
+          "difference_median": -261.5,
+          "difference_sd": 1.685018016012207,
+          "difference_min": -264,
+          "difference_max": -259,
+          "difference_ci95_t": [
+            -263.0337103137603,
+            -260.2162896862397
+          ],
+          "negative": 8,
+          "zero": 0,
+          "positive": 0
+        },
+        "counter_window_mean_seconds": {
+          "baseline_mean": 6.343559944875,
+          "recommended_mean": 6.62963780275,
+          "difference_mean": 0.28607785787499995,
+          "difference_median": 0.11503288749999951,
+          "difference_sd": 0.5673805283600941,
+          "difference_min": -0.2667074229999997,
+          "difference_max": 1.2584063609999996,
+          "difference_ci95_t": [
+            -0.188264134039847,
+            0.7604198497898469
+          ],
+          "negative": 3,
+          "zero": 0,
+          "positive": 5
+        },
+        "idle_tx_bytes_per_second": {
+          "baseline_mean": 114530.07580184899,
+          "recommended_mean": 139558.63915385577,
+          "difference_mean": 25028.56335200679,
+          "difference_median": 19959.1384591347,
+          "difference_sd": 26684.686366913196,
+          "difference_min": -748.7830941375141,
+          "difference_max": 80356.39894704089,
+          "difference_ci95_t": [
+            2719.6072771672916,
+            47337.51942684629
+          ],
+          "negative": 1,
+          "zero": 0,
+          "positive": 7
+        },
+        "api_elapsed_ms": {
+          "baseline_mean": 0,
+          "recommended_mean": 0,
+          "difference_mean": 0,
+          "difference_median": 0.0,
+          "difference_sd": 0.0,
+          "difference_min": 0,
+          "difference_max": 0,
+          "difference_ci95_t": [
+            0.0,
+            0.0
+          ],
+          "negative": 0,
+          "zero": 8,
+          "positive": 0
+        }
+      }
+    },
+    {
+      "mode": "scripted",
+      "sql_context_bytes": 131072,
+      "pairs": 8,
+      "metrics": {
+        "private_nic_tx_bytes": {
+          "baseline_mean": 1691460.625,
+          "recommended_mean": 1189729.75,
+          "difference_mean": -501730.875,
+          "difference_median": -460627.5,
+          "difference_sd": 144014.91945969398,
+          "difference_min": -770002,
+          "difference_max": -351675,
+          "difference_ci95_t": [
+            -622130.3606140222,
+            -381331.38938597776
+          ],
+          "negative": 8,
+          "zero": 0,
+          "positive": 0
+        },
+        "private_nic_rx_bytes": {
+          "baseline_mean": 1687603.875,
+          "recommended_mean": 1187134.875,
+          "difference_mean": -500469,
+          "difference_median": -482367.0,
+          "difference_sd": 121357.32976745044,
+          "difference_min": -685855,
+          "difference_max": -349342,
+          "difference_ci95_t": [
+            -601926.2666103642,
+            -399011.7333896358
+          ],
+          "negative": 8,
+          "zero": 0,
+          "positive": 0
+        },
+        "case_mean_ms": {
+          "baseline_mean": 392.01370833333334,
+          "recommended_mean": 390.4752916666667,
+          "difference_mean": -1.5384166666666772,
+          "difference_median": -14.37783333333337,
+          "difference_sd": 33.89086367250406,
+          "difference_min": -45.58833333333337,
+          "difference_max": 57.819666666666706,
+          "difference_ci95_t": [
+            -29.871887729895313,
+            26.79505439656196
+          ],
+          "negative": 5,
+          "zero": 0,
+          "positive": 3
+        },
+        "controller_wall_ms": {
+          "baseline_mean": 5683.221375,
+          "recommended_mean": 5726.980875,
+          "difference_mean": 43.75949999999989,
+          "difference_median": 0.11149999999997817,
+          "difference_sd": 167.93894539980886,
+          "difference_min": -150.02599999999984,
+          "difference_max": 350.60099999999966,
+          "difference_ci95_t": [
+            -96.64097181609787,
+            184.15997181609765
+          ],
+          "negative": 4,
+          "zero": 0,
+          "positive": 4
+        },
+        "cross_actor_envelope_bytes": {
+          "baseline_mean": 404851.75,
+          "recommended_mean": 11313.875,
+          "difference_mean": -393537.875,
+          "difference_median": -393537.5,
+          "difference_sd": 1.3562026818605375,
+          "difference_min": -393540,
+          "difference_max": -393536,
+          "difference_ci95_t": [
+            -393539.00881381525,
+            -393536.74118618475
+          ],
+          "negative": 8,
+          "zero": 0,
+          "positive": 0
+        },
+        "estimated_private_application_bytes": {
+          "baseline_mean": 404851.75,
+          "recommended_mean": 11313.875,
+          "difference_mean": -393537.875,
+          "difference_median": -393537.5,
+          "difference_sd": 1.3562026818605375,
+          "difference_min": -393540,
+          "difference_max": -393536,
+          "difference_ci95_t": [
+            -393539.00881381525,
+            -393536.74118618475
+          ],
+          "negative": 8,
+          "zero": 0,
+          "positive": 0
+        },
+        "counter_window_mean_seconds": {
+          "baseline_mean": 7.0979429543125,
+          "recommended_mean": 7.0264925853125,
+          "difference_mean": -0.0714503689999999,
+          "difference_median": -0.03699980275000003,
+          "difference_sd": 0.4825579040056264,
+          "difference_min": -0.7993531740000002,
+          "difference_max": 0.5091392020000001,
+          "difference_ci95_t": [
+            -0.47487887237474047,
+            0.33197813437474066
+          ],
+          "negative": 4,
+          "zero": 0,
+          "positive": 4
+        },
+        "idle_tx_bytes_per_second": {
+          "baseline_mean": 107683.52878353585,
+          "recommended_mean": 112409.27185985314,
+          "difference_mean": 4725.74307631729,
+          "difference_median": 6413.47468348765,
+          "difference_sd": 28804.555373262185,
+          "difference_min": -59326.275934285026,
+          "difference_max": 31524.86012084481,
+          "difference_ci95_t": [
+            -19355.46783775058,
+            28806.95399038516
+          ],
+          "negative": 2,
+          "zero": 0,
+          "positive": 6
+        },
+        "api_elapsed_ms": {
+          "baseline_mean": 0,
+          "recommended_mean": 0,
+          "difference_mean": 0,
+          "difference_median": 0.0,
+          "difference_sd": 0.0,
+          "difference_min": 0,
+          "difference_max": 0,
+          "difference_ci95_t": [
+            0.0,
+            0.0
+          ],
+          "negative": 0,
+          "zero": 8,
+          "positive": 0
+        }
+      }
+    },
+    {
+      "mode": "llm",
+      "sql_context_bytes": 0,
+      "pairs": 3,
+      "metrics": {
+        "private_nic_tx_bytes": {
+          "baseline_mean": 5683254.666666667,
+          "recommended_mean": 5774357.666666667,
+          "difference_mean": 91103,
+          "difference_median": 651634,
+          "difference_sd": 1359089.928779917,
+          "difference_min": -1458603,
+          "difference_max": 1080278,
+          "difference_ci95_t": [
+            -3285063.5459388522,
+            3467269.5459388522
+          ],
+          "negative": 1,
+          "zero": 0,
+          "positive": 2
+        },
+        "private_nic_rx_bytes": {
+          "baseline_mean": 5703377.333333333,
+          "recommended_mean": 5803166.333333333,
+          "difference_mean": 99789,
+          "difference_median": 658850,
+          "difference_sd": 1374100.6527008857,
+          "difference_min": -1465720,
+          "difference_max": 1106237,
+          "difference_ci95_t": [
+            -3313666.251313775,
+            3513244.251313775
+          ],
+          "negative": 1,
+          "zero": 0,
+          "positive": 2
+        },
+        "case_mean_ms": {
+          "baseline_mean": 8390.937222222223,
+          "recommended_mean": 9002.039,
+          "difference_mean": 611.1017777777779,
+          "difference_median": 1056.0063333333337,
+          "difference_sd": 1395.6935870948946,
+          "difference_min": -952.8069999999998,
+          "difference_max": 1730.1059999999998,
+          "difference_ci95_t": [
+            -2855.993296174628,
+            4078.196851730184
+          ],
+          "negative": 1,
+          "zero": 0,
+          "positive": 2
+        },
+        "controller_wall_ms": {
+          "baseline_mean": 28973.358,
+          "recommended_mean": 30592.836,
+          "difference_mean": 1619.4779999999992,
+          "difference_median": 3109.2829999999994,
+          "difference_sd": 4280.301817426079,
+          "difference_min": -3206.643,
+          "difference_max": 4955.793999999998,
+          "difference_ci95_t": [
+            -9013.381162960737,
+            12252.337162960735
+          ],
+          "negative": 1,
+          "zero": 0,
+          "positive": 2
+        },
+        "cross_actor_envelope_bytes": {
+          "baseline_mean": 15759.333333333334,
+          "recommended_mean": 15204.333333333334,
+          "difference_mean": -555,
+          "difference_median": -621,
+          "difference_sd": 369.4482372403474,
+          "difference_min": -887,
+          "difference_max": -157,
+          "difference_ci95_t": [
+            -1472.7602987218697,
+            362.76029872186984
+          ],
+          "negative": 3,
+          "zero": 0,
+          "positive": 0
+        },
+        "estimated_private_application_bytes": {
+          "baseline_mean": 37002.333333333336,
+          "recommended_mean": 35312.666666666664,
+          "difference_mean": -1689.6666666666667,
+          "difference_median": -1905,
+          "difference_sd": 969.1116206780998,
+          "difference_min": -2533,
+          "difference_max": -631,
+          "difference_ci95_t": [
+            -4097.073390628796,
+            717.7400572954623
+          ],
+          "negative": 3,
+          "zero": 0,
+          "positive": 0
+        },
+        "counter_window_mean_seconds": {
+          "baseline_mean": 30.38362108133333,
+          "recommended_mean": 31.650318313,
+          "difference_mean": 1.2666972316666663,
+          "difference_median": 2.568275256499998,
+          "difference_sd": 3.9725820524421454,
+          "difference_min": -3.1934000049999973,
+          "difference_max": 4.425216443499998,
+          "difference_ci95_t": [
+            -8.60174365840202,
+            11.135138121735354
+          ],
+          "negative": 1,
+          "zero": 0,
+          "positive": 2
+        },
+        "idle_tx_bytes_per_second": {
+          "baseline_mean": 132810.56737978297,
+          "recommended_mean": 164261.76232267,
+          "difference_mean": 31451.19494288703,
+          "difference_median": -827.120570130035,
+          "difference_sd": 75948.42632431856,
+          "difference_min": -23026.544866782147,
+          "difference_max": 118207.25026557327,
+          "difference_ci95_t": [
+            -157215.15504843,
+            220117.54493420405
+          ],
+          "negative": 2,
+          "zero": 0,
+          "positive": 1
+        },
+        "api_elapsed_ms": {
+          "baseline_mean": 24509.636333333332,
+          "recommended_mean": 26344.153666666665,
+          "difference_mean": 1834.5173333333332,
+          "difference_median": 3194.5679999999993,
+          "difference_sd": 4120.3442809073995,
+          "difference_min": -2793.9169999999976,
+          "difference_max": 5102.900999999998,
+          "difference_ci95_t": [
+            -8400.985280859533,
+            12070.0199475262
+          ],
+          "negative": 1,
+          "zero": 0,
+          "positive": 2
+        }
+      }
+    }
+  ]
+}

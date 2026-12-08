@@ -1,0 +1,22 @@
+{
+  "schedule_sha256": "ca3745c73c3c66839eb145df70fcbc48be68117141e64facfa70aaa8c394c8ac",
+  "run_source_sha256": {
+    "cloudlab/agent-executor/ax_runtime.py": "837bfdf4e3f16e76e25410292e025e59835969241e0823308834ebef30c0d7ae",
+    "cloudlab/agent-executor/placement.py": "e8b72cf5e386c96e3154be296ea0d88472fba7de9b1a4f4abc6200c04aea7667",
+    "cloudlab/agent-executor/relay.py": "80440787d58f3460275eee17c2e7ee42c79a13a134308823b08605818e32b1ea",
+    "cloudlab/agent-executor/task7_data.py": "ebf792c1761fb67bbdf93a63acc4ba9d992a2c080d049d385b6512de2fce257d",
+    "cloudlab/agent-executor/task7_tools.py": "a2b00cfb364c4bc8c504dbabfb20bd09b29ad4b413d7ceaedd6029c49c83b3ab",
+    "cloudlab/agent-executor/fixtures/task7-golden.json": "d3fec7fa49cbe2405dd26dd782880fc54ad4e733d5a3af090a2a5ca7a8964a87",
+    "cloudlab/agent-executor/task7_agent.py": "1e7abaa5919007053b4f9edf2c6323c3228fd6ee31950e2735e7aa37b4749127",
+    "cloudlab/agent-executor/task7_run.py": "e78f57fab97285f4cc3f534257e38b61fd3747b0a0f0d98e2c8c3736fc748cd9",
+    "cloudlab/agent-executor/task8_native.py": "8508240354c2e513ee1a784c5bc0cde8419d31637891824264bfaa952520072e",
+    "cloudlab/agent-executor/task8_plan.py": "b40635b6ca7f94b8c2f782246c8da2bf1be41c6cd2e2f8a54583e5d886fd9f90",
+    "cloudlab/agent-executor/task8_measure.py": "f3c878fadc703517fc90d3a395856414cff2730b8f4d5c0c72a35ebe1c613d9a",
+    "cloudlab/agent-executor/task8_batch.py": "983d33208ca271c38c9c8004d4178591584a6578327cf4f36bd75272f53118fc"
+  },
+  "frozen_plan_sha256": {
+    "plan-scripted-131072.json": "6acedde65182bad81af22cdcf4f5b1485958f2fb7b894fe4af299d1d55d80b5c",
+    "plan-llm-0.json": "0bc09b068d4dfce9cdd1aab1bf35cbb0452c55c40a9c1342aec6de9f1f89797a",
+    "plan-scripted-0.json": "f060cbcd05ead633e6d77bbd2959dc6e297dc0011f5bd52ebc7a08b8df91b4e3"
+  }
+}

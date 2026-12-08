@@ -1,0 +1,16 @@
+{
+  "registered_at": "2026-12-08T10:37:41.157801+00:00",
+  "reason": "A scripted baseline run failed at fourth role resume before READY/GO, exact ResourceExhausted no worker has room for the actor; all owned resources cleaned; API registry afterwards shows no allocated resources or owned templates. Precise controller-internal cause not established.",
+  "initial_campaign": "formal",
+  "initial_completed_pairs": 6,
+  "initial_completed_runs": 13,
+  "initial_formal_api_calls": 0,
+  "primary_campaign": "formal-v2",
+  "change": "Only before workflow start, wait/retry an explicit worker-capacity error for at most30 seconds per role; no worker reset or capacity increase; no model/tool retries",
+  "sampling": "Restart the entire original frozen schedule under the amended startup protocol; retain all initial raw results and failure separately, do not pool versions in primary comparisons",
+  "schedule_unchanged": true,
+  "api_cap_including_reused_profile": 90,
+  "api_profile_reused": true,
+  "plans_reused": true,
+  "source_commit": "d7ee3b4"
+}
