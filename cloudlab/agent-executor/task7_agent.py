@@ -36,14 +36,14 @@ class Model:
             raise ValueError('Credential file must contain one ASCII token only')
         self.calls = 0
 
-    def choose(self, role, context, previous_error=None):
+    def choose(self, role, context, previous_error=None, *, definition=None, scripted_override=None):
         self.calls += 1
-        definition = tool_definition(role)
+        definition = definition or tool_definition(role)
         if self.calls > 6:
             raise RuntimeError('Per-role model-call budget exceeded')
         start = time.monotonic()
         if self.mode == 'scripted':
-            arguments = scripted_arguments(role, context)
+            arguments = scripted_arguments(role, context) if scripted_override is None else scripted_override
             meta = {'mode':'scripted','model':None,'usage':{},'api_call':False}
         else:
             system = ('You are the '+role+' agent in a sales data-analysis workflow. '

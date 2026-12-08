@@ -1,0 +1,87 @@
+import contextlib
+from concurrent.futures import ThreadPoolExecutor
+import io
+import json
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import threading
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'agent-executor'))
+import relay
+from task7_agent import Model,Relay,scripted_arguments
+import task7_agent
+from task7_data import CASES
+import task8_scale as scale
+import task8_scale_agent as agent
+from task8_scale_reference import golden
+from ax_runtime import pool_counts
+
+
+class ScaleWorkflowTests(unittest.TestCase):
+    def test_readonly_queries_and_independent_large_fixture_answers(self):
+        with tempfile.TemporaryDirectory() as td:
+            db=Path(td)/'sales.db';scale.create_database(db,100)
+            for case in CASES:
+                rows=scale.query(db,scripted_arguments('sql',{'case':case})['sql'])
+                expected=golden(100)[case['id']]
+                self.assertEqual(len(rows),expected['row_count'])
+                self.assertEqual(scale.analyze(rows),{k:v for k,v in expected.items() if k!='row_count'})
+            for attack in ('DELETE FROM orders','PRAGMA database_list',"ATTACH DATABASE '/tmp/forbidden' AS bad",'SELECT name,0 FROM sqlite_master'):
+                with self.assertRaises((sqlite3.Error,ValueError)):scale.query(db,attack)
+
+    def test_nine_roles_126_candidates_all_same_five_four_budget(self):
+        roles=scale.ROLES;self.assertEqual(len(roles),9);self.assertEqual(pool_counts('split',9),(5,4))
+        messages=[{'source':'sql_'+b,'destination':'analysis_'+b,'message_bytes':10000+i*1000} for i,b in enumerate(scale.BRANCHES)]
+        messages += [{'source':'sql_'+b,'destination':'validator','message_bytes':10000+i*1000} for i,b in enumerate(scale.BRANCHES)]
+        plan=scale.build_plan(messages,'fixture',100)
+        self.assertEqual(plan['feasible_assignments'],126)
+        self.assertEqual(len(plan['strategies']),4)
+        for candidate in plan['candidates']:scale.validate_roles(candidate['placement'])
+        self.assertEqual(plan['strategies']['actor_cut']['cross_actor_envelope_bytes'],min(c['cross_actor_envelope_bytes'] for c in plan['candidates']))
+        self.assertEqual(plan['strategies']['transport_aware']['estimated_private_application_bytes'],min(c['estimated_private_application_bytes'] for c in plan['candidates']))
+
+    def test_full_parallel_dag_large_rows_and_independent_auditor(self):
+        server=relay.ThreadingHTTPServer(('127.0.0.1',0),relay.H)
+        thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+        events=[];guard=threading.Lock()
+        def emit(event,**fields):
+            with guard:events.append({'event':event,**fields})
+        request={'run_id':'unit-nine','fixture_copies':100,'mode':'scripted','model':'unused',
+                 'api_base_url':'https://api.wokey.ai/v1','relay':'http://127.0.0.1:'+str(server.server_port),
+                 'tasks':{r:'unit-nine-'+r for r in scale.ROLES}}
+        output=io.StringIO()
+        class FastRelay(Relay):
+            def receive(self,role,request_id=None,timeout=5):
+                return super().receive(role,request_id,timeout=min(timeout,5))
+        try:
+            with tempfile.TemporaryDirectory() as td,patch.object(task7_agent,'emit',emit),patch.object(agent,'emit',emit),contextlib.redirect_stdout(output):
+                def execute(role):
+                    model=Model('scripted','unused',base_url=request['api_base_url'])
+                    transport=FastRelay(request['relay'],request['run_id'],request['tasks'])
+                    agent.run(role,request,model,transport,Path(td))
+                with ThreadPoolExecutor(max_workers=9) as pool:
+                    futures=[pool.submit(execute,r) for r in scale.ROLES]
+                    errors=[]
+                    for f in futures:
+                        try:f.result(timeout=20)
+                        except Exception as exc:errors.append(exc)
+                    if errors:raise ExceptionGroup('Parallel role failures',errors)
+            line=next(l.removeprefix('SCALE_WORKFLOW_RESULT ') for l in output.getvalue().splitlines() if l.startswith('SCALE_WORKFLOW_RESULT '))
+            result=json.loads(line)
+            self.assertEqual(result['actor_count'],9)
+            for branch,expected in golden(100).items():
+                self.assertEqual(result['audit'][branch]['row_count'],expected['row_count'])
+                self.assertEqual(result['audit'][branch]['facts'],{k:v for k,v in expected.items() if k!='row_count'})
+            self.assertEqual(sum(e['event']=='finished' for e in events),9)
+            self.assertEqual(sum(e['event']=='message_sent' for e in events),14)
+            actions=[e for e in events if e['event']=='model_action']
+            self.assertEqual(len(actions),11);self.assertFalse(any(e['api_call'] for e in actions))
+        finally:
+            server.shutdown();server.server_close();thread.join(timeout=3)
+
+
+if __name__=='__main__':unittest.main()

@@ -42,9 +42,9 @@ def command(args, *, data=None, timeout=120):
 def pool_counts(layout, actor_count=2):
     if layout not in ('local', 'split'):
         raise ValueError('unknown layout')
-    if actor_count not in (2, 4):
-        raise ValueError('Only bounded two/four actor experiments supported')
-    return (actor_count, 0) if layout == 'local' else (actor_count // 2, actor_count // 2)
+    if actor_count not in (2, 4, 9):
+        raise ValueError('Only bounded two/four/nine actor experiments supported')
+    return (actor_count, 0) if layout == 'local' else ((actor_count+1)//2, actor_count//2)
 
 
 def add_arguments(parser):
@@ -246,7 +246,8 @@ class Session:
     def upload(self, task, filename, text, private=False):
         # SSH stdin is forwarded by AX v0.4.0-rc.1; credentials never enter argv/source.
         if filename not in ('agent_llm.py', 'dk', 'stage.py', 'input.txt', 'task7_data.py',
-                            'task7_tools.py', 'task7_agent.py', 'task7_request.json'):
+                            'task7_tools.py', 'task7_agent.py', 'task7_request.json',
+                            'task8_scale.py','task8_scale_agent.py','scale_request.json'):
             raise ValueError('Unsupported upload filename')
         if task not in self.tasks:
             raise ValueError('Refuse upload to an unowned task')

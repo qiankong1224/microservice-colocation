@@ -1,0 +1,134 @@
+"""Local bounded controller for the separate nine-actor CloudLab experiment."""
+import argparse
+import datetime as dt
+import hashlib
+import io
+import json
+from pathlib import Path
+import shlex
+import subprocess
+import tarfile
+import time
+import uuid
+
+import task8_measure as m
+from task8_batch import guard
+import task8_scale as scale
+
+CODE=m.REMOTE+'/task8-scale-code'
+RESULTS=m.REMOTE+'/task8-scale-results'
+
+
+def prepare(c,binary=Path('/tmp/colocation-placement-helper')):
+    files=['ax_runtime.py','placement.py','relay.py','task7_data.py','task7_tools.py','task7_agent.py',
+           'task8_plan.py','task8_native.py','task8_scale.py','task8_scale_reference.py','task8_scale_agent.py','task8_scale_run.py']
+    buffer=io.BytesIO()
+    with tarfile.open(fileobj=buffer,mode='w:gz') as tar:
+        for name in files:tar.add(m.HERE/name,arcname=name)
+    code=f'''from pathlib import Path
+import tarfile,sys,json,hashlib
+assert Path('{m.REMOTE}/owner').read_text().strip()=='colocation-cloudlab-v1'
+p=Path('{CODE}');p.mkdir(mode=0o700,exist_ok=True)
+Path('{m.REMOTE}/task8-control').mkdir(mode=0o700,exist_ok=True)
+with tarfile.open(fileobj=sys.stdin.buffer,mode='r|gz') as tar:tar.extractall(p,filter='data')
+print(json.dumps({{name:hashlib.sha256((p/name).read_bytes()).hexdigest() for name in {files!r}}}))
+'''
+    actual=json.loads(m.remote(c,'node0',code,buffer.getvalue()))
+    wanted={name:hashlib.sha256((m.HERE/name).read_bytes()).hexdigest() for name in files}
+    if actual!=wanted:raise ValueError('Remote source mismatch')
+    helper_sha=m.remote(c,'node1',f"from pathlib import Path;import hashlib;print(hashlib.sha256(Path('{m.REMOTE}/task8-helper/placement-helper').read_bytes()).hexdigest())").decode().strip()
+    if not binary.is_file() or helper_sha!=hashlib.sha256(binary.read_bytes()).hexdigest():raise ValueError('Native helper differs from the locally checked build')
+    return {'sources':wanted,'helper_binary_sha256':helper_sha,'sandbox_omits_reference':True}
+
+
+def execute(c,out,copies=100,strategy='staged',plan_path=None,mode='scripted',key_file=None):
+    m.RESULTS=RESULTS
+    if mode not in ('scripted','llm') or strategy not in ('staged','balanced_random','actor_cut','transport_aware'):raise ValueError('Invalid condition')
+    if (dt.datetime.fromisoformat(c['EXPIRES_AT'])-dt.datetime.now(dt.timezone.utc)).total_seconds()<3600:raise ValueError('Lease margin below one hour')
+    label='scale-'+uuid.uuid4().hex[:12];out.mkdir(parents=True,exist_ok=True)
+    pidfile=m.REMOTE+'/task8-control/'+label+'.pid';secret=m.REMOTE+'/credentials/'+label+'.key'
+    args=['python3','-u',CODE+'/task8_scale_run.py','--context','kubernetes-admin@kubernetes','--layout','split',
+        '--exclusive-pools','--outdir',RESULTS,'--mode',mode,'--fixture-copies',str(copies),'--strategy',strategy,
+        '--measurement-barrier','--experiment-label',label]
+    if plan_path:
+        raw=plan_path.read_bytes();plan=json.loads(raw)
+        if plan['actor_count']!=9 or plan['fixture_copies']!=copies:raise ValueError('Plan/data mismatch')
+        scale.validate_roles(plan['strategies'][strategy]['placement'])
+        sha=hashlib.sha256(raw).hexdigest();remote_path=CODE+'/plan-'+sha[:12]+'.json'
+        m.remote(c,'node0',f"from pathlib import Path;import sys;Path('{remote_path}').write_bytes(sys.stdin.buffer.read())",raw)
+        args+=['--plan',remote_path]
+    else:
+        if strategy!='staged':raise ValueError('Freeze a measured plan before using an optimizer')
+        sha=None
+    if mode=='llm':args+=['--key-file',secret]
+    seen=json.loads(m.remote(c,'node0',f"from pathlib import Path;import json;print(json.dumps([p.name for p in Path('{RESULTS}').glob('coloc-*')]))"))
+    script='trap '+shlex.quote('rm -f '+shlex.quote(pidfile)+' '+shlex.quote(secret))+' EXIT\n'
+    script+='timeout --signal=TERM --kill-after=120s 1200s '+shlex.join(args)+' &\nchild=$!\nprintf "%s" "$child" > '+shlex.quote(pidfile)+'\nwait "$child"'
+    result={'label':label,'actor_count':9,'strategy':strategy,'fixture_copies':copies,'mode':mode,'plan_sha256':sha,'status':'failed'}
+    run=None;process=None;deadline=time.monotonic()+900
+    try:
+        if mode=='llm':
+            if not key_file or not key_file.is_file() or key_file.stat().st_mode&0o077:raise ValueError('Owner-only model key required')
+            raw=key_file.read_bytes().strip()
+            if not raw:raise ValueError('Empty credential')
+            m.remote(c,'node0',f"from pathlib import Path;import os,sys;p=Path('{m.REMOTE}/credentials');p.mkdir(mode=0o700,exist_ok=True);p.chmod(0o700);fd=os.open('{secret}',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(sys.stdin.buffer.read());f.close()",raw)
+            del raw
+        with (out/(label+'.log')).open('w') as log:
+            process=subprocess.Popen(m.ssh_args(c,'node0')+['sudo -n bash -c '+shlex.quote(script)],stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
+            while time.monotonic()<deadline:
+                current=m.inspect(c,seen)
+                if current:run=current['run_id']
+                if current and current['ready']:break
+                if process.poll() is not None:raise RuntimeError('Nine-actor run failed before READY')
+                time.sleep(1)
+            else:raise TimeoutError('Readiness deadline')
+            result['topology_before']=m.topology(c)
+            idle=m.counters(c);time.sleep(5);before=m.counters(c)
+            m.marker(c,run,'GO')
+            while time.monotonic()<deadline:
+                current=m.inspect(c,seen)
+                if current and current['done']:break
+                if process.poll() is not None:raise RuntimeError('Nine-actor workflow failed')
+                time.sleep(.5)
+            else:raise TimeoutError('Workflow deadline')
+            after=m.counters(c);m.marker(c,run,'COUNTERS_COLLECTED')
+            process.wait(timeout=240)
+            if process.returncode:raise RuntimeError('Nine-actor run/cleanup failed')
+        path=m.collect(c,run,out);record=json.loads((path/'scale-result.json').read_text());session=json.loads((path/'session.json').read_text())
+        topology=m.topology(c)
+        if not record.get('valid') or not record.get('cleanup_ok') or session.get('cleanup_errors') or not session.get('native_pool_labels_restored'):raise ValueError('Quality/cleanup gate failed')
+        if result['topology_before']!=topology:raise ValueError('Proxy topology changed')
+        counters=m.counter_delta(before,after)
+        result.update(status='ok',run_id=run,idle_before=idle,counter_before=before,counter_after=after,
+            private_nic=counters,idle_private_nic=m.counter_delta(idle,before),topology_after=topology,
+            private_nic_tx_bytes=sum(v['tx_bytes'] for v in counters.values()),private_nic_rx_bytes=sum(v['rx_bytes'] for v in counters.values()),
+            workflow_ms=record['workflow']['elapsed_ms'],controller_wall_ms=record['controller_wall_ms'],checks=record['checks'])
+        (path/'scale-measurement.json').write_text(json.dumps(result,indent=2)+'\n')
+        return result
+    except BaseException as exc:
+        result.update(run_id=run,error_type=type(exc).__name__)
+        if process and process.poll() is None:
+            stop=f"from pathlib import Path;import os,signal;p=Path('{pidfile}');pid=int(p.read_text()) if p.exists() else None;cmd=Path('/proc')/str(pid)/'cmdline';os.kill(pid,signal.SIGTERM) if pid and cmd.exists() and b'{label}' in cmd.read_bytes() else None"
+            try:m.remote(c,'node0',stop);process.wait(timeout=240)
+            except Exception:pass
+        if run:
+            try:m.collect(c,run,out)
+            except Exception:pass
+        (out/(label+'-failed.json')).write_text(json.dumps(result,indent=2)+'\n')
+        raise
+    finally:
+        if mode=='llm':m.remote(c,'node0',f"from pathlib import Path;p=Path('{secret}');p.unlink(missing_ok=True);assert not p.exists()")
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('prepare','run'))
+    p.add_argument('--config',type=Path,required=True);p.add_argument('--outdir',type=Path,required=True)
+    p.add_argument('--copies',type=int,choices=(1,10,100),default=100);p.add_argument('--strategy',choices=('staged','balanced_random','actor_cut','transport_aware'),default='staged')
+    p.add_argument('--plan',type=Path);p.add_argument('--mode',choices=('scripted','llm'),default='scripted');p.add_argument('--key-file',type=Path)
+    a=p.parse_args();c=m.cl.config(a.config)
+    with m.Connections(c) as connections:
+        c['_rpc']=connections
+        result=prepare(c) if a.action=='prepare' else execute(c,a.outdir,a.copies,a.strategy,a.plan,a.mode,a.key_file)
+    print(json.dumps(result,indent=2),flush=True)
+
+if __name__=='__main__':main()
