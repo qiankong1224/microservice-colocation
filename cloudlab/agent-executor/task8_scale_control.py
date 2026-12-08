@@ -8,8 +8,11 @@ from pathlib import Path
 import shlex
 import subprocess
 import tarfile
+import tempfile
+import threading
 import time
 import uuid
+import os
 
 import task8_measure as m
 from task8_batch import guard
@@ -17,6 +20,49 @@ import task8_scale as scale
 
 CODE=m.REMOTE+'/task8-scale-code'
 RESULTS=m.REMOTE+'/task8-scale-results'
+
+
+class Connections(m.Connections):
+    """Bounded, diagnostic retries for side-effect-free SSH readiness only."""
+    def __init__(self,c):
+        super().__init__(c)
+        self.diagnostics=Path(tempfile.mkdtemp(prefix='colocation-nine-ssh-'))
+        self.handshake_retries=[]
+
+    def __enter__(self):
+        try:
+            for node in m.cl.NODES:
+                for attempt in range(3):
+                    path=self.diagnostics/(node+'-'+uuid.uuid4().hex[:8]+'.stderr')
+                    fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
+                    with os.fdopen(fd,'wb') as log:
+                        process=subprocess.Popen(m.ssh_args(self.c,node)+['sudo -n python3 -u -c '+shlex.quote(m.RPC_SERVER)],
+                            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
+                    self.processes[node]=process;self.locks[node]=threading.Lock()
+                    try:
+                        if self.call(node,"print('ready')").strip()!=b'ready':raise RuntimeError('Bad readiness reply')
+                        break
+                    except (RuntimeError,OSError,TimeoutError,ValueError) as exc:
+                        self.handshake_retries.append({'node':node,'attempt':attempt+1,'error_type':type(exc).__name__,'diagnostic':str(path)})
+                        self._close(process)
+                        if attempt==2:raise RuntimeError('SSH readiness failed on '+node+'; private diagnostic '+str(path)) from exc
+                        time.sleep(.5)
+            return self
+        except BaseException:self.__exit__(None,None,None);raise
+
+    @staticmethod
+    def _close(process):
+        try:process.stdin.close()
+        except OSError:pass
+        try:process.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            process.terminate()
+            try:process.wait(timeout=5)
+            except subprocess.TimeoutExpired:process.kill();process.wait()
+        if process.stdout:process.stdout.close()
+
+    def __exit__(self,*_):
+        for process in self.processes.values():self._close(process)
 
 
 def refresh_controls(c):
@@ -29,12 +75,7 @@ def refresh_controls(c):
     pool=c.get('_rpc')
     if pool is None:return
     for process in pool.processes.values():
-        try:process.stdin.close()
-        except (OSError,BrokenPipeError):pass
-        if process.poll() is None:process.terminate()
-    for process in pool.processes.values():
-        try:process.wait(timeout=5)
-        except subprocess.TimeoutExpired:process.kill();process.wait()
+        Connections._close(process)
     pool.processes.clear();pool.locks.clear();pool.__enter__()
 
 
@@ -187,7 +228,7 @@ def main():
     p.add_argument('--copies',type=int,choices=(1,10,100),default=100);p.add_argument('--strategy',choices=('staged','balanced_random','actor_cut','transport_aware'),default='staged')
     p.add_argument('--plan',type=Path);p.add_argument('--mode',choices=('scripted','llm'),default='scripted');p.add_argument('--key-file',type=Path)
     a=p.parse_args();c=m.cl.config(a.config)
-    with m.Connections(c) as connections:
+    with Connections(c) as connections:
         c['_rpc']=connections
         result=prepare(c) if a.action=='prepare' else execute(c,a.outdir,a.copies,a.strategy,a.plan,a.mode,a.key_file)
     print(json.dumps(result,indent=2),flush=True)
