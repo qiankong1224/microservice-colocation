@@ -7,6 +7,9 @@ import argparse
 import json
 from pathlib import Path
 import time
+import hashlib
+import random
+import string
 import urllib.parse
 import urllib.request
 import urllib.error
@@ -61,7 +64,8 @@ class Model:
                                                        'Authorization':'Bearer '+self.key})
             try:
                 with urllib.request.urlopen(request, timeout=45) as response:
-                    payload = json.load(response)
+                    response_bytes = response.read()
+                    payload = json.loads(response_bytes)
                 # Provider output is untrusted; a gateway error/response must never echo our credential.
                 payload = json.loads(json.dumps(payload).replace(self.key, '[REDACTED]'))
             except urllib.error.HTTPError as exc:
@@ -85,7 +89,8 @@ class Model:
             arguments = json.loads(call['arguments'])
             meta = {'mode':'llm','api_base_url':self.base_url,'model_requested':self.model,'model':payload.get('model'),
                     'usage':payload.get('usage',{}),'api_call':True,
-                    'response_id':payload.get('id'),'finish_reason':choice.get('finish_reason')}
+                    'response_id':payload.get('id'),'finish_reason':choice.get('finish_reason'),
+                    'http_request_body_bytes':len(request.data),'http_response_body_bytes':len(response_bytes)}
         meta.update(elapsed_ms=round((time.monotonic()-start)*1000,3),
                     tool=definition['function']['name'], arguments=arguments)
         emit('model_action', role=role, **meta)
@@ -170,7 +175,17 @@ def perform(role, context, model, database=None):
     raise RuntimeError('SQL retry budget exhausted')
 
 
+
+def context_blob(case_id, size):
+    if size not in (0,32768,131072):
+        raise ValueError('Only predeclared synthetic context sizes are supported')
+    seed=int.from_bytes(hashlib.sha256(('task8-context:'+case_id).encode()).digest()[:8],'big')
+    rng=random.Random(seed)
+    return ''.join(rng.choices(string.ascii_letters+string.digits,k=size))
+
 def serve(role, request, model, relay, database):
+    size=request.get('sql_context_bytes',0)
+    blobs={c['id']:context_blob(c['id'],size) for c in request['cases']} if role=='sql' and size else {}
     emit('ready',role=role,run_id=request['run_id'],mode=request['mode'])
     for _ in request['cases']:
         message = relay.receive(role, timeout=600)
@@ -179,6 +194,8 @@ def serve(role, request, model, relay, database):
         try:
             result, traces = perform(role,message['context'],model,database)
             payload = {'result':result,'traces':traces,'success':True}
+            if role=='sql' and size:
+                payload['context_blob']=blobs[message['context']['case']['id']]
         except Exception as exc:
             message_text = str(exc)[:400]
             if model.key:
@@ -194,6 +211,8 @@ def serve(role, request, model, relay, database):
 
 def coordinate(request, model, relay):
     results = []
+    size=request.get('sql_context_bytes',0)
+    hashes={c['id']:hashlib.sha256(context_blob(c['id'],size).encode()).hexdigest() for c in request['cases']} if size else {}
     for case in request['cases']:
         started = time.monotonic()
         context = {'case':case}
@@ -214,6 +233,12 @@ def coordinate(request, model, relay):
             output['stages'][role] = {'traces':response['traces'],'result':response['result'],
                                       'stage_wall_ms':round((time.monotonic()-stage_start)*1000,3)}
             if role == 'sql':
+                if size:
+                    blob=response.get('context_blob')
+                    if not isinstance(blob,str) or len(blob.encode())!=size or hashlib.sha256(blob.encode()).hexdigest()!=hashes[case['id']]:
+                        raise ValueError('Synthetic context was truncated or changed')
+                    output['stages'][role]['verified_context_bytes']=size
+                    output['stages'][role]['context_sha256']=hashes[case['id']]
                 context['rows'] = response['result']
             elif role == 'analysis':
                 context['analysis'] = response['result']
@@ -235,6 +260,8 @@ def main():
     request = json.loads(Path(args.request).read_text())
     if request['mode'] not in ('llm','scripted') or not 1 <= len(request['cases']) <= 3:
         raise ValueError('Unsupported execution mode or case budget')
+    if request.get('sql_context_bytes',0) and request['mode']!='scripted':
+        raise ValueError('Synthetic context stress is allowed only in explicitly scripted mode')
     model = Model(request['mode'],request['model'],base_url=request.get('api_base_url','https://api.deepseek.com'))
     relay = Relay(request['relay'],request['run_id'],request['tasks'])
     database = None

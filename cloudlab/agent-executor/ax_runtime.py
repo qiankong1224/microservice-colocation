@@ -61,6 +61,9 @@ class Session:
         self.kubectl = ['kubectl', '--kubeconfig=/etc/kubernetes/admin.conf', '--context', args.context]
         self.axcli = [AX, '--context', args.context, '--namespace', 'ax-system', '--atespace', 'default']
         self.tasks = []
+        self.allowed_templates = set()
+        self.credential_tasks = set()
+        self.native_manager = None
         self.snapshots = {}
         self.changed = []
         self.forward = None
@@ -195,7 +198,11 @@ class Session:
             'metadata': {'name': self.gateway, 'atespace': 'default'}, 'spec': {'egress': egress}}))
         return 'http://' + host
 
-    def task(self, suffix, gateway=False):
+    def task(self, suffix, gateway=False, template=None):
+        if template is not None and template not in self.allowed_templates:
+            raise ValueError('Refuse an unowned/unverified ActorTemplate')
+        profile = ({'ate_template':{'name':template,'atespace':'default'}} if template else
+                   {'image':IMAGE,'resources':{'limits':{'cpu':'500m','memory':'512Mi'}}})
         name = self.id + '-' + suffix
         if name in self.tasks:
             raise ValueError('Task suffix reused')
@@ -203,7 +210,7 @@ class Session:
         self.save()
         self.ax('apply', '-f', '-', data=json.dumps({'apiVersion': 'ax.io/v1alpha1', 'kind': 'Task',
             'metadata': {'name': name, 'atespace': 'default'}, 'spec': {
-                'profile': {'image': IMAGE, 'resources': {'limits': {'cpu': '500m', 'memory': '512Mi'}}},
+                'profile': profile,
                 'commands': ['sh', '-c', 'sleep 900'], 'debug': True,
                 **({'gateway': {'name': self.gateway}} if gateway else {})}}))
         self.ax('resume', 'task', name)  # capacity/permission errors stop, never reset workers
@@ -214,14 +221,19 @@ class Session:
         if filename not in ('agent_llm.py', 'dk', 'stage.py', 'input.txt', 'task7_data.py',
                             'task7_tools.py', 'task7_agent.py', 'task7_request.json'):
             raise ValueError('Unsupported upload filename')
+        if task not in self.tasks:
+            raise ValueError('Refuse upload to an unowned task')
+        if filename=='dk':
+            self.credential_tasks.add(task)  # include an uncertain partial transfer in cleanup
         self.ax('ssh', task, '--', 'sh', '-c',
                 f'umask 077; cat > /tmp/{filename}', data=text)
 
     def release(self, name):
         if name not in self.tasks:
             raise ValueError('Refuse cleanup of unowned task')
-        if getattr(self.args, 'real', False):
+        if name in self.credential_tasks:
             self.ax('ssh', name, '--', 'rm', '-f', '/tmp/dk')
+            self.credential_tasks.remove(name)
         self.ax('suspend', 'task', name)
         self.ax('delete', 'task', name)
         self.tasks.remove(name)
@@ -233,6 +245,11 @@ class Session:
                 self.release(name)
             except Exception:
                 errors.append('task cleanup failed: ' + name)
+        if self.native_manager is not None:
+            try:
+                self.native_manager.close()
+            except Exception:
+                errors.append('owned native template cleanup failed')
         # Do not resize away actors if tasks cannot be cleaned or another user arrived.
         try:
             if self.changed:

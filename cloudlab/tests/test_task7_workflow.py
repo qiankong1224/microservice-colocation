@@ -179,8 +179,8 @@ class MemoryRelay:
 
 
 class WorkflowTests(unittest.TestCase):
-    def workflow(self):
-        request={'run_id':'offline-test','cases':data.CASES,'mode':'scripted'}
+    def workflow(self, context_bytes=0):
+        request={'run_id':'offline-test','cases':data.CASES,'mode':'scripted','sql_context_bytes':context_bytes}
         relay=MemoryRelay()
         with tempfile.TemporaryDirectory() as td, contextlib.redirect_stdout(io.StringIO()):
             db=Path(td)/'sales.sqlite';data.create_database(db)
@@ -197,6 +197,17 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(Counter((m['source'],m['destination']) for m in record['messages']),
                          Counter({(a,b):3 for a,b in [('coordinator','sql'),('sql','coordinator'),('coordinator','analysis'),('analysis','coordinator'),('coordinator','report'),('report','coordinator')]}))
         self.assertTrue(all(m['message_bytes']>0 for m in record['messages']))
+
+    def test_synthetic_context_is_transferred_verified_and_not_published(self):
+        record=self.workflow(32768)
+        self.assertEqual(len(runner.grade(record,data.CASES,GOLDEN,'scripted')),3)
+        for case in record['cases']:
+            self.assertEqual(case['stages']['sql']['verified_context_bytes'],32768)
+        large=[m for m in record['messages'] if m['source']=='sql']
+        self.assertTrue(all(m['message_bytes']>32768 for m in large))
+        self.assertNotIn('context_blob',json.dumps(record))
+        self.assertEqual(agent.context_blob('day',32768),agent.context_blob('day',32768))
+        self.assertNotEqual(agent.context_blob('day',32768),agent.context_blob('region',32768))
 
     def test_wrong_facts_and_missing_case_cannot_pass(self):
         record=self.workflow()

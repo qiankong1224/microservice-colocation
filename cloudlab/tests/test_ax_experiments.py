@@ -154,6 +154,7 @@ class OwnershipTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             session, fake = self.session(td)
             session.ax = Mock()
+            session.tasks.append('owned-a')
             session.upload('owned-a', 'dk', 'test-only-credential', private=True)
             args, kw = session.ax.call_args
             self.assertNotIn('test-only-credential', ' '.join(args))

@@ -65,6 +65,10 @@ def parse_workflow(output):
 def run(args):
     args.actor_count = 4
     args.real = args.mode == 'llm'
+    context_bytes=getattr(args,'sql_context_bytes',0)
+    barrier=getattr(args,'measurement_barrier',False)
+    if context_bytes and args.mode!='scripted':
+        raise ValueError('Synthetic payload stress must not be sent to the real model')
     key = ''
     if args.real:
         if not args.key_file.is_file() or args.key_file.stat().st_mode & 0o077:
@@ -77,19 +81,29 @@ def run(args):
     cases = [next(c for c in CASES if c['id'] == name) for name in args.cases]
     golden_path = HERE / 'fixtures/task7-golden.json'
     golden = json.loads(golden_path.read_text())
+    planned = None
+    if getattr(args,'placement_plan',None):
+        policy = json.loads(args.placement_plan.read_text())
+        planned = policy[args.plan_variant]['placement']
+        if set(planned) != set(ROLES) or Counter(planned.values()) != Counter({'node1':2,'node2':2}) or args.layout != 'split':
+            raise ValueError('Native plans require all four roles and two actor slots per physical worker node')
     with Session(args) as session:
         placement.KC = session.kubectl
         processes, handles = [], []
         coordinator_process = None
-        record = {'schema_version':1,'run_id':session.id,'mode':args.mode,'layout':args.layout,
+        record = {'schema_version':1,'run_id':session.id,'experiment_label':getattr(args,'experiment_label',None),'mode':args.mode,'layout':args.layout,
                   'model_requested':args.model if args.real else None, 'api_base_url':args.api_base_url if args.real else None, 'valid':False,'status':'failed',
                   'case_ids':args.cases,'measurement_scope':'four-role AX workflow, synthetic SQLite data',
-                  'netem_applied':False,'golden_sha256':hashlib.sha256(golden_path.read_bytes()).hexdigest()}
+                  'netem_applied':False,'sql_context_bytes':context_bytes,'measurement_barrier':barrier,'golden_sha256':hashlib.sha256(golden_path.read_bytes()).hexdigest()}
         try:
             relay_url = session.relay(real=args.real, api_host=urlsplit(args.api_base_url).hostname)
-            tasks = {role:session.task(role,gateway=True) for role in ROLES}
-            request = {'run_id':session.id,'mode':args.mode,'model':args.model,
-                       'relay':relay_url,'tasks':tasks,'cases':cases,'api_base_url':args.api_base_url}
+            if planned is not None:
+                from task8_native import NativeTemplates
+                session.native_manager = NativeTemplates(session)
+                session.native_manager.start()
+            tasks = {role:session.task(role,gateway=True,template=session.id+'-'+planned[role] if planned else None) for role in ROLES}
+            request = {'run_id':session.id,'experiment_label':getattr(args,'experiment_label',None),'mode':args.mode,'model':args.model,
+                       'relay':relay_url,'tasks':tasks,'cases':cases,'api_base_url':args.api_base_url,'sql_context_bytes':context_bytes}
             for task in tasks.values():
                 for filename in ('task7_data.py','task7_tools.py','task7_agent.py'):
                     session.upload(task,filename,(HERE/filename).read_text())
@@ -98,7 +112,10 @@ def run(args):
                     session.upload(task,'dk',key,private=True)
             actual = placement.task_nodes(list(tasks.values()))
             validate_placement(actual,args.layout)
+            if planned and any(actual[tasks[role]]['node'] != planned[role] for role in ROLES):
+                raise ValueError('Native selector placement differs from requested role assignment')
             record['placement'] = actual
+            record['placement_policy'] = {'variant':args.plan_variant,'roles':planned} if planned else None
             def argv(role):
                 return session.axcli + ['ssh',tasks[role],'--','python3','/tmp/task7_agent.py','--role',role]
             ready_start = time.monotonic()
@@ -117,6 +134,12 @@ def run(args):
             else:
                 raise TimeoutError('Peer readiness deadline exceeded')
             record['peer_setup_ms'] = round((time.monotonic()-ready_start)*1000,3)
+            if barrier:
+                (session.out/'MEASUREMENT_READY').write_text(json.dumps({'run_id':session.id,'controller_pid':os.getpid(),'experiment_label':getattr(args,'experiment_label',None),'roles':planned,'sql_context_bytes':context_bytes}))
+                for _ in range(240):
+                    if (session.out/'GO').exists():break
+                    time.sleep(.5)
+                else:raise TimeoutError('Measurement start barrier expired')
             start = time.monotonic()
             with (session.out/'coordinator.log').open('w') as coordinator_log:
                 coordinator_process = subprocess.Popen(argv('coordinator'),stdout=coordinator_log,stderr=subprocess.STDOUT,
@@ -131,6 +154,12 @@ def run(args):
                 process.wait(timeout=30)
                 if process.returncode:
                     raise RuntimeError('Peer AX SSH process failed')
+            if barrier:
+                (session.out/'MEASUREMENT_DONE').write_text(str(time.monotonic()))
+                for _ in range(240):
+                    if (session.out/'COUNTERS_COLLECTED').exists():break
+                    time.sleep(.5)
+                else:raise TimeoutError('Measurement end barrier expired')
             workflow = parse_workflow(output)
             if workflow.get('run_id') != session.id:
                 raise ValueError('Workflow run identity mismatch')
@@ -169,7 +198,7 @@ def run(args):
             (session.out/'task7-result.json').write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
     record['cleanup_ok'] = True
     (session.out/'task7-result.json').write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
-    print(json.dumps({'run_id':session.id,'mode':args.mode,'status':record['status'],
+    print(json.dumps({'run_id':session.id,'experiment_label':getattr(args,'experiment_label',None),'mode':args.mode,'status':record['status'],
                       'cases_passed':len(record['checks']),'outdir':str(session.out)},ensure_ascii=False))
     return record
 
@@ -177,6 +206,11 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_arguments(parser)
+    parser.add_argument('--experiment-label',help='opaque local measurement identifier; never a credential')
+    parser.add_argument('--sql-context-bytes',type=int,choices=(0,32768,131072),default=0)
+    parser.add_argument('--measurement-barrier',action='store_true',help='coordinate private-NIC counters; pauses require local measurement controller')
+    parser.add_argument('--placement-plan',type=Path)
+    parser.add_argument('--plan-variant',choices=('baseline','recommended'),default='recommended')
     parser.add_argument('--mode',required=True,choices=('llm','scripted'))
     parser.add_argument('--model',default='deepseek-v4.1-flash')
     parser.add_argument('--api-base-url',default='https://api.wokey.ai/v1')
