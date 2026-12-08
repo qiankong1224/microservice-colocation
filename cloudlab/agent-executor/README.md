@@ -1,10 +1,10 @@
 # AX on CloudLab
 
-> 2026-12-08 更新：[Task7 Wokey真实模型四角色验收](../docs/task7-wokey-20261208.md)已完成三题功能验证，包含报告事实约束修复和最终实机证据。[Task8原生放置与测量说明](README-task8.md)：节点约束、通信规划和功能预检已通过，成对重复实验进行中，暂不宣称性能收益；下文有日期的状态保留为历史快照。
+> 2026-12-08 更新：[Task7 Wokey真实模型四角色验收](../docs/task7-wokey-20261208.md)已完成三题功能验证，包含报告事实约束修复和最终实机证据。[Task8原生放置与测量说明](README-task8.md)：原生放置、通信规划和19对38轮验收已完成；128 KiB固定逻辑条件私网TX均值下降29.66%，尚无工作流加速证据，见[完整结果](../evidence/2026-12-08-task8/README.md)；下文有日期的状态保留为历史快照。
 
 > 2026-12-04 更新：[PR #1 审查修复、当前入口与历史结果订正](../docs/pr1-review-20261204.md)。新增代码经离线回归，尚未实机验收；下文有日期的状态仍是当时快照。
 
-项目身份：用户已明确确认 https://github.com/google/ax 。最初仓库无 Agent Executor 引用，现已无需继续猜测其他候选。Task 7 的完整分析多 Agent 系统与 Task 8 放置优化不在本次范围。
+项目身份：用户已明确确认 https://github.com/google/ax 。最初仓库无 Agent Executor 引用，现已无需继续猜测其他候选。本页初版记录Task6部署；Task7工作流及Task8放置实验的最新状态见页首链接。
 
 依赖与架构：AX CLI → ax-server gRPC/healthz → PostgreSQL + Agent Substrate；Substrate 管理 Actor、WorkerPool、gVisor 沙箱、网络代理与快照。AX Task 是 AX API 资源，不是 Kubernetes CRD，不可直接用 kubectl apply Task。AX 并不自行把普通 Pod 多开副本当作 Agent 集群。
 

@@ -39,7 +39,12 @@ def read_runs(root):
                      'idle_tx_bytes_per_second':sum(v['tx_bytes']/v['elapsed_seconds'] for v in m['idle_private_nic'].values()),
                      'node1_cpu_busy_percent':m['private_nic']['node1']['node_cpu_busy_percent'],
                      'node2_cpu_busy_percent':m['private_nic']['node2']['node_cpu_busy_percent'],
+                     'node1_mem_available_before_bytes':m['counter_before']['node1']['memory_bytes']['MemAvailable'],
+                     'node1_mem_available_after_bytes':m['counter_after']['node1']['memory_bytes']['MemAvailable'],
+                     'node2_mem_available_before_bytes':m['counter_before']['node2']['memory_bytes']['MemAvailable'],
+                     'node2_mem_available_after_bytes':m['counter_after']['node2']['memory_bytes']['MemAvailable'],
                      'api_calls':sum(bool(t.get('api_call')) for t in model_traces),
+                     'models_returned':json.dumps(sorted({t['model'] for t in model_traces if t.get('api_call')})),
                      'api_elapsed_ms':sum(t['elapsed_ms'] for t in model_traces if t.get('api_call')),
                      'api_total_tokens':sum(t.get('usage',{}).get('total_tokens',0) for t in model_traces),
                      'plan_sha256':m['plan_sha256'],**app})
@@ -133,7 +138,14 @@ def main():
     if status['status']!='completed':raise ValueError('Batch is not complete; inspect all failures first')
     rows=read_runs(a.root);pairs=paired(rows);summary=summarize(pairs)
     write_csv(a.output/'runs.csv',rows);write_csv(a.output/'pairs.csv',pairs)
-    result={'conditions':summary,'formal_runs':len(rows),'formal_pairs':len(pairs),'formal_golden_checks':len(rows)*3,
+    diagnostics=[]
+    for condition in summary:
+        group=[r for r in rows if (r['mode'],r['sql_context_bytes'])==(condition['mode'],condition['sql_context_bytes'])]
+        diagnostics.append({'mode':condition['mode'],'sql_context_bytes':condition['sql_context_bytes'],
+            'means_by_variant':{variant:{metric:st.mean(r[metric] for r in group if r['variant']==variant)
+                for metric in ('counter_window_mean_seconds','idle_tx_bytes_per_second','node1_cpu_busy_percent','node2_cpu_busy_percent','api_elapsed_ms')}
+                for variant in ('baseline','recommended')}})
+    result={'conditions':summary,'diagnostics':diagnostics,'formal_runs':len(rows),'formal_pairs':len(pairs),'formal_golden_checks':len(rows)*3,
             'api_calls_including_profile':status['api_calls_used'],'statistical_unit':'paired run, each run contains 3 fixed cases',
             'journal_sha256':hashlib.sha256((a.root/'formal-journal.jsonl').read_bytes()).hexdigest(),
             'scope':'descriptive means and all paired differences; no significance test or latency exclusions; raw NIC counts include AX/background traffic'}
