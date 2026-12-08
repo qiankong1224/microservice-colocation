@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'agent-executor'))
 import task8_native as native
@@ -79,6 +79,23 @@ class NativePlacementTests(unittest.TestCase):
 
 
 class MeasurementSafetyTests(unittest.TestCase):
+    def test_only_explicit_capacity_error_retried_before_measurement(self):
+        with tempfile.TemporaryDirectory() as td:
+            args=argparse.Namespace(exclusive_pools=True,context='test',layout='split',outdir=Path(td))
+            s=ax_runtime.Session(args);s.tasks.append('owned')
+            s.ax=Mock(side_effect=[ax_runtime.CommandFailed(['ax'],'rpc ResourceExhausted: no worker has room for the actor'), 'ok'])
+            with patch.object(ax_runtime.time,'sleep') as sleep:s.resume_owned('owned')
+            self.assertEqual(s.ax.call_count,2);sleep.assert_called_once_with(1)
+            self.assertEqual(len(s.audit['startup_capacity_waits']),1)
+            s.ax=Mock(side_effect=ax_runtime.CommandFailed(['ax'],'permission denied sensitive-fixture'))
+            with self.assertRaises(ax_runtime.CommandFailed) as error:s.resume_owned('owned')
+            self.assertNotIn('sensitive-fixture',str(error.exception));self.assertEqual(s.ax.call_count,1)
+            s.ax=Mock(side_effect=ax_runtime.CommandFailed(['ax'],'no worker has room for the actor'))
+            with patch.object(ax_runtime.time,'monotonic',side_effect=[0,31]):
+                with self.assertRaises(ax_runtime.CommandFailed):s.resume_owned('owned')
+            self.assertEqual(s.ax.call_count,1)
+            with self.assertRaises(ValueError):s.resume_owned('foreign')
+
     def test_counter_delta_rejects_resets_and_interface_drift(self):
         before={n:{'interface':'private','tx_bytes':100,'rx_bytes':200,'tx_packets':5,'rx_packets':8,'monotonic_ns':1000000000} for n in ('node1','node2')}
         after=copy.deepcopy(before)

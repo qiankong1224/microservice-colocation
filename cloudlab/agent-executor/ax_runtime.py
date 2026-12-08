@@ -22,13 +22,20 @@ POOLS = ('ax-workers', 'cloudlab-node2')
 LOCK = 'colocation-experiment-lock'
 
 
+class CommandFailed(RuntimeError):
+    def __init__(self,args,output):
+        # Keep only a classifier, never stderr, provider output, or stdin.
+        self.temporary_worker_capacity = 'no worker has room for the actor' in output.lower()
+        super().__init__('command failed: '+' '.join(args[:5]))
+
+
 def command(args, *, data=None, timeout=120):
     # Never put stdin (which can contain a credential) in exception messages.
     p = subprocess.run(args, input=data, stdin=subprocess.DEVNULL if data is None else None,
                        capture_output=True, text=True,
                        timeout=timeout, env={**os.environ, 'AX_SERVER': '', 'KUBECONFIG': '/etc/kubernetes/admin.conf'})
     if p.returncode:
-        raise RuntimeError('command failed: ' + ' '.join(args[:5]))
+        raise CommandFailed(args,(p.stderr or '')+'\n'+(p.stdout or ''))
     return p.stdout
 
 
@@ -213,8 +220,28 @@ class Session:
                 'profile': profile,
                 'commands': ['sh', '-c', 'sleep 900'], 'debug': True,
                 **({'gateway': {'name': self.gateway}} if gateway else {})}}))
-        self.ax('resume', 'task', name)  # capacity/permission errors stop, never reset workers
+        self.resume_owned(name)
         return name
+
+    def resume_owned(self,name):
+        """Wait for asynchronous worker bookkeeping only before workflow start.
+
+        Never retry model calls, tool work, permission errors, or unknown errors;
+        never change capacity or reset a worker to make an actor fit.
+        """
+        if name not in self.tasks:raise ValueError('Refuse resume of unowned task')
+        deadline=time.monotonic()+30
+        attempt=0
+        while True:
+            try:
+                self.ax('resume','task',name)
+                return
+            except CommandFailed as exc:
+                if not exc.temporary_worker_capacity or time.monotonic()>=deadline:raise
+                attempt+=1
+                self.audit.setdefault('startup_capacity_waits',[]).append({'task':name,'attempt':attempt,'wait_seconds':1})
+                self.save()
+                time.sleep(1)
 
     def upload(self, task, filename, text, private=False):
         # SSH stdin is forwarded by AX v0.4.0-rc.1; credentials never enter argv/source.
