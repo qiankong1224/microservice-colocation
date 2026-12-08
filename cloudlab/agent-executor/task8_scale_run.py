@@ -42,6 +42,7 @@ def grade(workflow,logs,copies,mode):
         if len(group)>(2 if kind=='sql' else 1):raise ValueError('Tool retry budget exceeded')
     traces=[t for _,group in groups for t in group]
     if any(t['model']['mode']!=mode or bool(t['model']['api_call'])!=(mode=='llm') for t in traces):raise ValueError('Mode provenance mismatch')
+    if mode=='llm' and any(not isinstance(t['model'].get('model'),str) or not t['model']['model'] for t in traces):raise ValueError('Missing returned model identifier')
     calls=sum(bool(t['model']['api_call']) for t in traces)
     if calls>14:raise ValueError('Functional-run API budget exceeded')
     return {'questions_passed':len(expected),'api_calls':calls,'model_actions':len(traces),

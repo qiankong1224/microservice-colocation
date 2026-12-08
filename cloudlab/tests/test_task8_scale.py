@@ -1,4 +1,5 @@
 import contextlib
+import copy
 from concurrent.futures import ThreadPoolExecutor
 import io
 import json
@@ -17,6 +18,7 @@ import task7_agent
 from task7_data import CASES
 import task8_scale as scale
 import task8_scale_agent as agent
+import task8_scale_run as runner
 from task8_scale_reference import golden
 from ax_runtime import pool_counts
 
@@ -70,6 +72,7 @@ class ScaleWorkflowTests(unittest.TestCase):
                         try:f.result(timeout=20)
                         except Exception as exc:errors.append(exc)
                     if errors:raise ExceptionGroup('Parallel role failures',errors)
+                artifacts={b:(Path(td)/('sql_'+b+'-rows.json')).read_bytes() for b in scale.BRANCHES}
             line=next(l.removeprefix('SCALE_WORKFLOW_RESULT ') for l in output.getvalue().splitlines() if l.startswith('SCALE_WORKFLOW_RESULT '))
             result=json.loads(line)
             self.assertEqual(result['actor_count'],9)
@@ -80,6 +83,14 @@ class ScaleWorkflowTests(unittest.TestCase):
             self.assertEqual(sum(e['event']=='message_sent' for e in events),14)
             actions=[e for e in events if e['event']=='model_action']
             self.assertEqual(len(actions),11);self.assertFalse(any(e['api_call'] for e in actions))
+            with tempfile.TemporaryDirectory() as check:
+                for branch,raw in artifacts.items():(Path(check)/('sql_'+branch+'-rows.json')).write_bytes(raw)
+                self.assertEqual(runner.grade(result,Path(check),100,'scripted')['questions_passed'],3)
+                fake=copy.deepcopy(result);fake['mode']='llm'
+                traces=fake['coordinator_traces']+fake['validator_traces']
+                for report in fake['reports'].values():traces+=report['sql_traces']+report['analysis_traces']+report['report_traces']
+                for t in traces:t['model'].update(mode='llm',api_call=True)
+                with self.assertRaisesRegex(ValueError,'model identifier'):runner.grade(fake,Path(check),100,'llm')
         finally:
             server.shutdown();server.server_close();thread.join(timeout=3)
 

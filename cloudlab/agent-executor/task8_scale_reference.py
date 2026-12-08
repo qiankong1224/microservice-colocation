@@ -16,4 +16,3 @@ def golden(copies):
         out[case['id']]={'metrics_cents':{k:totals[k] for k in ordered},'top_group':ordered[0],
                          'total_cents':sum(totals.values()),'row_count':row_count}
     return out
-
