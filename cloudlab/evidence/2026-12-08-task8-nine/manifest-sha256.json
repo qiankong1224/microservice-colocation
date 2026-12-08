@@ -1,0 +1,16 @@
+{
+  "archive-provenance.json": "46ef870d60539c1c165b8eb44db4e79ae35c02fea656bf25310f3a61c7dae300",
+  "audit.json": "15a497554bd9d267cba2e04f46520d883e512b169eeeb7b8441872c547f6daa0",
+  "candidate-placements.csv": "c6d06e5fe84a293cd9366e0aeb078c29cc14939745d90f8eb29b761ee1bb7519",
+  "distributions.json": "c8351c87192a19c93de5911288555e305c8abffaacd102306b69c54aaa098a71",
+  "earlier-batches.json": "ad271f8b08fd1b126a9048eb96f8f7cb2e53bb183c153ef166676dc526f4b643",
+  "final-state.json": "8c5317a6ea59ed89c2ff71b423adc472a7eb08a989396649b681fe94b7496a12",
+  "frozen-source-hashes.json": "fff1686bc32251c94e2ff3b8244286ad754dc325f8c1030cc72900c959e79864",
+  "nine-agent-comparison.png": "adccfe3767f928527b4a0086f08a32e44ed078e2dbe53efdcaa609d71dba40eb",
+  "plan.json": "e253507be1101d62052e4d9b0ec7775ec6a310e57a0f61df8d30bb3e19dcaa1f",
+  "preregistration.json": "cee21f798b21d3f2a55019c27d74dbf8d899405ed495cefb19bf9bff0bc1beb7",
+  "protocol-amendment.json": "4bb87a3d50a77aa71ce7bd0a9b7f3e13c940d72dcaacbf102a54aaef6429556d",
+  "real-model-functional.csv": "83b827459560ad5e8470fc91c8698f99748688e26bf99330d66194d1b9082b4a",
+  "summary.json": "352e8401d6e3a1917697277b8f2003c9b4fdd8aa152d1dd17df37dfbd35efacd",
+  "verified-runs.csv": "bea5de055530f9c91069e683ff5d5b8b102653d6593bf2fe1c9293845eef3ae7"
+}

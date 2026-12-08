@@ -1,0 +1,78 @@
+{
+  "created_at": "2026-12-08T15:05:52.864401+00:00",
+  "actor_count": 9,
+  "slots": {
+    "node1": 5,
+    "node2": 4
+  },
+  "fixture_copies": 100,
+  "candidate_assignments": 126,
+  "profile_run_id": "coloc-f84759908a0d",
+  "plan_sha256": "e253507be1101d62052e4d9b0ec7775ec6a310e57a0f61df8d30bb3e19dcaa1f",
+  "schedule": [
+    {
+      "block": 1,
+      "strategy": "transport_aware"
+    },
+    {
+      "block": 1,
+      "strategy": "actor_cut"
+    },
+    {
+      "block": 1,
+      "strategy": "balanced_random"
+    },
+    {
+      "block": 1,
+      "strategy": "staged"
+    },
+    {
+      "block": 2,
+      "strategy": "actor_cut"
+    },
+    {
+      "block": 2,
+      "strategy": "staged"
+    },
+    {
+      "block": 2,
+      "strategy": "balanced_random"
+    },
+    {
+      "block": 2,
+      "strategy": "transport_aware"
+    },
+    {
+      "block": 3,
+      "strategy": "transport_aware"
+    },
+    {
+      "block": 3,
+      "strategy": "actor_cut"
+    },
+    {
+      "block": 3,
+      "strategy": "balanced_random"
+    },
+    {
+      "block": 3,
+      "strategy": "staged"
+    }
+  ],
+  "mode": "scripted",
+  "repeats_per_strategy": 3,
+  "primary_metrics": [
+    "raw worker private-NIC TX sum",
+    "whole parallel-workflow elapsed_ms"
+  ],
+  "counter_scope": "after peers READY through coordinator and peer completion, includes AX control/background; bulk SQL evidence downloaded after counters",
+  "real_model_validation": {
+    "runs_max": 1,
+    "calls_max": 14,
+    "model": "deepseek-v4.1-flash",
+    "api_base_url": "https://api.wokey.ai/v1",
+    "purpose": "functional, not a repeated performance sample"
+  },
+  "stop": "first QC/cleanup/runtime failure; no performance exclusions; expiry>=1h; free disk>=15GiB; no foreign task takeover; original network state preserved",
+  "phase": "separate nine-role pilot; never pooled with original four-role Task8"
+}

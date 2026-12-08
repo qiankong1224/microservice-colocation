@@ -1,0 +1,2444 @@
+{
+  "schema_version": 1,
+  "actor_count": 9,
+  "capacities": {
+    "node1": 5,
+    "node2": 4
+  },
+  "fixture_copies": 100,
+  "source_run_id": "coloc-f84759908a0d",
+  "source_mode": "scripted",
+  "objective": "profiled application bytes; fixed node1 egress and relay; not a latency prediction",
+  "feasible_assignments": 126,
+  "strategies": {
+    "staged": {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 268443,
+      "cross_actor_messages": 4,
+      "estimated_private_application_bytes": 277279,
+      "relay_path_application_bytes": 277279,
+      "model_api_path_body_bytes": 0
+    },
+    "balanced_random": {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 530403,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 532785,
+      "relay_path_application_bytes": 532785,
+      "model_api_path_body_bytes": 0
+    },
+    "actor_cut": {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 78283,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 197243,
+      "relay_path_application_bytes": 197243,
+      "model_api_path_body_bytes": 0
+    },
+    "transport_aware": {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 174733,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 180587,
+      "relay_path_application_bytes": 180587,
+      "model_api_path_body_bytes": 0
+    }
+  },
+  "graph": [
+    {
+      "source": "analysis_day",
+      "destination": "report",
+      "messages": 1,
+      "envelope_bytes": 1491
+    },
+    {
+      "source": "analysis_product",
+      "destination": "report",
+      "messages": 1,
+      "envelope_bytes": 1467
+    },
+    {
+      "source": "analysis_region",
+      "destination": "report",
+      "messages": 1,
+      "envelope_bytes": 1460
+    },
+    {
+      "source": "coordinator",
+      "destination": "sql_day",
+      "messages": 1,
+      "envelope_bytes": 388
+    },
+    {
+      "source": "coordinator",
+      "destination": "sql_product",
+      "messages": 1,
+      "envelope_bytes": 403
+    },
+    {
+      "source": "coordinator",
+      "destination": "sql_region",
+      "messages": 1,
+      "envelope_bytes": 400
+    },
+    {
+      "source": "report",
+      "destination": "validator",
+      "messages": 1,
+      "envelope_bytes": 7801
+    },
+    {
+      "source": "sql_day",
+      "destination": "analysis_day",
+      "messages": 1,
+      "envelope_bytes": 105502
+    },
+    {
+      "source": "sql_day",
+      "destination": "validator",
+      "messages": 1,
+      "envelope_bytes": 105505
+    },
+    {
+      "source": "sql_product",
+      "destination": "analysis_product",
+      "messages": 1,
+      "envelope_bytes": 97520
+    },
+    {
+      "source": "sql_product",
+      "destination": "validator",
+      "messages": 1,
+      "envelope_bytes": 97523
+    },
+    {
+      "source": "sql_region",
+      "destination": "analysis_region",
+      "messages": 1,
+      "envelope_bytes": 57620
+    },
+    {
+      "source": "sql_region",
+      "destination": "validator",
+      "messages": 1,
+      "envelope_bytes": 57623
+    },
+    {
+      "source": "validator",
+      "destination": "coordinator",
+      "messages": 1,
+      "envelope_bytes": 9110
+    }
+  ],
+  "candidates": [
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 167571,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 608169,
+      "relay_path_application_bytes": 608169,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 474243,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 495761,
+      "relay_path_application_bytes": 495761,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 370617,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 600163,
+      "relay_path_application_bytes": 600163,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 272923,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 694937,
+      "relay_path_application_bytes": 694937,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 212674,
+      "cross_actor_messages": 5,
+      "estimated_private_application_bytes": 429594,
+      "relay_path_application_bytes": 429594,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 378590,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 592220,
+      "relay_path_application_bytes": 592220,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 274964,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 696622,
+      "relay_path_application_bytes": 696622,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 174336,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 791396,
+      "relay_path_application_bytes": 791396,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 312067,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 526053,
+      "relay_path_application_bytes": 526053,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 175592,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 584214,
+      "relay_path_application_bytes": 584214,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 288902,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 678988,
+      "relay_path_application_bytes": 678988,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 212689,
+      "cross_actor_messages": 5,
+      "estimated_private_application_bytes": 413645,
+      "relay_path_application_bytes": 413645,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 182294,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 783390,
+      "relay_path_application_bytes": 783390,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 320073,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 518047,
+      "relay_path_application_bytes": 518047,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 206777,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 612821,
+      "relay_path_application_bytes": 612821,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 434350,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 455854,
+      "relay_path_application_bytes": 455854,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 330724,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 560256,
+      "relay_path_application_bytes": 560256,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 233016,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 655030,
+      "relay_path_application_bytes": 655030,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 172781,
+      "cross_actor_messages": 5,
+      "estimated_private_application_bytes": 389687,
+      "relay_path_application_bytes": 389687,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 426392,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 447848,
+      "relay_path_application_bytes": 447848,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 542622,
+      "cross_actor_messages": 11,
+      "estimated_private_application_bytes": 542622,
+      "relay_path_application_bytes": 542622,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 268443,
+      "cross_actor_messages": 4,
+      "estimated_private_application_bytes": 277279,
+      "relay_path_application_bytes": 277279,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 436014,
+      "cross_actor_messages": 10,
+      "estimated_private_application_bytes": 647024,
+      "relay_path_application_bytes": 647024,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 375827,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 381681,
+      "relay_path_application_bytes": 381681,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 265451,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 476455,
+      "relay_path_application_bytes": 476455,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 330739,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 544307,
+      "relay_path_application_bytes": 544307,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 444035,
+      "cross_actor_messages": 10,
+      "estimated_private_application_bytes": 639081,
+      "relay_path_application_bytes": 639081,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 367836,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 373738,
+      "relay_path_application_bytes": 373738,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 337427,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 743483,
+      "relay_path_application_bytes": 743483,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 475220,
+      "cross_actor_messages": 10,
+      "estimated_private_application_bytes": 478140,
+      "relay_path_application_bytes": 478140,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 361910,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 572914,
+      "relay_path_application_bytes": 572914,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 240989,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 631075,
+      "relay_path_application_bytes": 631075,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 164838,
+      "cross_actor_messages": 5,
+      "estimated_private_application_bytes": 365732,
+      "relay_path_application_bytes": 365732,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 265466,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 460506,
+      "relay_path_application_bytes": 460506,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 369868,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 564908,
+      "relay_path_application_bytes": 564908,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 378587,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 512417,
+      "relay_path_application_bytes": 512417,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 274961,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 616819,
+      "relay_path_application_bytes": 616819,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 174333,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 711593,
+      "relay_path_application_bytes": 711593,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 232264,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 446250,
+      "relay_path_application_bytes": 446250,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 370629,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 504411,
+      "relay_path_application_bytes": 504411,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 483939,
+      "cross_actor_messages": 10,
+      "estimated_private_application_bytes": 599185,
+      "relay_path_application_bytes": 599185,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 327926,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 333842,
+      "relay_path_application_bytes": 333842,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 377331,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 703587,
+      "relay_path_application_bytes": 703587,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 435310,
+      "cross_actor_messages": 10,
+      "estimated_private_application_bytes": 438244,
+      "relay_path_application_bytes": 438244,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 322014,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 533018,
+      "relay_path_application_bytes": 533018,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 274976,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 600870,
+      "relay_path_application_bytes": 600870,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 385352,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 695644,
+      "relay_path_application_bytes": 695644,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 427319,
+      "cross_actor_messages": 10,
+      "estimated_private_application_bytes": 430301,
+      "relay_path_application_bytes": 430301,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 278744,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 800046,
+      "relay_path_application_bytes": 800046,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 534703,
+      "cross_actor_messages": 13,
+      "estimated_private_application_bytes": 534703,
+      "relay_path_application_bytes": 534703,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 418473,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 629477,
+      "relay_path_application_bytes": 629477,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 182306,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 687638,
+      "relay_path_application_bytes": 687638,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 224321,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 422295,
+      "relay_path_application_bytes": 422295,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 322029,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 517069,
+      "relay_path_application_bytes": 517069,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 426431,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 621471,
+      "relay_path_application_bytes": 621471,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 215496,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 464504,
+      "relay_path_application_bytes": 464504,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 328792,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 559278,
+      "relay_path_application_bytes": 559278,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 172793,
+      "cross_actor_messages": 5,
+      "estimated_private_application_bytes": 293935,
+      "relay_path_application_bytes": 293935,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 222184,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 663680,
+      "relay_path_application_bytes": 663680,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 280177,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 398337,
+      "relay_path_application_bytes": 398337,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 166867,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 493111,
+      "relay_path_application_bytes": 493111,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 320786,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 551272,
+      "relay_path_application_bytes": 551272,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 164835,
+      "cross_actor_messages": 5,
+      "estimated_private_application_bytes": 285929,
+      "relay_path_application_bytes": 285929,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 265463,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 380703,
+      "relay_path_application_bytes": 380703,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 369865,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 485105,
+      "relay_path_application_bytes": 485105,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 222199,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 647731,
+      "relay_path_application_bytes": 647731,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 264228,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 382388,
+      "relay_path_application_bytes": 382388,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 361922,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 477162,
+      "relay_path_application_bytes": 477162,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 466324,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 581564,
+      "relay_path_application_bytes": 581564,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 158876,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 469156,
+      "relay_path_application_bytes": 469156,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 370271,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 407075,
+      "relay_path_application_bytes": 407075,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 265869,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 511477,
+      "relay_path_application_bytes": 511477,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 165241,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 606251,
+      "relay_path_application_bytes": 606251,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 126146,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 340908,
+      "relay_path_application_bytes": 340908,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 362313,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 399069,
+      "relay_path_application_bytes": 399069,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 475623,
+      "cross_actor_messages": 11,
+      "estimated_private_application_bytes": 493843,
+      "relay_path_application_bytes": 493843,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 222584,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 228500,
+      "relay_path_application_bytes": 228500,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 368239,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 598245,
+      "relay_path_application_bytes": 598245,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 329192,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 332902,
+      "relay_path_application_bytes": 332902,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 215896,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 427676,
+      "relay_path_application_bytes": 427676,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 265854,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 495528,
+      "relay_path_application_bytes": 495528,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 376230,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 590302,
+      "relay_path_application_bytes": 590302,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 321171,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 324959,
+      "relay_path_application_bytes": 324959,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 268846,
+      "cross_actor_messages": 5,
+      "estimated_private_application_bytes": 694704,
+      "relay_path_application_bytes": 694704,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 427779,
+      "cross_actor_messages": 10,
+      "estimated_private_application_bytes": 429361,
+      "relay_path_application_bytes": 429361,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 311549,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 524135,
+      "relay_path_application_bytes": 524135,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 173184,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 582296,
+      "relay_path_application_bytes": 582296,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 118173,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 316953,
+      "relay_path_application_bytes": 316953,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 215881,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 411727,
+      "relay_path_application_bytes": 411727,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 319507,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 516129,
+      "relay_path_application_bytes": 516129,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 322420,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 359162,
+      "relay_path_application_bytes": 359162,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 435716,
+      "cross_actor_messages": 11,
+      "estimated_private_application_bytes": 453936,
+      "relay_path_application_bytes": 453936,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 182691,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 188593,
+      "relay_path_application_bytes": 188593,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 328332,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 558338,
+      "relay_path_application_bytes": 558338,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 289299,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 292995,
+      "relay_path_application_bytes": 292995,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 175989,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 387769,
+      "relay_path_application_bytes": 387769,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 427710,
+      "cross_actor_messages": 11,
+      "estimated_private_application_bytes": 445930,
+      "relay_path_application_bytes": 445930,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 174733,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 180587,
+      "relay_path_application_bytes": 180587,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 275361,
+      "cross_actor_messages": 10,
+      "estimated_private_application_bytes": 275361,
+      "relay_path_application_bytes": 275361,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 378987,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 379763,
+      "relay_path_application_bytes": 379763,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 328317,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 542389,
+      "relay_path_application_bytes": 542389,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 273320,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 277046,
+      "relay_path_application_bytes": 277046,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 371014,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 371820,
+      "relay_path_application_bytes": 371820,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 474640,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 476222,
+      "relay_path_application_bytes": 476222,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node1",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 167968,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 363814,
+      "relay_path_application_bytes": 363814,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 265857,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 415725,
+      "relay_path_application_bytes": 415725,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 376233,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 510499,
+      "relay_path_application_bytes": 510499,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 241374,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 245156,
+      "relay_path_application_bytes": 245156,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 268849,
+      "cross_actor_messages": 5,
+      "estimated_private_application_bytes": 614901,
+      "relay_path_application_bytes": 614901,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 347982,
+      "cross_actor_messages": 10,
+      "estimated_private_application_bytes": 349558,
+      "relay_path_application_bytes": 349558,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 231752,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 444332,
+      "relay_path_application_bytes": 444332,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 368227,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 502493,
+      "relay_path_application_bytes": 502493,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 233416,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 237150,
+      "relay_path_application_bytes": 237150,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 331124,
+      "cross_actor_messages": 9,
+      "estimated_private_application_bytes": 331924,
+      "relay_path_application_bytes": 331924,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 434750,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 436326,
+      "relay_path_application_bytes": 436326,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 268834,
+      "cross_actor_messages": 5,
+      "estimated_private_application_bytes": 598952,
+      "relay_path_application_bytes": 598952,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 332003,
+      "cross_actor_messages": 10,
+      "estimated_private_application_bytes": 333609,
+      "relay_path_application_bytes": 333609,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 426777,
+      "cross_actor_messages": 8,
+      "estimated_private_application_bytes": 428383,
+      "relay_path_application_bytes": 428383,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 530403,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 532785,
+      "relay_path_application_bytes": 532785,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node1",
+        "sql_product": "node2",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 223731,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 420377,
+      "relay_path_application_bytes": 420377,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node2"
+      },
+      "cross_actor_envelope_bytes": 213080,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 462586,
+      "relay_path_application_bytes": 462586,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node2",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 78283,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 197243,
+      "relay_path_application_bytes": 197243,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node2",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 175977,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 292017,
+      "relay_path_application_bytes": 292017,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node1",
+        "sql_day": "node2",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 279603,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 396419,
+      "relay_path_application_bytes": 396419,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 167971,
+      "cross_actor_messages": 7,
+      "estimated_private_application_bytes": 284011,
+      "relay_path_application_bytes": 284011,
+      "model_api_path_body_bytes": 0
+    },
+    {
+      "placement": {
+        "coordinator": "node2",
+        "sql_region": "node2",
+        "analysis_region": "node2",
+        "sql_product": "node2",
+        "analysis_product": "node1",
+        "sql_day": "node1",
+        "analysis_day": "node1",
+        "report": "node1",
+        "validator": "node1"
+      },
+      "cross_actor_envelope_bytes": 263624,
+      "cross_actor_messages": 6,
+      "estimated_private_application_bytes": 380470,
+      "relay_path_application_bytes": 380470,
+      "model_api_path_body_bytes": 0
+    }
+  ],
+  "actual_wire_traffic": false
+}

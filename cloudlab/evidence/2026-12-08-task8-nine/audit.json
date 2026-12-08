@@ -1,0 +1,1224 @@
+[
+  {
+    "run_id": "coloc-b6d92644b046",
+    "mode": "scripted",
+    "strategy": "transport_aware",
+    "roles": {
+      "coordinator": "node2",
+      "sql_region": "node1",
+      "analysis_region": "node2",
+      "sql_product": "node1",
+      "analysis_product": "node2",
+      "sql_day": "node1",
+      "analysis_day": "node1",
+      "report": "node2",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-b6d92644b046-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-b6d92644b046-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-a09b4c1d0860",
+    "mode": "scripted",
+    "strategy": "actor_cut",
+    "roles": {
+      "coordinator": "node2",
+      "sql_region": "node2",
+      "analysis_region": "node2",
+      "sql_product": "node1",
+      "analysis_product": "node1",
+      "sql_day": "node1",
+      "analysis_day": "node1",
+      "report": "node2",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-a09b4c1d0860-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-a09b4c1d0860-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-f6edf0033c70",
+    "mode": "scripted",
+    "strategy": "balanced_random",
+    "roles": {
+      "coordinator": "node2",
+      "sql_region": "node2",
+      "analysis_region": "node1",
+      "sql_product": "node2",
+      "analysis_product": "node1",
+      "sql_day": "node2",
+      "analysis_day": "node1",
+      "report": "node1",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-f6edf0033c70-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-f6edf0033c70-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-e9b5d458d635",
+    "mode": "scripted",
+    "strategy": "staged",
+    "roles": {
+      "coordinator": "node1",
+      "sql_region": "node1",
+      "analysis_region": "node2",
+      "sql_product": "node1",
+      "analysis_product": "node2",
+      "sql_day": "node1",
+      "analysis_day": "node2",
+      "report": "node2",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-e9b5d458d635-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-e9b5d458d635-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-ab4849233869",
+    "mode": "scripted",
+    "strategy": "actor_cut",
+    "roles": {
+      "coordinator": "node2",
+      "sql_region": "node2",
+      "analysis_region": "node2",
+      "sql_product": "node1",
+      "analysis_product": "node1",
+      "sql_day": "node1",
+      "analysis_day": "node1",
+      "report": "node2",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-ab4849233869-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-ab4849233869-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-2ad84ac42d7e",
+    "mode": "scripted",
+    "strategy": "staged",
+    "roles": {
+      "coordinator": "node1",
+      "sql_region": "node1",
+      "analysis_region": "node2",
+      "sql_product": "node1",
+      "analysis_product": "node2",
+      "sql_day": "node1",
+      "analysis_day": "node2",
+      "report": "node2",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-2ad84ac42d7e-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-2ad84ac42d7e-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-fc1a8ef84045",
+    "mode": "scripted",
+    "strategy": "balanced_random",
+    "roles": {
+      "coordinator": "node2",
+      "sql_region": "node2",
+      "analysis_region": "node1",
+      "sql_product": "node2",
+      "analysis_product": "node1",
+      "sql_day": "node2",
+      "analysis_day": "node1",
+      "report": "node1",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-fc1a8ef84045-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-fc1a8ef84045-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-3aca072bae6b",
+    "mode": "scripted",
+    "strategy": "transport_aware",
+    "roles": {
+      "coordinator": "node2",
+      "sql_region": "node1",
+      "analysis_region": "node2",
+      "sql_product": "node1",
+      "analysis_product": "node2",
+      "sql_day": "node1",
+      "analysis_day": "node1",
+      "report": "node2",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-3aca072bae6b-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-3aca072bae6b-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-ffbf44f34278",
+    "mode": "scripted",
+    "strategy": "transport_aware",
+    "roles": {
+      "coordinator": "node2",
+      "sql_region": "node1",
+      "analysis_region": "node2",
+      "sql_product": "node1",
+      "analysis_product": "node2",
+      "sql_day": "node1",
+      "analysis_day": "node1",
+      "report": "node2",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-ffbf44f34278-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-ffbf44f34278-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-19769d448b98",
+    "mode": "scripted",
+    "strategy": "actor_cut",
+    "roles": {
+      "coordinator": "node2",
+      "sql_region": "node2",
+      "analysis_region": "node2",
+      "sql_product": "node1",
+      "analysis_product": "node1",
+      "sql_day": "node1",
+      "analysis_day": "node1",
+      "report": "node2",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-19769d448b98-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-19769d448b98-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-602598d713f5",
+    "mode": "scripted",
+    "strategy": "balanced_random",
+    "roles": {
+      "coordinator": "node2",
+      "sql_region": "node2",
+      "analysis_region": "node1",
+      "sql_product": "node2",
+      "analysis_product": "node1",
+      "sql_day": "node2",
+      "analysis_day": "node1",
+      "report": "node1",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-602598d713f5-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-602598d713f5-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-26a7c0745838",
+    "mode": "scripted",
+    "strategy": "staged",
+    "roles": {
+      "coordinator": "node1",
+      "sql_region": "node1",
+      "analysis_region": "node2",
+      "sql_product": "node1",
+      "analysis_product": "node2",
+      "sql_day": "node1",
+      "analysis_day": "node2",
+      "report": "node2",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "7944300a65c632f5a9c74c0f91ab04d7b8c80980ab3ce737060af87b7497533f",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-26a7c0745838-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-26a7c0745838-node2"
+      }
+    ],
+    "api_calls": 0,
+    "model_http_body_bytes": {
+      "request": 0,
+      "response": 0
+    }
+  },
+  {
+    "run_id": "coloc-6b9e45f03818",
+    "mode": "llm",
+    "strategy": "transport_aware",
+    "roles": {
+      "coordinator": "node2",
+      "sql_region": "node1",
+      "analysis_region": "node2",
+      "sql_product": "node1",
+      "analysis_product": "node2",
+      "sql_day": "node1",
+      "analysis_day": "node1",
+      "report": "node2",
+      "validator": "node1"
+    },
+    "branch_checks": {
+      "region": {
+        "facts": {
+          "metrics_cents": {
+            "south": 17825000,
+            "north": 13650000,
+            "east": 4050000,
+            "west": 950000
+          },
+          "top_group": "south",
+          "total_cents": 36475000
+        },
+        "row_count": 1200,
+        "row_sha256": "be759ae864a1e17c3a8e7dcec4a127f2363f9fcd8d49036cc6ff7da80b74d182",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "product": {
+        "facts": {
+          "metrics_cents": {
+            "widget": 17780000,
+            "gadget": 9397500,
+            "gizmo": 9360000,
+            "adapter": 1440000
+          },
+          "top_group": "widget",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "16890663e6bd08fc0a83f21cbbeb694d823a588a53b349d46f686edf103a0c10",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      },
+      "day": {
+        "facts": {
+          "metrics_cents": {
+            "2026-12-01": 20800000,
+            "2026-12-02": 13575000,
+            "2026-12-03": 2100000,
+            "2026-12-05": 972500,
+            "2026-12-04": 530000
+          },
+          "top_group": "2026-12-01",
+          "total_cents": 37977500
+        },
+        "row_count": 2000,
+        "row_sha256": "e80ade30e9c13a69055216166b341127416c6782b40a09e39e59f4e3458081e6",
+        "checks_passed": [
+          "sum",
+          "ranking",
+          "report_facts",
+          "row_hash"
+        ]
+      }
+    },
+    "template_deletion_receipts": [
+      {
+        "action": "deleted",
+        "name": "coloc-6b9e45f03818-node1"
+      },
+      {
+        "action": "deleted",
+        "name": "coloc-6b9e45f03818-node2"
+      }
+    ],
+    "api_calls": 11,
+    "model_http_body_bytes": {
+      "request": 23403,
+      "response": 12866
+    }
+  }
+]

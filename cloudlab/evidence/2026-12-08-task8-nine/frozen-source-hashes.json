@@ -1,0 +1,17 @@
+{
+  "ax_runtime.py": "4473baf7338ff2348700ea428f0c7659853b9d3947df3940030e4e7971b8189a",
+  "placement.py": "e8b72cf5e386c96e3154be296ea0d88472fba7de9b1a4f4abc6200c04aea7667",
+  "relay.py": "80440787d58f3460275eee17c2e7ee42c79a13a134308823b08605818e32b1ea",
+  "task7_data.py": "ebf792c1761fb67bbdf93a63acc4ba9d992a2c080d049d385b6512de2fce257d",
+  "task7_tools.py": "a2b00cfb364c4bc8c504dbabfb20bd09b29ad4b413d7ceaedd6029c49c83b3ab",
+  "task7_agent.py": "a1a23d3c31844e78ff571ef9c7ba935ed2c540c260af085db8ec7039acc581d0",
+  "task8_plan.py": "b40635b6ca7f94b8c2f782246c8da2bf1be41c6cd2e2f8a54583e5d886fd9f90",
+  "task8_native.py": "8508240354c2e513ee1a784c5bc0cde8419d31637891824264bfaa952520072e",
+  "task8_scale.py": "f0fd18984196eba6c9db89a5152de6942b5fc6eb6bfc7a3633272c9eb176a5e2",
+  "task8_scale_reference.py": "25ca8aea6ad31c395ed14bc10132bc4b3032054f5e4f24e7099f0f06d4a476fb",
+  "task8_scale_agent.py": "0481fff1e7234cb76b33792a84f7aeb7dfc6f2e1a2518372390fe821d0551371",
+  "task8_scale_run.py": "fc6376ddd56eab3e7ba768ecbd86456776f3a331482b89a95e3875107af8a588",
+  "task8_scale_control.py": "ccbc36c7eeb4c9c52a3b381ead32f6b8e15dca5e5ac58aadaa87f7b150bde03e",
+  "task8_measure.py": "f3c878fadc703517fc90d3a395856414cff2730b8f4d5c0c72a35ebe1c613d9a",
+  "task8_batch.py": "983d33208ca271c38c9c8004d4178591584a6578327cf4f36bd75272f53118fc"
+}

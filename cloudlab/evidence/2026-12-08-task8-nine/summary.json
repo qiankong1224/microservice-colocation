@@ -1,0 +1,168 @@
+{
+  "actor_count": 9,
+  "node_slots": {
+    "node1": 5,
+    "node2": 4
+  },
+  "candidate_count": 126,
+  "distinct_strategy_layouts": 4,
+  "scripted_runs": 12,
+  "scripted_questions_passed": 36,
+  "real_model_functional": {
+    "run_id": "coloc-6b9e45f03818",
+    "block": null,
+    "mode": "llm",
+    "strategy": "transport_aware",
+    "actor_count": 9,
+    "fixture_copies": 100,
+    "questions_passed": 3,
+    "api_calls": 11,
+    "models_returned": "[\"deepseek-v4.1-flash-1017\", \"deepseek-v4.1-flash:1017\"]",
+    "workflow_ms": 21550.768,
+    "controller_wall_ms": 25264.237,
+    "private_nic_tx_bytes": 6017168,
+    "private_nic_rx_bytes": 6123099,
+    "counter_window_mean_seconds": 26.9145553815,
+    "idle_tx_bytes_per_second": 265956.71428514185,
+    "node1_cpu_busy_percent": 2.0369510723238324,
+    "node2_cpu_busy_percent": 1.1650904046416153,
+    "startup_capacity_retries": 1,
+    "coordinator_node": "node2",
+    "sql_region_node": "node1",
+    "analysis_region_node": "node2",
+    "sql_product_node": "node1",
+    "analysis_product_node": "node2",
+    "sql_day_node": "node1",
+    "analysis_day_node": "node1",
+    "report_node": "node2",
+    "validator_node": "node1",
+    "cross_actor_envelope_bytes": 183988,
+    "cross_actor_messages": 8,
+    "estimated_private_application_bytes": 193492,
+    "relay_path_application_bytes": 193492,
+    "model_api_path_body_bytes": 0
+  },
+  "conditions": [
+    {
+      "strategy": "staged",
+      "runs": 3,
+      "metrics": {
+        "private_nic_tx_bytes": {
+          "mean": 2279903,
+          "min": 2140805,
+          "max": 2360782,
+          "reduction_percent_vs_staged": 0.0
+        },
+        "workflow_ms": {
+          "mean": 831.6386666666667,
+          "min": 773.259,
+          "max": 899.557,
+          "reduction_percent_vs_staged": 0.0
+        },
+        "controller_wall_ms": {
+          "mean": 4474.278,
+          "min": 4374.086,
+          "max": 4574.314,
+          "reduction_percent_vs_staged": 0.0
+        },
+        "estimated_private_application_bytes": {
+          "mean": 277280.6666666667,
+          "min": 277279,
+          "max": 277283,
+          "reduction_percent_vs_staged": 0.0
+        }
+      }
+    },
+    {
+      "strategy": "balanced_random",
+      "runs": 3,
+      "metrics": {
+        "private_nic_tx_bytes": {
+          "mean": 2469909.3333333335,
+          "min": 2278819,
+          "max": 2725335,
+          "reduction_percent_vs_staged": -8.33396567017691
+        },
+        "workflow_ms": {
+          "mean": 860.974,
+          "min": 794.508,
+          "max": 939.35,
+          "reduction_percent_vs_staged": -3.5274133477840524
+        },
+        "controller_wall_ms": {
+          "mean": 4591.014666666667,
+          "min": 4474.173,
+          "max": 4774.323,
+          "reduction_percent_vs_staged": -2.609061543933271
+        },
+        "estimated_private_application_bytes": {
+          "mean": 532785.6666666666,
+          "min": 532784,
+          "max": 532789,
+          "reduction_percent_vs_staged": -92.14670574460051
+        }
+      }
+    },
+    {
+      "strategy": "actor_cut",
+      "runs": 3,
+      "metrics": {
+        "private_nic_tx_bytes": {
+          "mean": 2008302,
+          "min": 1776789,
+          "max": 2382784,
+          "reduction_percent_vs_staged": 11.912831379229731
+        },
+        "workflow_ms": {
+          "mean": 900.399,
+          "min": 744.908,
+          "max": 1119.673,
+          "reduction_percent_vs_staged": -8.268053914440399
+        },
+        "controller_wall_ms": {
+          "mean": 4691.4529999999995,
+          "min": 4474.585,
+          "max": 4875.288,
+          "reduction_percent_vs_staged": -4.853855750581418
+        },
+        "estimated_private_application_bytes": {
+          "mean": 197243.66666666666,
+          "min": 197242,
+          "max": 197246,
+          "reduction_percent_vs_staged": 28.864976762414024
+        }
+      }
+    },
+    {
+      "strategy": "transport_aware",
+      "runs": 3,
+      "metrics": {
+        "private_nic_tx_bytes": {
+          "mean": 1785699.6666666667,
+          "min": 1579201,
+          "max": 1937551,
+          "reduction_percent_vs_staged": 21.676506997593023
+        },
+        "workflow_ms": {
+          "mean": 991.9366666666667,
+          "min": 845.209,
+          "max": 1231.112,
+          "reduction_percent_vs_staged": -19.274957553681165
+        },
+        "controller_wall_ms": {
+          "mean": 4758.239666666666,
+          "min": 4374.496,
+          "max": 5175.454,
+          "reduction_percent_vs_staged": -6.346536059374633
+        },
+        "estimated_private_application_bytes": {
+          "mean": 180587.66666666666,
+          "min": 180580,
+          "max": 180592,
+          "reduction_percent_vs_staged": 34.871886728489315
+        }
+      }
+    }
+  ],
+  "scope": "Three repeated scripted pilots per strategy; one real-model functionality run separately; no significance test or general speedup claim; worker NIC includes background and control traffic"
+}

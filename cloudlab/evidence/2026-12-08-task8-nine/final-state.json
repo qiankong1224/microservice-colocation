@@ -1,0 +1,29 @@
+{
+  "verified_at_utc": "2026-12-08T15:30:31.491356+00:00",
+  "task": "Task8 nine-agent extension",
+  "original_addresses_and_default_routes_unchanged": true,
+  "baseline_sha256": "979dcd010f2a866f639479024b9952e7415b5b27b0700315fdae93794353c093",
+  "current_sha256": "979dcd010f2a866f639479024b9952e7415b5b27b0700315fdae93794353c093",
+  "private_qdisc_roots": {
+    "node1": [
+      "mq"
+    ],
+    "node2": [
+      "mq"
+    ]
+  },
+  "final_state": {
+    "active_or_suspended_ax_tasks": 0,
+    "remaining_gateways": 0,
+    "worker_replicas": {
+      "ax-workers": 1,
+      "cloudlab-node2": 1
+    },
+    "experiment_lock_present": false,
+    "controller_credential_present": false,
+    "credential_directory_mode": "0o700",
+    "credential_directory_empty": true,
+    "native_pool_labels_absent": true,
+    "owned_helper_jobs_remaining": 0
+  }
+}

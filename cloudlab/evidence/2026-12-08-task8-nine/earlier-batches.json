@@ -1,0 +1,24 @@
+{
+  "initial": {
+    "status": "failed",
+    "completed_scripted_runs": 2,
+    "api_calls": 0,
+    "events": [
+      {
+        "event": "campaign_failed",
+        "error_type": "RuntimeError"
+      }
+    ]
+  },
+  "campaign-v2": {
+    "status": "failed",
+    "completed_scripted_runs": 0,
+    "api_calls": 0,
+    "events": [
+      {
+        "event": "campaign_failed",
+        "error_type": "RuntimeError"
+      }
+    ]
+  }
+}

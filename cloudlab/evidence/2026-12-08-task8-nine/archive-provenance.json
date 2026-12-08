@@ -1,0 +1,7 @@
+{
+  "execution_commit": "54518be",
+  "campaign": "campaign-v3",
+  "journal_sha256": "2d5b419288473549483155bece7402478338b59f602f10d24ffaa150c1197be1",
+  "readiness_ssh_retries": 0,
+  "llm_calls": 11
+}

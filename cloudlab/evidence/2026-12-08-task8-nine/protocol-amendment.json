@@ -1,0 +1,29 @@
+{
+  "registered_at_utc": "2026-12-08T14:54:40.764768+00:00",
+  "reason": "SSH measurement RPC channel closed before GO; prior process-group cancellation killed AX forward, blocking task cleanup; templates had then been deleted too early. Original failure and exact UUID recovery are preserved.",
+  "initial_valid_runs": 2,
+  "initial_failed_run": "coloc-2c8b34149088",
+  "failure_before_GO": true,
+  "initial_results_scope": "engineering/initial pilot only; not pooled with fixed-connection primary measurements",
+  "primary_root": "campaign-v3",
+  "schedule_and_plan_unchanged": true,
+  "workload_actor_sources_unchanged": [
+    "task7_data.py",
+    "task7_tools.py",
+    "task7_agent.py",
+    "task8_scale.py",
+    "task8_scale_agent.py"
+  ],
+  "changes": [
+    "refresh only measurement SSH channels after READY and before idle/counter sampling",
+    "send SIGTERM only to verified Python controller, preserving AX forward",
+    "idempotent stop marker prevents duplicate signals",
+    "retain native templates while any owned task remains",
+    "separate preserved failed session and successful recovery receipt",
+    "Capture SSH stderr privately and retry only side-effect-free readiness handshakes up to3 times; graceful channel close; no replay of remote mutations/model/workflow work"
+  ],
+  "verification": "92 Python tests and a real CloudLab nine-sandbox pre-GO cancellation test passed; restored1+1 and zero owned tasks",
+  "sampling": "restart all12 predetermined scripted runs in separate directory; then at most1 real-model functional run, max14 APIcalls",
+  "updated_at_utc": "2026-12-08T15:05:52.822295+00:00",
+  "additional_observation": "v2 also failed before GO while reopening a measurement channel; new controller-only stop cleaned all tasks/templates and restored1+1. Standalone SSH/RPC/refresh probes pass; precise intermittent EOF cause unconfirmed."
+}
