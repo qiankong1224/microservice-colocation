@@ -1,0 +1,24 @@
+{
+  "run_id": "coloc-6478bd1c0490",
+  "context": "kubernetes-admin@kubernetes",
+  "layout": "split",
+  "status": "finished",
+  "desired_pool_counts": {
+    "ax-workers": 2,
+    "cloudlab-node2": 2
+  },
+  "pool_snapshots": {
+    "ax-workers": {
+      "uid": "f2f2ee1f-62f7-4141-b5c0-f5680bba5129",
+      "replicas": 1
+    },
+    "cloudlab-node2": {
+      "uid": "e6bf601f-463d-4b76-8aff-af6b9ff49dac",
+      "replicas": 1
+    }
+  },
+  "owned_tasks": [],
+  "relay_namespace": "coloc-6478bd1c0490",
+  "gateway": "coloc-6478bd1c0490-gw",
+  "cleanup_errors": []
+}

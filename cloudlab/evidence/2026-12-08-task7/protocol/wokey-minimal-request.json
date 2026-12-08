@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "api_base_url": "https://api.wokey.ai/v1",
+  "model_requested": "deepseek-v4.1-flash",
+  "model_returned": "deepseek-v4.1-flash-1017",
+  "http_status": 200,
+  "elapsed_ms": 1220.775,
+  "finish_reason": "stop",
+  "content": "OK",
+  "usage": {
+    "prompt_tokens": 35,
+    "total_tokens": 47,
+    "completion_tokens": 12,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "image_tokens": 0,
+      "text_tokens": 35
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9,
+      "text_tokens": 2
+    }
+  }
+}

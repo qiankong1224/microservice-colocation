@@ -27,6 +27,25 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_POST(self):
+        if self.path != '/send':
+            self._send(404, 'no'); return
+        try:
+            size = int(self.headers.get('Content-Length', '0'))
+            if not 1 <= size <= 262144:
+                self._send(413, 'invalid message length'); return
+            data = json.loads(self.rfile.read(size))
+            to, msg = data['to'], data['msg']
+            if not isinstance(to, str) or not to or not isinstance(msg, str):
+                raise ValueError('Invalid message')
+        except (ValueError, KeyError, TypeError):
+            self._send(400, 'invalid message'); return
+        with lock:
+            msgs.setdefault(to, []).append(msg)
+            stats['sent'] += 1
+            lock.notify_all()
+        self._send(200, 'ok')
+
     def do_GET(self):
         u = urlparse(self.path)
         q = parse_qs(u.query)

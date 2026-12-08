@@ -1,0 +1,94 @@
+{
+  "run_id": "coloc-74f527db0c88",
+  "mode": "llm",
+  "status": "ok",
+  "valid": true,
+  "cleanup_ok": true,
+  "api_base_url": "https://api.wokey.ai/v1",
+  "model_requested": "deepseek-v4.1-flash",
+  "model_returned": [
+    "deepseek-v4.1-flash-1017"
+  ],
+  "model_api_calls": 12,
+  "prompt_tokens": 8056,
+  "completion_tokens": 1748,
+  "total_tokens": 9804,
+  "checks": [
+    {
+      "case_id": "region",
+      "facts_match": true,
+      "model_actions": 4,
+      "sql_attempts": 1
+    },
+    {
+      "case_id": "product",
+      "facts_match": true,
+      "model_actions": 4,
+      "sql_attempts": 1
+    },
+    {
+      "case_id": "day",
+      "facts_match": true,
+      "model_actions": 4,
+      "sql_attempts": 1
+    }
+  ],
+  "placement": {
+    "coloc-74f527db0c88-coordinator": {
+      "worker_ip": "10.244.1.13",
+      "worker_pod": "ax-workers-545ddc67b9-s22t4",
+      "node": "node1"
+    },
+    "coloc-74f527db0c88-sql": {
+      "worker_ip": "10.244.2.15",
+      "worker_pod": "cloudlab-node2-5d5564c44b-xbdhc",
+      "node": "node2"
+    },
+    "coloc-74f527db0c88-analysis": {
+      "worker_ip": "10.244.1.19",
+      "worker_pod": "ax-workers-545ddc67b9-zqm55",
+      "node": "node1"
+    },
+    "coloc-74f527db0c88-report": {
+      "worker_ip": "10.244.2.18",
+      "worker_pod": "cloudlab-node2-5d5564c44b-vdmvv",
+      "node": "node2"
+    }
+  },
+  "controller_wall_ms": 31174.796,
+  "cases": [
+    {
+      "id": "region",
+      "case_wall_ms": 10324.864,
+      "coordinator_wall_ms": 3675.556,
+      "stage_wall_ms": {
+        "sql": 2148.046,
+        "analysis": 2124.742,
+        "report": 2376.394
+      },
+      "total_cents": 364750
+    },
+    {
+      "id": "product",
+      "case_wall_ms": 8312.501,
+      "coordinator_wall_ms": 2545.882,
+      "stage_wall_ms": {
+        "sql": 1725.01,
+        "analysis": 1720.59,
+        "report": 2320.915
+      },
+      "total_cents": 379775
+    },
+    {
+      "id": "day",
+      "case_wall_ms": 8805.475,
+      "coordinator_wall_ms": 3559.127,
+      "stage_wall_ms": {
+        "sql": 1954.551,
+        "analysis": 1539.58,
+        "report": 1752.081
+      },
+      "total_cents": 379775
+    }
+  ]
+}

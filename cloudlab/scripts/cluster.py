@@ -58,9 +58,12 @@ def ssh(c, node, script, args=(), capture=False, sudo=False):
     i = NODES.index(node)
     (ROOT / '.state').mkdir(exist_ok=True, mode=0o700)
     command = ('sudo -n ' if sudo else '') + 'bash -s -- ' + shlex.join([str(x) for x in args])
+    multiplex = (['-o', 'ControlMaster=no', '-o', 'ControlPath=none']
+                 if c.get('SSH_MULTIPLEX', 'yes') == 'no' else
+                 ['-o', 'ControlMaster=auto', '-o', 'ControlPersist=600',
+                  '-o', f'ControlPath={ROOT}/.state/s-{node}-{hashlib.sha256(c[f"NODE{i}_SSH"].encode()).hexdigest()[:8]}'])
     return run(['ssh', '-F', c.get('SSH_CONFIG', str(Path.home()/'.ssh/config')), '-i', c['SSH_KEY'], '-p', c.get(f'NODE{i}_PORT', '22'),
-                '-o', 'ControlMaster=auto', '-o', 'ControlPersist=600',
-                '-o', f'ControlPath={ROOT}/.state/s-{node}-{hashlib.sha256(c[f"NODE{i}_SSH"].encode()).hexdigest()[:8]}', '-E', str(ROOT/'.state/ssh.log'),
+                *multiplex, '-E', str(ROOT/'.state/ssh.log'),
                 '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=3', '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes', '-o', 'ConnectionAttempts=2', '-o', 'ConnectTimeout=20',
                 '-o', 'StrictHostKeyChecking=yes', '-o', f"UserKnownHostsFile={c['SSH_KNOWN_HOSTS']}",
                 c[f'NODE{i}_SSH'], command], input='set -euo pipefail\n' + script,

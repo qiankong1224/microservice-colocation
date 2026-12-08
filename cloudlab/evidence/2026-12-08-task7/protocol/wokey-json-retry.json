@@ -1,0 +1,26 @@
+{
+  "http_success": true,
+  "valid_json": true,
+  "exact_fields": true,
+  "value": {
+    "ok": true,
+    "check": "task7"
+  },
+  "content": "{\"ok\": true,\n \"check\": \"task7\" }",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 40,
+    "total_tokens": 55,
+    "completion_tokens": 15,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "image_tokens": 0,
+      "text_tokens": 40
+    },
+    "completion_tokens_details": {
+      "text_tokens": 15
+    }
+  },
+  "model_returned": "deepseek-v4.1-flash-1017",
+  "elapsed_ms": 1605.375
+}

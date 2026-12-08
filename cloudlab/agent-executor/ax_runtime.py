@@ -32,10 +32,12 @@ def command(args, *, data=None, timeout=120):
     return p.stdout
 
 
-def pool_counts(layout):
+def pool_counts(layout, actor_count=2):
     if layout not in ('local', 'split'):
         raise ValueError('unknown layout')
-    return (2, 0) if layout == 'local' else (1, 1)
+    if actor_count not in (2, 4):
+        raise ValueError('Only bounded two/four actor experiments supported')
+    return (actor_count, 0) if layout == 'local' else (actor_count // 2, actor_count // 2)
 
 
 def add_arguments(parser):
@@ -64,7 +66,7 @@ class Session:
         self.forward = None
         self.locked = self.namespace_created = self.gateway_created = False
         self.audit = {'run_id': self.id, 'context': args.context, 'layout': args.layout,
-                      'status': 'starting', 'desired_pool_counts': dict(zip(POOLS, pool_counts(args.layout))),
+                      'status': 'starting', 'desired_pool_counts': dict(zip(POOLS, pool_counts(args.layout, getattr(args, 'actor_count', 2)))),
                       'pool_snapshots': self.snapshots, 'owned_tasks': self.tasks,
                       'relay_namespace': self.ns, 'gateway': self.gateway}
 
@@ -132,11 +134,12 @@ class Session:
                 self.snapshots[name] = {'uid': obj['metadata']['uid'],
                                         'replicas': obj['spec'].get('replicas', 1)}
             self.save()  # durable original replicas before the first mutation
-            for name, count in zip(POOLS, pool_counts(self.args.layout)):
+            for name, count in zip(POOLS, pool_counts(self.args.layout, getattr(self.args, 'actor_count', 2))):
                 self.changed.append((name, count))  # also restore an uncertain partial failure
                 self.kc('-n', 'ate-workers', 'patch', 'workerpool', name, '--type=merge',
                         '-p', json.dumps({'spec': {'replicas': count}}))
-            expected = {'node1': 2} if self.args.layout == 'local' else {'node1': 1, 'node2': 1}
+            counts = pool_counts(self.args.layout, getattr(self.args, 'actor_count', 2))
+            expected = {node: count for node, count in zip(('node1','node2'), counts) if count}
             for _ in range(80):
                 pods = json.loads(self.kc('-n', 'ate-workers', 'get', 'pods', '-o', 'json'))['items']
                 live = [p for p in pods if not p['metadata'].get('deletionTimestamp')]
@@ -157,7 +160,7 @@ class Session:
             self.__exit__(*__import__('sys').exc_info())
             raise
 
-    def relay(self, real=False):
+    def relay(self, real=False, api_host="api.deepseek.com"):
         self.apply({'apiVersion': 'v1', 'kind': 'Namespace',
                     'metadata': {'name': self.ns, 'labels': {'cloudlab-owner': 'colocation'}}}, create=True)
         self.namespace_created = True
@@ -183,7 +186,9 @@ class Session:
         host = f'relay.{self.ns}.svc.cluster.local'
         egress = [{'http': {'hostnames': [host]}}]
         if real:
-            egress.append({'https': {'hostnames': ['api.deepseek.com']}})
+            if api_host not in ('api.deepseek.com','api.wokey.ai'):
+                raise ValueError('Model Gateway hostname must match explicitly supported provider')
+            egress.append({'https': {'hostnames': [api_host]}})
         # Register before apply, so an uncertain command result is still cleaned.
         self.gateway_created = True
         self.ax('apply', '-f', '-', data=json.dumps({'apiVersion': 'ax.io/v1alpha1', 'kind': 'Gateway',
@@ -206,7 +211,8 @@ class Session:
 
     def upload(self, task, filename, text, private=False):
         # SSH stdin is forwarded by AX v0.4.0-rc.1; credentials never enter argv/source.
-        if filename not in ('agent_llm.py', 'dk', 'stage.py', 'input.txt'):
+        if filename not in ('agent_llm.py', 'dk', 'stage.py', 'input.txt', 'task7_data.py',
+                            'task7_tools.py', 'task7_agent.py', 'task7_request.json'):
             raise ValueError('Unsupported upload filename')
         self.ax('ssh', task, '--', 'sh', '-c',
                 f'umask 077; cat > /tmp/{filename}', data=text)

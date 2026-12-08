@@ -1,0 +1,1130 @@
+{
+  "schema_version": 1,
+  "run_id": "coloc-6478bd1c0490",
+  "mode": "llm",
+  "layout": "split",
+  "model_requested": "deepseek-v4.1-flash",
+  "api_base_url": "https://api.wokey.ai/v1",
+  "valid": true,
+  "status": "ok",
+  "case_ids": [
+    "region",
+    "product",
+    "day"
+  ],
+  "measurement_scope": "four-role AX workflow, synthetic SQLite data",
+  "netem_applied": false,
+  "golden_sha256": "d3fec7fa49cbe2405dd26dd782880fc54ad4e733d5a3af090a2a5ca7a8964a87",
+  "placement": {
+    "coloc-6478bd1c0490-coordinator": {
+      "worker_ip": "10.244.1.13",
+      "worker_pod": "ax-workers-545ddc67b9-s22t4",
+      "node": "node1"
+    },
+    "coloc-6478bd1c0490-sql": {
+      "worker_ip": "10.244.2.15",
+      "worker_pod": "cloudlab-node2-5d5564c44b-xbdhc",
+      "node": "node2"
+    },
+    "coloc-6478bd1c0490-analysis": {
+      "worker_ip": "10.244.1.17",
+      "worker_pod": "ax-workers-545ddc67b9-zg7d9",
+      "node": "node1"
+    },
+    "coloc-6478bd1c0490-report": {
+      "worker_ip": "10.244.2.17",
+      "worker_pod": "cloudlab-node2-5d5564c44b-sgdj6",
+      "node": "node2"
+    }
+  },
+  "peer_setup_ms": 4009.79,
+  "controller_wall_ms": 35635.54,
+  "checks": [
+    {
+      "case_id": "region",
+      "facts_match": true,
+      "model_actions": 4,
+      "sql_attempts": 1
+    },
+    {
+      "case_id": "product",
+      "facts_match": true,
+      "model_actions": 4,
+      "sql_attempts": 1
+    },
+    {
+      "case_id": "day",
+      "facts_match": true,
+      "model_actions": 4,
+      "sql_attempts": 1
+    }
+  ],
+  "workflow": {
+    "run_id": "coloc-6478bd1c0490",
+    "mode": "llm",
+    "cases": [
+      {
+        "case_id": "region",
+        "question": "统计2026年12月1日至3日（含首尾）已完成订单中，各区域的销售营收，指出最高的区域。排除取消订单，按实际成交单价乘数量计算。",
+        "plan": {
+          "steps": [
+            {
+              "role": "sql",
+              "instruction": "从订单表提取2026-12-01至2026-12-03（含首尾）的已完成订单明细：订单ID、区域(region)、实际成交单价、数量、排除取消订单。仅取必要字段，结果为明细行，不做聚合。"
+            },
+            {
+              "role": "analysis",
+              "instruction": "用Python按区域汇总营收（成交单价×数量，单位整数分），计算各区域总营收并降序排序，指出营收最高的区域，同时给出区域数、订单数/明细数等基础校验信息。"
+            },
+            {
+              "role": "report",
+              "instruction": "用中文撰写报告：说明统计区间、口径（已完成、排除取消、单价×数量、金额为分）、各区域营收排名表、最高区域结论及简要提示。"
+            }
+          ]
+        },
+        "coordinator_traces": [
+          {
+            "model": {
+              "mode": "llm",
+              "api_base_url": "https://api.wokey.ai/v1",
+              "model_requested": "deepseek-v4.1-flash",
+              "model": "deepseek-v4.1-flash-1017",
+              "usage": {
+                "prompt_tokens": 473,
+                "total_tokens": 685,
+                "completion_tokens": 212,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "text_tokens": 473
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 212
+                }
+              },
+              "api_call": true,
+              "response_id": "chatcmpl-308dbc2a-4f09-9c0f-a16b-7fe047f1e818",
+              "finish_reason": "tool_calls",
+              "elapsed_ms": 4076.846,
+              "tool": "plan_workflow",
+              "arguments": {
+                "steps": [
+                  {
+                    "role": "sql",
+                    "instruction": "从订单表提取2026-12-01至2026-12-03（含首尾）的已完成订单明细：订单ID、区域(region)、实际成交单价、数量、排除取消订单。仅取必要字段，结果为明细行，不做聚合。"
+                  },
+                  {
+                    "role": "analysis",
+                    "instruction": "用Python按区域汇总营收（成交单价×数量，单位整数分），计算各区域总营收并降序排序，指出营收最高的区域，同时给出区域数、订单数/明细数等基础校验信息。"
+                  },
+                  {
+                    "role": "report",
+                    "instruction": "用中文撰写报告：说明统计区间、口径（已完成、排除取消、单价×数量、金额为分）、各区域营收排名表、最高区域结论及简要提示。"
+                  }
+                ]
+              }
+            },
+            "tool_success": true,
+            "tool_ms": 0.147
+          }
+        ],
+        "coordinator_wall_ms": 4077.864,
+        "stages": {
+          "sql": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "llm",
+                  "api_base_url": "https://api.wokey.ai/v1",
+                  "model_requested": "deepseek-v4.1-flash",
+                  "model": "deepseek-v4.1-flash-1017",
+                  "usage": {
+                    "prompt_tokens": 705,
+                    "total_tokens": 812,
+                    "completion_tokens": 107,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0,
+                      "image_tokens": 0,
+                      "text_tokens": 705
+                    },
+                    "completion_tokens_details": {
+                      "text_tokens": 107
+                    }
+                  },
+                  "api_call": true,
+                  "response_id": "chatcmpl-c55e37d8-400f-986b-825c-7513d7bd66a4",
+                  "finish_reason": "tool_calls",
+                  "elapsed_ms": 1941.744,
+                  "tool": "query_sales",
+                  "arguments": {
+                    "sql": "SELECT orders.region AS group_key, order_items.quantity * order_items.unit_price_cents AS revenue_cents FROM orders JOIN order_items ON order_items.order_id = orders.order_id WHERE orders.status = 'completed' AND orders.day >= '2026-12-01' AND orders.day <= '2026-12-03'"
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 3.296
+              }
+            ],
+            "result": [
+              {
+                "group_key": "north",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "north",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "south",
+                "revenue_cents": 70000
+              },
+              {
+                "group_key": "south",
+                "revenue_cents": 54000
+              },
+              {
+                "group_key": "north",
+                "revenue_cents": 52500
+              },
+              {
+                "group_key": "south",
+                "revenue_cents": 47250
+              },
+              {
+                "group_key": "east",
+                "revenue_cents": 36000
+              },
+              {
+                "group_key": "west",
+                "revenue_cents": 6000
+              },
+              {
+                "group_key": "west",
+                "revenue_cents": 3500
+              },
+              {
+                "group_key": "east",
+                "revenue_cents": 2100
+              },
+              {
+                "group_key": "east",
+                "revenue_cents": 2400
+              },
+              {
+                "group_key": "south",
+                "revenue_cents": 7000
+              }
+            ],
+            "stage_wall_ms": 2001.696
+          },
+          "analysis": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "llm",
+                  "api_base_url": "https://api.wokey.ai/v1",
+                  "model_requested": "deepseek-v4.1-flash",
+                  "model": "deepseek-v4.1-flash-1017",
+                  "usage": {
+                    "prompt_tokens": 715,
+                    "total_tokens": 776,
+                    "completion_tokens": 61,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0,
+                      "image_tokens": 0,
+                      "text_tokens": 715
+                    },
+                    "completion_tokens_details": {
+                      "text_tokens": 61
+                    }
+                  },
+                  "api_call": true,
+                  "response_id": "chatcmpl-f610fd44-7e56-90a0-8d52-6052e16da7ed",
+                  "finish_reason": "tool_calls",
+                  "elapsed_ms": 1734.118,
+                  "tool": "aggregate_rows",
+                  "arguments": {
+                    "group_column": "group_key",
+                    "value_column": "revenue_cents"
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.197
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "south": 178250,
+                "north": 136500,
+                "east": 40500,
+                "west": 9500
+              },
+              "top_group": "south",
+              "total_cents": 364750
+            },
+            "stage_wall_ms": 1838.118
+          },
+          "report": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "llm",
+                  "api_base_url": "https://api.wokey.ai/v1",
+                  "model_requested": "deepseek-v4.1-flash",
+                  "model": "deepseek-v4.1-flash-1017",
+                  "usage": {
+                    "prompt_tokens": 800,
+                    "total_tokens": 1147,
+                    "completion_tokens": 347,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0,
+                      "image_tokens": 0,
+                      "text_tokens": 800
+                    },
+                    "completion_tokens_details": {
+                      "text_tokens": 347
+                    }
+                  },
+                  "api_call": true,
+                  "response_id": "chatcmpl-7d4173f4-b106-9a0f-8604-74094db2b41d",
+                  "finish_reason": "tool_calls",
+                  "elapsed_ms": 3310.537,
+                  "tool": "publish_report",
+                  "arguments": {
+                    "title": "2026年12月1日至3日各区域销售营收分析报告",
+                    "summary": "统计区间：2026年12月1日至2026年12月3日（含首尾）。统计口径：仅统计已完成订单，已排除取消订单；金额按实际成交单价×数量计算，单位为分。\n\n各区域营收排名（单位：分）：\n1. south（南）：178250 分\n2. north（北）：136500 分\n3. east（东）：40500 分\n4. west（西）：9500 分\n合计：364750 分\n\n结论：南区域营收最高，为 178250 分，占全部区域营收的约 48.9%，明显领先于第二名的北区域（136500 分）。\n简要提示：南、北两区域合计贡献约 86.4% 的营收，是主要业绩来源；东、西区域营收规模较小，建议结合订单量与单价结构进一步核查是否存在覆盖不足或客单价偏低的情况。",
+                    "metrics_cents": {
+                      "south": 178250,
+                      "north": 136500,
+                      "east": 40500,
+                      "west": 9500
+                    },
+                    "top_group": "south",
+                    "total_cents": 364750
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.234
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "south": 178250,
+                "north": 136500,
+                "east": 40500,
+                "west": 9500
+              },
+              "top_group": "south",
+              "total_cents": 364750,
+              "markdown": "# 2026年12月1日至3日各区域销售营收分析报告\n\n统计区间：2026年12月1日至2026年12月3日（含首尾）。统计口径：仅统计已完成订单，已排除取消订单；金额按实际成交单价×数量计算，单位为分。\n\n各区域营收排名（单位：分）：\n1. south（南）：178250 分\n2. north（北）：136500 分\n3. east（东）：40500 分\n4. west（西）：9500 分\n合计：364750 分\n\n结论：南区域营收最高，为 178250 分，占全部区域营收的约 48.9%，明显领先于第二名的北区域（136500 分）。\n简要提示：南、北两区域合计贡献约 86.4% 的营收，是主要业绩来源；东、西区域营收规模较小，建议结合订单量与单价结构进一步核查是否存在覆盖不足或客单价偏低的情况。\n\n| 分组 | 营收（元） |\n|---|---:|\n| south | 1782.50 |\n| north | 1365.00 |\n| east | 405.00 |\n| west | 95.00 |\n\n合计：3647.50 元；最高分组：south。\n"
+            },
+            "stage_wall_ms": 3363.37
+          }
+        },
+        "elapsed_ms": 11281.198
+      },
+      {
+        "case_id": "product",
+        "question": "统计2026年12月1日至5日（含首尾）已完成订单中，各产品的销售营收，指出最高的产品。排除取消订单，按实际成交单价乘数量计算。",
+        "plan": {
+          "steps": [
+            {
+              "role": "sql",
+              "instruction": "从订单明细中提取2026-12-01至2026-12-05（含首尾，按日期<=end且>=start）已完成状态订单（排除取消订单），按产品汇总：产品ID、产品名称、订单数、销售数量、实际成交单价×数量的营收（金额按整数分存储，直接求和，不做单位换算）。返回聚合结果明细。"
+            },
+            {
+              "role": "analysis",
+              "instruction": "用Python对SQL结果按产品校验并汇总营收（整数分），按营收降序排序，计算总额与各产品占比，识别营收最高的产品；处理缺失值/重复行，核对营收=单价×数量累加的一致性。"
+            },
+            {
+              "role": "report",
+              "instruction": "用中文撰写报告：说明统计口径（2026-12-01至2026-12-05含首尾、已排除取消订单、按实际成交单价×数量、金额单位整数分）、列出各产品营收及占比表格、明确指出营收最高的产品，并附简短结论。"
+            }
+          ]
+        },
+        "coordinator_traces": [
+          {
+            "model": {
+              "mode": "llm",
+              "api_base_url": "https://api.wokey.ai/v1",
+              "model_requested": "deepseek-v4.1-flash",
+              "model": "deepseek-v4.1-flash-1017",
+              "usage": {
+                "prompt_tokens": 473,
+                "total_tokens": 737,
+                "completion_tokens": 264,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "image_tokens": 0,
+                  "text_tokens": 473
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 264
+                }
+              },
+              "api_call": true,
+              "response_id": "chatcmpl-a4836451-cdb4-922e-a0ae-3b22b4fcfe98",
+              "finish_reason": "tool_calls",
+              "elapsed_ms": 3210.593,
+              "tool": "plan_workflow",
+              "arguments": {
+                "steps": [
+                  {
+                    "role": "sql",
+                    "instruction": "从订单明细中提取2026-12-01至2026-12-05（含首尾，按日期<=end且>=start）已完成状态订单（排除取消订单），按产品汇总：产品ID、产品名称、订单数、销售数量、实际成交单价×数量的营收（金额按整数分存储，直接求和，不做单位换算）。返回聚合结果明细。"
+                  },
+                  {
+                    "role": "analysis",
+                    "instruction": "用Python对SQL结果按产品校验并汇总营收（整数分），按营收降序排序，计算总额与各产品占比，识别营收最高的产品；处理缺失值/重复行，核对营收=单价×数量累加的一致性。"
+                  },
+                  {
+                    "role": "report",
+                    "instruction": "用中文撰写报告：说明统计口径（2026-12-01至2026-12-05含首尾、已排除取消订单、按实际成交单价×数量、金额单位整数分）、列出各产品营收及占比表格、明确指出营收最高的产品，并附简短结论。"
+                  }
+                ]
+              }
+            },
+            "tool_success": true,
+            "tool_ms": 0.115
+          }
+        ],
+        "coordinator_wall_ms": 3211.484,
+        "stages": {
+          "sql": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "llm",
+                  "api_base_url": "https://api.wokey.ai/v1",
+                  "model_requested": "deepseek-v4.1-flash",
+                  "model": "deepseek-v4.1-flash-1017",
+                  "usage": {
+                    "prompt_tokens": 729,
+                    "total_tokens": 850,
+                    "completion_tokens": 121,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 512,
+                      "image_tokens": 0,
+                      "text_tokens": 729
+                    },
+                    "completion_tokens_details": {
+                      "text_tokens": 121
+                    }
+                  },
+                  "api_call": true,
+                  "response_id": "chatcmpl-096abd28-1026-9b6b-9d8b-98e57fe78b68",
+                  "finish_reason": "tool_calls",
+                  "elapsed_ms": 1999.517,
+                  "tool": "query_sales",
+                  "arguments": {
+                    "sql": "SELECT p.name AS group_key, oi.quantity * oi.unit_price_cents AS revenue_cents FROM orders o JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status = 'completed' AND o.day >= '2026-12-01' AND o.day <= '2026-12-05'"
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 3.466
+              }
+            ],
+            "result": [
+              {
+                "group_key": "widget",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "gadget",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 70000
+              },
+              {
+                "group_key": "gizmo",
+                "revenue_cents": 54000
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 52500
+              },
+              {
+                "group_key": "gadget",
+                "revenue_cents": 47250
+              },
+              {
+                "group_key": "gizmo",
+                "revenue_cents": 36000
+              },
+              {
+                "group_key": "adapter",
+                "revenue_cents": 6000
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 3500
+              },
+              {
+                "group_key": "gadget",
+                "revenue_cents": 2100
+              },
+              {
+                "group_key": "adapter",
+                "revenue_cents": 2400
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 7000
+              },
+              {
+                "group_key": "gizmo",
+                "revenue_cents": 2700
+              },
+              {
+                "group_key": "adapter",
+                "revenue_cents": 1200
+              },
+              {
+                "group_key": "gadget",
+                "revenue_cents": 1050
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 350
+              },
+              {
+                "group_key": "adapter",
+                "revenue_cents": 4800
+              },
+              {
+                "group_key": "gizmo",
+                "revenue_cents": 900
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 2450
+              },
+              {
+                "group_key": "gadget",
+                "revenue_cents": 1575
+              }
+            ],
+            "stage_wall_ms": 2093.278
+          },
+          "analysis": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "llm",
+                  "api_base_url": "https://api.wokey.ai/v1",
+                  "model_requested": "deepseek-v4.1-flash",
+                  "model": "deepseek-v4.1-flash-1017",
+                  "usage": {
+                    "prompt_tokens": 865,
+                    "total_tokens": 926,
+                    "completion_tokens": 61,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 256,
+                      "image_tokens": 0,
+                      "text_tokens": 865
+                    },
+                    "completion_tokens_details": {
+                      "text_tokens": 61
+                    }
+                  },
+                  "api_call": true,
+                  "response_id": "chatcmpl-339b7226-20db-92b4-b596-9ae9540f3172",
+                  "finish_reason": "tool_calls",
+                  "elapsed_ms": 1327.462,
+                  "tool": "aggregate_rows",
+                  "arguments": {
+                    "group_column": "group_key",
+                    "value_column": "revenue_cents"
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.229
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "widget": 177800,
+                "gadget": 93975,
+                "gizmo": 93600,
+                "adapter": 14400
+              },
+              "top_group": "widget",
+              "total_cents": 379775
+            },
+            "stage_wall_ms": 1466.043
+          },
+          "report": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "llm",
+                  "api_base_url": "https://api.wokey.ai/v1",
+                  "model_requested": "deepseek-v4.1-flash",
+                  "model": "deepseek-v4.1-flash-1017",
+                  "usage": {
+                    "prompt_tokens": 971,
+                    "total_tokens": 1365,
+                    "completion_tokens": 394,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 384,
+                      "image_tokens": 0,
+                      "text_tokens": 971
+                    },
+                    "completion_tokens_details": {
+                      "text_tokens": 394
+                    }
+                  },
+                  "api_call": true,
+                  "response_id": "chatcmpl-1deb40b2-a784-9ec6-a820-db520d0758d7",
+                  "finish_reason": "tool_calls",
+                  "elapsed_ms": 3919.767,
+                  "tool": "publish_report",
+                  "arguments": {
+                    "title": "2026年12月1日至5日各产品销售营收分析报告",
+                    "summary": "统计口径：统计区间为2026-12-01至2026-12-05（含首尾两天）；仅统计已完成订单，已排除取消订单；营收按实际成交单价×数量计算，金额单位为整数分。\n\n各产品营收及占比：\n1. widget（小部件）：177,800分，占比约46.82%\n2. gadget（小装置）：93,975分，占比约24.74%\n3. gizmo（小玩意）：93,600分，占比约24.65%\n4. adapter（适配器）：14,400分，占比约3.79%\n\n合计营收：379,775分。\n\n营收最高的产品为 widget，营收177,800分，接近总营收的一半，明显领先于其他产品；gadget 与 gizmo 营收基本持平，分列第二、三位；adapter 营收规模最小。\n\n结论：本期销售高度集中于 widget，建议作为核心主推品类继续保障库存与推广资源；gadget 与 gizmo 表现接近，可作为第二增长梯队重点培育；adapter 营收贡献有限，可评估其搭售或组合销售策略以提升附加值。",
+                    "metrics_cents": {
+                      "widget": 177800,
+                      "gadget": 93975,
+                      "gizmo": 93600,
+                      "adapter": 14400
+                    },
+                    "top_group": "widget",
+                    "total_cents": 379775
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.198
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "widget": 177800,
+                "gadget": 93975,
+                "gizmo": 93600,
+                "adapter": 14400
+              },
+              "top_group": "widget",
+              "total_cents": 379775,
+              "markdown": "# 2026年12月1日至5日各产品销售营收分析报告\n\n统计口径：统计区间为2026-12-01至2026-12-05（含首尾两天）；仅统计已完成订单，已排除取消订单；营收按实际成交单价×数量计算，金额单位为整数分。\n\n各产品营收及占比：\n1. widget（小部件）：177,800分，占比约46.82%\n2. gadget（小装置）：93,975分，占比约24.74%\n3. gizmo（小玩意）：93,600分，占比约24.65%\n4. adapter（适配器）：14,400分，占比约3.79%\n\n合计营收：379,775分。\n\n营收最高的产品为 widget，营收177,800分，接近总营收的一半，明显领先于其他产品；gadget 与 gizmo 营收基本持平，分列第二、三位；adapter 营收规模最小。\n\n结论：本期销售高度集中于 widget，建议作为核心主推品类继续保障库存与推广资源；gadget 与 gizmo 表现接近，可作为第二增长梯队重点培育；adapter 营收贡献有限，可评估其搭售或组合销售策略以提升附加值。\n\n| 分组 | 营收（元） |\n|---|---:|\n| widget | 1778.00 |\n| gadget | 939.75 |\n| gizmo | 936.00 |\n| adapter | 144.00 |\n\n合计：3797.75 元；最高分组：widget。\n"
+            },
+            "stage_wall_ms": 3972.603
+          }
+        },
+        "elapsed_ms": 10743.508
+      },
+      {
+        "case_id": "day",
+        "question": "统计2026年12月1日至5日（含首尾）每天已完成订单的销售营收，指出营收最高的日期。排除取消订单，按实际成交单价乘数量计算。",
+        "plan": {
+          "steps": [
+            {
+              "role": "sql",
+              "instruction": "从订单及订单明细表中提取2026-12-01至2026-12-05（含首尾）的已完成订单数据（排除取消订单）。按订单日期(order_date)分组，计算每日销售营收：SUM(实际成交单价(actual_unit_price_cents) * 数量(quantity))，金额单位为整数分。输出字段：order_date、revenue_cents、order_count。若无实际成交单价字段，使用成交单价字段；明确排除 status = 'cancelled' 的订单。"
+            },
+            {
+              "role": "analysis",
+              "instruction": "对SQL结果按日期排序，校验是否覆盖全部5天（缺失日期补0营收）。以整数分表示营收，计算总额、均值，并找出 revenue_cents 最大的日期作为营收最高日；若并列需说明并列情况。输出每日营收（同时给出分与元两种表示）。"
+            },
+            {
+              "role": "report",
+              "instruction": "用中文撰写汇报：先说明统计口径（2026-12-01至2026-12-05含首尾、仅已完成订单、排除取消、营收=实际成交单价×数量、金额单位为分），再以表格列出每日营收与订单数，最后明确指出营收最高的日期及其金额。不得虚构数据。"
+            }
+          ]
+        },
+        "coordinator_traces": [
+          {
+            "model": {
+              "mode": "llm",
+              "api_base_url": "https://api.wokey.ai/v1",
+              "model_requested": "deepseek-v4.1-flash",
+              "model": "deepseek-v4.1-flash-1017",
+              "usage": {
+                "prompt_tokens": 472,
+                "total_tokens": 785,
+                "completion_tokens": 313,
+                "prompt_tokens_details": {
+                  "cached_tokens": 384,
+                  "image_tokens": 0,
+                  "text_tokens": 472
+                },
+                "completion_tokens_details": {
+                  "text_tokens": 313
+                }
+              },
+              "api_call": true,
+              "response_id": "chatcmpl-4654dc09-b3ae-9590-a12d-50d16a3955b3",
+              "finish_reason": "tool_calls",
+              "elapsed_ms": 3023.402,
+              "tool": "plan_workflow",
+              "arguments": {
+                "steps": [
+                  {
+                    "role": "sql",
+                    "instruction": "从订单及订单明细表中提取2026-12-01至2026-12-05（含首尾）的已完成订单数据（排除取消订单）。按订单日期(order_date)分组，计算每日销售营收：SUM(实际成交单价(actual_unit_price_cents) * 数量(quantity))，金额单位为整数分。输出字段：order_date、revenue_cents、order_count。若无实际成交单价字段，使用成交单价字段；明确排除 status = 'cancelled' 的订单。"
+                  },
+                  {
+                    "role": "analysis",
+                    "instruction": "对SQL结果按日期排序，校验是否覆盖全部5天（缺失日期补0营收）。以整数分表示营收，计算总额、均值，并找出 revenue_cents 最大的日期作为营收最高日；若并列需说明并列情况。输出每日营收（同时给出分与元两种表示）。"
+                  },
+                  {
+                    "role": "report",
+                    "instruction": "用中文撰写汇报：先说明统计口径（2026-12-01至2026-12-05含首尾、仅已完成订单、排除取消、营收=实际成交单价×数量、金额单位为分），再以表格列出每日营收与订单数，最后明确指出营收最高的日期及其金额。不得虚构数据。"
+                  }
+                ]
+              }
+            },
+            "tool_success": true,
+            "tool_ms": 0.12
+          }
+        ],
+        "coordinator_wall_ms": 3024.377,
+        "stages": {
+          "sql": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "llm",
+                  "api_base_url": "https://api.wokey.ai/v1",
+                  "model_requested": "deepseek-v4.1-flash",
+                  "model": "deepseek-v4.1-flash-1017",
+                  "usage": {
+                    "prompt_tokens": 757,
+                    "total_tokens": 860,
+                    "completion_tokens": 103,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 512,
+                      "image_tokens": 0,
+                      "text_tokens": 757
+                    },
+                    "completion_tokens_details": {
+                      "text_tokens": 103
+                    }
+                  },
+                  "api_call": true,
+                  "response_id": "chatcmpl-2994571f-cdde-93a8-b087-1520430116ee",
+                  "finish_reason": "tool_calls",
+                  "elapsed_ms": 1767.584,
+                  "tool": "query_sales",
+                  "arguments": {
+                    "sql": "SELECT orders.day AS group_key, order_items.quantity * order_items.unit_price_cents AS revenue_cents FROM order_items JOIN orders ON order_items.order_id = orders.order_id WHERE orders.status = 'completed' AND orders.day BETWEEN '2026-12-01' AND '2026-12-05'"
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 3.545
+              }
+            ],
+            "result": [
+              {
+                "group_key": "2026-12-01",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "2026-12-01",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "2026-12-01",
+                "revenue_cents": 70000
+              },
+              {
+                "group_key": "2026-12-01",
+                "revenue_cents": 54000
+              },
+              {
+                "group_key": "2026-12-02",
+                "revenue_cents": 52500
+              },
+              {
+                "group_key": "2026-12-02",
+                "revenue_cents": 47250
+              },
+              {
+                "group_key": "2026-12-02",
+                "revenue_cents": 36000
+              },
+              {
+                "group_key": "2026-12-03",
+                "revenue_cents": 6000
+              },
+              {
+                "group_key": "2026-12-03",
+                "revenue_cents": 3500
+              },
+              {
+                "group_key": "2026-12-03",
+                "revenue_cents": 2100
+              },
+              {
+                "group_key": "2026-12-03",
+                "revenue_cents": 2400
+              },
+              {
+                "group_key": "2026-12-03",
+                "revenue_cents": 7000
+              },
+              {
+                "group_key": "2026-12-04",
+                "revenue_cents": 2700
+              },
+              {
+                "group_key": "2026-12-04",
+                "revenue_cents": 1200
+              },
+              {
+                "group_key": "2026-12-04",
+                "revenue_cents": 1050
+              },
+              {
+                "group_key": "2026-12-04",
+                "revenue_cents": 350
+              },
+              {
+                "group_key": "2026-12-05",
+                "revenue_cents": 4800
+              },
+              {
+                "group_key": "2026-12-05",
+                "revenue_cents": 900
+              },
+              {
+                "group_key": "2026-12-05",
+                "revenue_cents": 2450
+              },
+              {
+                "group_key": "2026-12-05",
+                "revenue_cents": 1575
+              }
+            ],
+            "stage_wall_ms": 1862.301
+          },
+          "analysis": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "llm",
+                  "api_base_url": "https://api.wokey.ai/v1",
+                  "model_requested": "deepseek-v4.1-flash",
+                  "model": "deepseek-v4.1-flash-1017",
+                  "usage": {
+                    "prompt_tokens": 955,
+                    "total_tokens": 1016,
+                    "completion_tokens": 61,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 256,
+                      "image_tokens": 0,
+                      "text_tokens": 955
+                    },
+                    "completion_tokens_details": {
+                      "text_tokens": 61
+                    }
+                  },
+                  "api_call": true,
+                  "response_id": "chatcmpl-1446e4a5-c421-9600-9cc8-3d15a49889cb",
+                  "finish_reason": "tool_calls",
+                  "elapsed_ms": 1836.394,
+                  "tool": "aggregate_rows",
+                  "arguments": {
+                    "group_column": "group_key",
+                    "value_column": "revenue_cents"
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.255
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "2026-12-01": 208000,
+                "2026-12-02": 135750,
+                "2026-12-03": 21000,
+                "2026-12-05": 9725,
+                "2026-12-04": 5300
+              },
+              "top_group": "2026-12-01",
+              "total_cents": 379775
+            },
+            "stage_wall_ms": 1886.979
+          },
+          "report": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "llm",
+                  "api_base_url": "https://api.wokey.ai/v1",
+                  "model_requested": "deepseek-v4.1-flash",
+                  "model": "deepseek-v4.1-flash-1017",
+                  "usage": {
+                    "prompt_tokens": 1087,
+                    "total_tokens": 1488,
+                    "completion_tokens": 401,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0,
+                      "image_tokens": 0,
+                      "text_tokens": 1087
+                    },
+                    "completion_tokens_details": {
+                      "text_tokens": 401
+                    }
+                  },
+                  "api_call": true,
+                  "response_id": "chatcmpl-4a2131d0-ca0d-9e22-bb00-784e840f1b98",
+                  "finish_reason": "tool_calls",
+                  "elapsed_ms": 2875.465,
+                  "tool": "publish_report",
+                  "arguments": {
+                    "title": "2026年12月1日至5日每日已完成订单销售营收统计汇报",
+                    "summary": "统计口径说明：本次统计区间为2026年12月1日至2026年12月5日（含首尾两天）；仅统计状态为“已完成”的订单，已排除取消订单；营收按实际成交单价乘以数量计算；金额单位为分。\n\n每日营收与订单数明细如下：\n2026-12-01：营收 208000 分，订单数 4 笔；\n2026-12-02：营收 135750 分，订单数 3 笔；\n2026-12-03：营收 21000 分，订单数 5 笔；\n2026-12-04：营收 5300 分，订单数 4 笔；\n2026-12-05：营收 9725 分，订单数 4 笔。\n\n五日合计营收 379775 分，合计订单数 20 笔。\n\n结论：营收最高的日期为 2026-12-01，当日营收为 208000 分（4 笔已完成订单）。",
+                    "metrics_cents": {
+                      "2026-12-01": 208000,
+                      "2026-12-02": 135750,
+                      "2026-12-03": 21000,
+                      "2026-12-04": 5300,
+                      "2026-12-05": 9725
+                    },
+                    "top_group": "2026-12-01",
+                    "total_cents": 379775
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.189
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "2026-12-01": 208000,
+                "2026-12-02": 135750,
+                "2026-12-03": 21000,
+                "2026-12-04": 5300,
+                "2026-12-05": 9725
+              },
+              "top_group": "2026-12-01",
+              "total_cents": 379775,
+              "markdown": "# 2026年12月1日至5日每日已完成订单销售营收统计汇报\n\n统计口径说明：本次统计区间为2026年12月1日至2026年12月5日（含首尾两天）；仅统计状态为“已完成”的订单，已排除取消订单；营收按实际成交单价乘以数量计算；金额单位为分。\n\n每日营收与订单数明细如下：\n2026-12-01：营收 208000 分，订单数 4 笔；\n2026-12-02：营收 135750 分，订单数 3 笔；\n2026-12-03：营收 21000 分，订单数 5 笔；\n2026-12-04：营收 5300 分，订单数 4 笔；\n2026-12-05：营收 9725 分，订单数 4 笔。\n\n五日合计营收 379775 分，合计订单数 20 笔。\n\n结论：营收最高的日期为 2026-12-01，当日营收为 208000 分（4 笔已完成订单）。\n\n| 分组 | 营收（元） |\n|---|---:|\n| 2026-12-01 | 2080.00 |\n| 2026-12-02 | 1357.50 |\n| 2026-12-03 | 210.00 |\n| 2026-12-04 | 53.00 |\n| 2026-12-05 | 97.25 |\n\n合计：3797.75 元；最高分组：2026-12-01。\n"
+            },
+            "stage_wall_ms": 2944.471
+          }
+        },
+        "elapsed_ms": 9718.218
+      }
+    ],
+    "messages": [
+      {
+        "source": "coordinator",
+        "destination": "sql",
+        "request_id": "region-sql",
+        "kind": "request",
+        "message_bytes": 640
+      },
+      {
+        "source": "coordinator",
+        "destination": "analysis",
+        "request_id": "region-analysis",
+        "kind": "request",
+        "message_bytes": 1218
+      },
+      {
+        "source": "coordinator",
+        "destination": "report",
+        "request_id": "region-report",
+        "kind": "request",
+        "message_bytes": 1320
+      },
+      {
+        "source": "coordinator",
+        "destination": "sql",
+        "request_id": "product-sql",
+        "kind": "request",
+        "message_bytes": 763
+      },
+      {
+        "source": "coordinator",
+        "destination": "analysis",
+        "request_id": "product-analysis",
+        "kind": "request",
+        "message_bytes": 1636
+      },
+      {
+        "source": "coordinator",
+        "destination": "report",
+        "request_id": "product-report",
+        "kind": "request",
+        "message_bytes": 1809
+      },
+      {
+        "source": "coordinator",
+        "destination": "sql",
+        "request_id": "day-sql",
+        "kind": "request",
+        "message_bytes": 858
+      },
+      {
+        "source": "coordinator",
+        "destination": "analysis",
+        "request_id": "day-analysis",
+        "kind": "request",
+        "message_bytes": 1765
+      },
+      {
+        "source": "coordinator",
+        "destination": "report",
+        "request_id": "day-report",
+        "kind": "request",
+        "message_bytes": 1954
+      }
+    ],
+    "model_calls": 3,
+    "status": "ok"
+  },
+  "placement_after": {
+    "coloc-6478bd1c0490-coordinator": {
+      "worker_ip": "10.244.1.13",
+      "worker_pod": "ax-workers-545ddc67b9-s22t4",
+      "node": "node1"
+    },
+    "coloc-6478bd1c0490-sql": {
+      "worker_ip": "10.244.2.15",
+      "worker_pod": "cloudlab-node2-5d5564c44b-xbdhc",
+      "node": "node2"
+    },
+    "coloc-6478bd1c0490-analysis": {
+      "worker_ip": "10.244.1.17",
+      "worker_pod": "ax-workers-545ddc67b9-zg7d9",
+      "node": "node1"
+    },
+    "coloc-6478bd1c0490-report": {
+      "worker_ip": "10.244.2.17",
+      "worker_pod": "cloudlab-node2-5d5564c44b-sgdj6",
+      "node": "node2"
+    }
+  },
+  "messages": [
+    {
+      "source": "coordinator",
+      "destination": "sql",
+      "request_id": "region-sql",
+      "kind": "request",
+      "message_bytes": 640
+    },
+    {
+      "source": "coordinator",
+      "destination": "analysis",
+      "request_id": "region-analysis",
+      "kind": "request",
+      "message_bytes": 1218
+    },
+    {
+      "source": "coordinator",
+      "destination": "report",
+      "request_id": "region-report",
+      "kind": "request",
+      "message_bytes": 1320
+    },
+    {
+      "source": "coordinator",
+      "destination": "sql",
+      "request_id": "product-sql",
+      "kind": "request",
+      "message_bytes": 763
+    },
+    {
+      "source": "coordinator",
+      "destination": "analysis",
+      "request_id": "product-analysis",
+      "kind": "request",
+      "message_bytes": 1636
+    },
+    {
+      "source": "coordinator",
+      "destination": "report",
+      "request_id": "product-report",
+      "kind": "request",
+      "message_bytes": 1809
+    },
+    {
+      "source": "coordinator",
+      "destination": "sql",
+      "request_id": "day-sql",
+      "kind": "request",
+      "message_bytes": 858
+    },
+    {
+      "source": "coordinator",
+      "destination": "analysis",
+      "request_id": "day-analysis",
+      "kind": "request",
+      "message_bytes": 1765
+    },
+    {
+      "source": "coordinator",
+      "destination": "report",
+      "request_id": "day-report",
+      "kind": "request",
+      "message_bytes": 1954
+    },
+    {
+      "source": "sql",
+      "destination": "coordinator",
+      "request_id": "region-sql",
+      "kind": "response",
+      "message_bytes": 1567
+    },
+    {
+      "source": "sql",
+      "destination": "coordinator",
+      "request_id": "product-sql",
+      "kind": "response",
+      "message_bytes": 1968
+    },
+    {
+      "source": "sql",
+      "destination": "coordinator",
+      "request_id": "day-sql",
+      "kind": "response",
+      "message_bytes": 2033
+    },
+    {
+      "source": "analysis",
+      "destination": "coordinator",
+      "request_id": "region-analysis",
+      "kind": "response",
+      "message_bytes": 920
+    },
+    {
+      "source": "analysis",
+      "destination": "coordinator",
+      "request_id": "product-analysis",
+      "kind": "response",
+      "message_bytes": 930
+    },
+    {
+      "source": "analysis",
+      "destination": "coordinator",
+      "request_id": "day-analysis",
+      "kind": "response",
+      "message_bytes": 967
+    },
+    {
+      "source": "report",
+      "destination": "coordinator",
+      "request_id": "region-report",
+      "kind": "response",
+      "message_bytes": 2845
+    },
+    {
+      "source": "report",
+      "destination": "coordinator",
+      "request_id": "product-report",
+      "kind": "response",
+      "message_bytes": 3285
+    },
+    {
+      "source": "report",
+      "destination": "coordinator",
+      "request_id": "day-report",
+      "kind": "response",
+      "message_bytes": 2907
+    }
+  ],
+  "cleanup_ok": true
+}

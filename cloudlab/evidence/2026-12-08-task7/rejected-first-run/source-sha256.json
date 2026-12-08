@@ -1,0 +1,10 @@
+{
+  "ax_runtime.py": "fddcb5335feb2078b0505d826b76b6dbc80d8375259c04aa08715a4f12c8def6",
+  "placement.py": "e8b72cf5e386c96e3154be296ea0d88472fba7de9b1a4f4abc6200c04aea7667",
+  "relay.py": "80440787d58f3460275eee17c2e7ee42c79a13a134308823b08605818e32b1ea",
+  "task7_data.py": "ebf792c1761fb67bbdf93a63acc4ba9d992a2c080d049d385b6512de2fce257d",
+  "task7_tools.py": "3ee2220a217d64c2abb2b82c4e26cb3fa0ebcdeef26e4879daf76a411cce8242",
+  "task7_agent.py": "63268a1676f3b47705b30ced82e2f42fff122d7f82b3d932afc8e257e9b901a3",
+  "task7_run.py": "c1d8d9e2111a7542bee34d05eebcd72be2413e1887c5ecba5d271b24002c8fd6",
+  "fixtures/task7-golden.json": "d3fec7fa49cbe2405dd26dd782880fc54ad4e733d5a3af090a2a5ca7a8964a87"
+}

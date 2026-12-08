@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "run_id": "coloc-ce27349e7f96",
+  "mode": "scripted",
+  "layout": "split",
+  "model_requested": null,
+  "valid": true,
+  "status": "ok",
+  "case_ids": [
+    "region",
+    "product",
+    "day"
+  ],
+  "measurement_scope": "four-role AX workflow, synthetic SQLite data",
+  "netem_applied": false,
+  "golden_sha256": "d3fec7fa49cbe2405dd26dd782880fc54ad4e733d5a3af090a2a5ca7a8964a87",
+  "placement": {
+    "coloc-ce27349e7f96-coordinator": {
+      "worker_ip": "10.244.1.15",
+      "worker_pod": "ax-workers-545ddc67b9-xllgc",
+      "node": "node1"
+    },
+    "coloc-ce27349e7f96-sql": {
+      "worker_ip": "10.244.2.15",
+      "worker_pod": "cloudlab-node2-5d5564c44b-xbdhc",
+      "node": "node2"
+    },
+    "coloc-ce27349e7f96-analysis": {
+      "worker_ip": "10.244.2.16",
+      "worker_pod": "cloudlab-node2-5d5564c44b-c8k59",
+      "node": "node2"
+    },
+    "coloc-ce27349e7f96-report": {
+      "worker_ip": "10.244.1.13",
+      "worker_pod": "ax-workers-545ddc67b9-s22t4",
+      "node": "node1"
+    }
+  },
+  "peer_setup_ms": 4009.803,
+  "controller_wall_ms": 4900.021,
+  "checks": [
+    {
+      "case_id": "region",
+      "facts_match": true,
+      "model_actions": 4,
+      "sql_attempts": 1
+    },
+    {
+      "case_id": "product",
+      "facts_match": true,
+      "model_actions": 4,
+      "sql_attempts": 1
+    },
+    {
+      "case_id": "day",
+      "facts_match": true,
+      "model_actions": 4,
+      "sql_attempts": 1
+    }
+  ],
+  "workflow": {
+    "run_id": "coloc-ce27349e7f96",
+    "mode": "scripted",
+    "cases": [
+      {
+        "case_id": "region",
+        "question": "统计2026年12月1日至3日（含首尾）已完成订单中，各区域的销售营收，指出最高的区域。排除取消订单，按实际成交单价乘数量计算。",
+        "plan": {
+          "steps": [
+            {
+              "role": "sql",
+              "instruction": "Complete sql for the supplied question."
+            },
+            {
+              "role": "analysis",
+              "instruction": "Complete analysis for the supplied question."
+            },
+            {
+              "role": "report",
+              "instruction": "Complete report for the supplied question."
+            }
+          ]
+        },
+        "coordinator_traces": [
+          {
+            "model": {
+              "mode": "scripted",
+              "model": null,
+              "usage": {},
+              "api_call": false,
+              "elapsed_ms": 0.021,
+              "tool": "plan_workflow",
+              "arguments": {
+                "steps": [
+                  {
+                    "role": "sql",
+                    "instruction": "Complete sql for the supplied question."
+                  },
+                  {
+                    "role": "analysis",
+                    "instruction": "Complete analysis for the supplied question."
+                  },
+                  {
+                    "role": "report",
+                    "instruction": "Complete report for the supplied question."
+                  }
+                ]
+              }
+            },
+            "tool_success": true,
+            "tool_ms": 0.106
+          }
+        ],
+        "stages": {
+          "sql": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "scripted",
+                  "model": null,
+                  "usage": {},
+                  "api_call": false,
+                  "elapsed_ms": 0.019,
+                  "tool": "query_sales",
+                  "arguments": {
+                    "sql": "SELECT o.region AS group_key,\n            i.quantity * i.unit_price_cents AS revenue_cents FROM orders AS o\n            JOIN order_items AS i ON i.order_id=o.order_id\n            JOIN products AS p ON p.product_id=i.product_id\n            WHERE o.status='completed' AND o.day BETWEEN '2026-12-01' AND '2026-12-03' "
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 4.079
+              }
+            ],
+            "result": [
+              {
+                "group_key": "north",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "north",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "south",
+                "revenue_cents": 70000
+              },
+              {
+                "group_key": "south",
+                "revenue_cents": 54000
+              },
+              {
+                "group_key": "north",
+                "revenue_cents": 52500
+              },
+              {
+                "group_key": "south",
+                "revenue_cents": 47250
+              },
+              {
+                "group_key": "east",
+                "revenue_cents": 36000
+              },
+              {
+                "group_key": "west",
+                "revenue_cents": 6000
+              },
+              {
+                "group_key": "west",
+                "revenue_cents": 3500
+              },
+              {
+                "group_key": "east",
+                "revenue_cents": 2100
+              },
+              {
+                "group_key": "east",
+                "revenue_cents": 2400
+              },
+              {
+                "group_key": "south",
+                "revenue_cents": 7000
+              }
+            ]
+          },
+          "analysis": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "scripted",
+                  "model": null,
+                  "usage": {},
+                  "api_call": false,
+                  "elapsed_ms": 0.011,
+                  "tool": "aggregate_rows",
+                  "arguments": {
+                    "group_column": "group_key",
+                    "value_column": "revenue_cents"
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.212
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "south": 178250,
+                "north": 136500,
+                "east": 40500,
+                "west": 9500
+              },
+              "top_group": "south",
+              "total_cents": 364750
+            }
+          },
+          "report": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "scripted",
+                  "model": null,
+                  "usage": {},
+                  "api_call": false,
+                  "elapsed_ms": 0.015,
+                  "tool": "publish_report",
+                  "arguments": {
+                    "title": "销售营收分析",
+                    "summary": "以下金额依据已完成订单的实际成交记录计算。",
+                    "metrics_cents": {
+                      "south": 178250,
+                      "north": 136500,
+                      "east": 40500,
+                      "west": 9500
+                    },
+                    "top_group": "south",
+                    "total_cents": 364750
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.188
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "south": 178250,
+                "north": 136500,
+                "east": 40500,
+                "west": 9500
+              },
+              "top_group": "south",
+              "total_cents": 364750,
+              "markdown": "# 销售营收分析\n\n以下金额依据已完成订单的实际成交记录计算。\n\n| 分组 | 营收（元） |\n|---|---:|\n| south | 1782.50 |\n| north | 1365.00 |\n| east | 405.00 |\n| west | 95.00 |\n\n合计：3647.50 元；最高分组：south。\n"
+            }
+          }
+        },
+        "elapsed_ms": 634.389
+      },
+      {
+        "case_id": "product",
+        "question": "统计2026年12月1日至5日（含首尾）已完成订单中，各产品的销售营收，指出最高的产品。排除取消订单，按实际成交单价乘数量计算。",
+        "plan": {
+          "steps": [
+            {
+              "role": "sql",
+              "instruction": "Complete sql for the supplied question."
+            },
+            {
+              "role": "analysis",
+              "instruction": "Complete analysis for the supplied question."
+            },
+            {
+              "role": "report",
+              "instruction": "Complete report for the supplied question."
+            }
+          ]
+        },
+        "coordinator_traces": [
+          {
+            "model": {
+              "mode": "scripted",
+              "model": null,
+              "usage": {},
+              "api_call": false,
+              "elapsed_ms": 0.024,
+              "tool": "plan_workflow",
+              "arguments": {
+                "steps": [
+                  {
+                    "role": "sql",
+                    "instruction": "Complete sql for the supplied question."
+                  },
+                  {
+                    "role": "analysis",
+                    "instruction": "Complete analysis for the supplied question."
+                  },
+                  {
+                    "role": "report",
+                    "instruction": "Complete report for the supplied question."
+                  }
+                ]
+              }
+            },
+            "tool_success": true,
+            "tool_ms": 0.113
+          }
+        ],
+        "stages": {
+          "sql": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "scripted",
+                  "model": null,
+                  "usage": {},
+                  "api_call": false,
+                  "elapsed_ms": 0.021,
+                  "tool": "query_sales",
+                  "arguments": {
+                    "sql": "SELECT p.name AS group_key,\n            i.quantity * i.unit_price_cents AS revenue_cents FROM orders AS o\n            JOIN order_items AS i ON i.order_id=o.order_id\n            JOIN products AS p ON p.product_id=i.product_id\n            WHERE o.status='completed' AND o.day BETWEEN '2026-12-01' AND '2026-12-05' "
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 3.225
+              }
+            ],
+            "result": [
+              {
+                "group_key": "widget",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "gadget",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 70000
+              },
+              {
+                "group_key": "gizmo",
+                "revenue_cents": 54000
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 52500
+              },
+              {
+                "group_key": "gadget",
+                "revenue_cents": 47250
+              },
+              {
+                "group_key": "gizmo",
+                "revenue_cents": 36000
+              },
+              {
+                "group_key": "adapter",
+                "revenue_cents": 6000
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 3500
+              },
+              {
+                "group_key": "gadget",
+                "revenue_cents": 2100
+              },
+              {
+                "group_key": "adapter",
+                "revenue_cents": 2400
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 7000
+              },
+              {
+                "group_key": "gizmo",
+                "revenue_cents": 2700
+              },
+              {
+                "group_key": "adapter",
+                "revenue_cents": 1200
+              },
+              {
+                "group_key": "gadget",
+                "revenue_cents": 1050
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 350
+              },
+              {
+                "group_key": "adapter",
+                "revenue_cents": 4800
+              },
+              {
+                "group_key": "gizmo",
+                "revenue_cents": 900
+              },
+              {
+                "group_key": "widget",
+                "revenue_cents": 2450
+              },
+              {
+                "group_key": "gadget",
+                "revenue_cents": 1575
+              }
+            ]
+          },
+          "analysis": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "scripted",
+                  "model": null,
+                  "usage": {},
+                  "api_call": false,
+                  "elapsed_ms": 0.012,
+                  "tool": "aggregate_rows",
+                  "arguments": {
+                    "group_column": "group_key",
+                    "value_column": "revenue_cents"
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.23
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "widget": 177800,
+                "gadget": 93975,
+                "gizmo": 93600,
+                "adapter": 14400
+              },
+              "top_group": "widget",
+              "total_cents": 379775
+            }
+          },
+          "report": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "scripted",
+                  "model": null,
+                  "usage": {},
+                  "api_call": false,
+                  "elapsed_ms": 0.016,
+                  "tool": "publish_report",
+                  "arguments": {
+                    "title": "销售营收分析",
+                    "summary": "以下金额依据已完成订单的实际成交记录计算。",
+                    "metrics_cents": {
+                      "widget": 177800,
+                      "gadget": 93975,
+                      "gizmo": 93600,
+                      "adapter": 14400
+                    },
+                    "top_group": "widget",
+                    "total_cents": 379775
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.177
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "widget": 177800,
+                "gadget": 93975,
+                "gizmo": 93600,
+                "adapter": 14400
+              },
+              "top_group": "widget",
+              "total_cents": 379775,
+              "markdown": "# 销售营收分析\n\n以下金额依据已完成订单的实际成交记录计算。\n\n| 分组 | 营收（元） |\n|---|---:|\n| widget | 1778.00 |\n| gadget | 939.75 |\n| gizmo | 936.00 |\n| adapter | 144.00 |\n\n合计：3797.75 元；最高分组：widget。\n"
+            }
+          }
+        },
+        "elapsed_ms": 257.445
+      },
+      {
+        "case_id": "day",
+        "question": "统计2026年12月1日至5日（含首尾）每天已完成订单的销售营收，指出营收最高的日期。排除取消订单，按实际成交单价乘数量计算。",
+        "plan": {
+          "steps": [
+            {
+              "role": "sql",
+              "instruction": "Complete sql for the supplied question."
+            },
+            {
+              "role": "analysis",
+              "instruction": "Complete analysis for the supplied question."
+            },
+            {
+              "role": "report",
+              "instruction": "Complete report for the supplied question."
+            }
+          ]
+        },
+        "coordinator_traces": [
+          {
+            "model": {
+              "mode": "scripted",
+              "model": null,
+              "usage": {},
+              "api_call": false,
+              "elapsed_ms": 0.017,
+              "tool": "plan_workflow",
+              "arguments": {
+                "steps": [
+                  {
+                    "role": "sql",
+                    "instruction": "Complete sql for the supplied question."
+                  },
+                  {
+                    "role": "analysis",
+                    "instruction": "Complete analysis for the supplied question."
+                  },
+                  {
+                    "role": "report",
+                    "instruction": "Complete report for the supplied question."
+                  }
+                ]
+              }
+            },
+            "tool_success": true,
+            "tool_ms": 0.093
+          }
+        ],
+        "stages": {
+          "sql": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "scripted",
+                  "model": null,
+                  "usage": {},
+                  "api_call": false,
+                  "elapsed_ms": 0.016,
+                  "tool": "query_sales",
+                  "arguments": {
+                    "sql": "SELECT o.day AS group_key,\n            i.quantity * i.unit_price_cents AS revenue_cents FROM orders AS o\n            JOIN order_items AS i ON i.order_id=o.order_id\n            JOIN products AS p ON p.product_id=i.product_id\n            WHERE o.status='completed' AND o.day BETWEEN '2026-12-01' AND '2026-12-05' "
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 3.242
+              }
+            ],
+            "result": [
+              {
+                "group_key": "2026-12-01",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "2026-12-01",
+                "revenue_cents": 42000
+              },
+              {
+                "group_key": "2026-12-01",
+                "revenue_cents": 70000
+              },
+              {
+                "group_key": "2026-12-01",
+                "revenue_cents": 54000
+              },
+              {
+                "group_key": "2026-12-02",
+                "revenue_cents": 52500
+              },
+              {
+                "group_key": "2026-12-02",
+                "revenue_cents": 47250
+              },
+              {
+                "group_key": "2026-12-02",
+                "revenue_cents": 36000
+              },
+              {
+                "group_key": "2026-12-03",
+                "revenue_cents": 6000
+              },
+              {
+                "group_key": "2026-12-03",
+                "revenue_cents": 3500
+              },
+              {
+                "group_key": "2026-12-03",
+                "revenue_cents": 2100
+              },
+              {
+                "group_key": "2026-12-03",
+                "revenue_cents": 2400
+              },
+              {
+                "group_key": "2026-12-03",
+                "revenue_cents": 7000
+              },
+              {
+                "group_key": "2026-12-04",
+                "revenue_cents": 2700
+              },
+              {
+                "group_key": "2026-12-04",
+                "revenue_cents": 1200
+              },
+              {
+                "group_key": "2026-12-04",
+                "revenue_cents": 1050
+              },
+              {
+                "group_key": "2026-12-04",
+                "revenue_cents": 350
+              },
+              {
+                "group_key": "2026-12-05",
+                "revenue_cents": 4800
+              },
+              {
+                "group_key": "2026-12-05",
+                "revenue_cents": 900
+              },
+              {
+                "group_key": "2026-12-05",
+                "revenue_cents": 2450
+              },
+              {
+                "group_key": "2026-12-05",
+                "revenue_cents": 1575
+              }
+            ]
+          },
+          "analysis": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "scripted",
+                  "model": null,
+                  "usage": {},
+                  "api_call": false,
+                  "elapsed_ms": 0.009,
+                  "tool": "aggregate_rows",
+                  "arguments": {
+                    "group_column": "group_key",
+                    "value_column": "revenue_cents"
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.212
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "2026-12-01": 208000,
+                "2026-12-02": 135750,
+                "2026-12-03": 21000,
+                "2026-12-05": 9725,
+                "2026-12-04": 5300
+              },
+              "top_group": "2026-12-01",
+              "total_cents": 379775
+            }
+          },
+          "report": {
+            "traces": [
+              {
+                "model": {
+                  "mode": "scripted",
+                  "model": null,
+                  "usage": {},
+                  "api_call": false,
+                  "elapsed_ms": 0.013,
+                  "tool": "publish_report",
+                  "arguments": {
+                    "title": "销售营收分析",
+                    "summary": "以下金额依据已完成订单的实际成交记录计算。",
+                    "metrics_cents": {
+                      "2026-12-01": 208000,
+                      "2026-12-02": 135750,
+                      "2026-12-03": 21000,
+                      "2026-12-05": 9725,
+                      "2026-12-04": 5300
+                    },
+                    "top_group": "2026-12-01",
+                    "total_cents": 379775
+                  }
+                },
+                "tool_success": true,
+                "tool_ms": 0.171
+              }
+            ],
+            "result": {
+              "metrics_cents": {
+                "2026-12-01": 208000,
+                "2026-12-02": 135750,
+                "2026-12-03": 21000,
+                "2026-12-05": 9725,
+                "2026-12-04": 5300
+              },
+              "top_group": "2026-12-01",
+              "total_cents": 379775,
+              "markdown": "# 销售营收分析\n\n以下金额依据已完成订单的实际成交记录计算。\n\n| 分组 | 营收（元） |\n|---|---:|\n| 2026-12-01 | 2080.00 |\n| 2026-12-02 | 1357.50 |\n| 2026-12-03 | 210.00 |\n| 2026-12-05 | 97.25 |\n| 2026-12-04 | 53.00 |\n\n合计：3797.75 元；最高分组：2026-12-01。\n"
+            }
+          }
+        },
+        "elapsed_ms": 234.864
+      }
+    ],
+    "messages": [
+      {
+        "source": "coordinator",
+        "destination": "sql",
+        "request_id": "region-sql",
+        "kind": "request",
+        "message_bytes": 460
+      },
+      {
+        "source": "coordinator",
+        "destination": "analysis",
+        "request_id": "region-analysis",
+        "kind": "request",
+        "message_bytes": 1046
+      },
+      {
+        "source": "coordinator",
+        "destination": "report",
+        "request_id": "region-report",
+        "kind": "request",
+        "message_bytes": 1183
+      },
+      {
+        "source": "coordinator",
+        "destination": "sql",
+        "request_id": "product-sql",
+        "kind": "request",
+        "message_bytes": 463
+      },
+      {
+        "source": "coordinator",
+        "destination": "analysis",
+        "request_id": "product-analysis",
+        "kind": "request",
+        "message_bytes": 1448
+      },
+      {
+        "source": "coordinator",
+        "destination": "report",
+        "request_id": "product-report",
+        "kind": "request",
+        "message_bytes": 1592
+      },
+      {
+        "source": "coordinator",
+        "destination": "sql",
+        "request_id": "day-sql",
+        "kind": "request",
+        "message_bytes": 448
+      },
+      {
+        "source": "coordinator",
+        "destination": "analysis",
+        "request_id": "day-analysis",
+        "kind": "request",
+        "message_bytes": 1513
+      },
+      {
+        "source": "coordinator",
+        "destination": "report",
+        "request_id": "day-report",
+        "kind": "request",
+        "message_bytes": 1697
+      }
+    ],
+    "model_calls": 3,
+    "status": "ok"
+  },
+  "placement_after": {
+    "coloc-ce27349e7f96-coordinator": {
+      "worker_ip": "10.244.1.15",
+      "worker_pod": "ax-workers-545ddc67b9-xllgc",
+      "node": "node1"
+    },
+    "coloc-ce27349e7f96-sql": {
+      "worker_ip": "10.244.2.15",
+      "worker_pod": "cloudlab-node2-5d5564c44b-xbdhc",
+      "node": "node2"
+    },
+    "coloc-ce27349e7f96-analysis": {
+      "worker_ip": "10.244.2.16",
+      "worker_pod": "cloudlab-node2-5d5564c44b-c8k59",
+      "node": "node2"
+    },
+    "coloc-ce27349e7f96-report": {
+      "worker_ip": "10.244.1.13",
+      "worker_pod": "ax-workers-545ddc67b9-s22t4",
+      "node": "node1"
+    }
+  },
+  "messages": [
+    {
+      "source": "coordinator",
+      "destination": "sql",
+      "request_id": "region-sql",
+      "kind": "request",
+      "message_bytes": 460
+    },
+    {
+      "source": "coordinator",
+      "destination": "analysis",
+      "request_id": "region-analysis",
+      "kind": "request",
+      "message_bytes": 1046
+    },
+    {
+      "source": "coordinator",
+      "destination": "report",
+      "request_id": "region-report",
+      "kind": "request",
+      "message_bytes": 1183
+    },
+    {
+      "source": "coordinator",
+      "destination": "sql",
+      "request_id": "product-sql",
+      "kind": "request",
+      "message_bytes": 463
+    },
+    {
+      "source": "coordinator",
+      "destination": "analysis",
+      "request_id": "product-analysis",
+      "kind": "request",
+      "message_bytes": 1448
+    },
+    {
+      "source": "coordinator",
+      "destination": "report",
+      "request_id": "product-report",
+      "kind": "request",
+      "message_bytes": 1592
+    },
+    {
+      "source": "coordinator",
+      "destination": "sql",
+      "request_id": "day-sql",
+      "kind": "request",
+      "message_bytes": 448
+    },
+    {
+      "source": "coordinator",
+      "destination": "analysis",
+      "request_id": "day-analysis",
+      "kind": "request",
+      "message_bytes": 1513
+    },
+    {
+      "source": "coordinator",
+      "destination": "report",
+      "request_id": "day-report",
+      "kind": "request",
+      "message_bytes": 1697
+    },
+    {
+      "source": "sql",
+      "destination": "coordinator",
+      "request_id": "region-sql",
+      "kind": "response",
+      "message_bytes": 1212
+    },
+    {
+      "source": "sql",
+      "destination": "coordinator",
+      "request_id": "product-sql",
+      "kind": "response",
+      "message_bytes": 1610
+    },
+    {
+      "source": "sql",
+      "destination": "coordinator",
+      "request_id": "day-sql",
+      "kind": "response",
+      "message_bytes": 1685
+    },
+    {
+      "source": "analysis",
+      "destination": "coordinator",
+      "request_id": "region-analysis",
+      "kind": "response",
+      "message_bytes": 519
+    },
+    {
+      "source": "analysis",
+      "destination": "coordinator",
+      "request_id": "product-analysis",
+      "kind": "response",
+      "message_bytes": 526
+    },
+    {
+      "source": "analysis",
+      "destination": "coordinator",
+      "request_id": "day-analysis",
+      "kind": "response",
+      "message_bytes": 563
+    },
+    {
+      "source": "report",
+      "destination": "coordinator",
+      "request_id": "region-report",
+      "kind": "response",
+      "message_bytes": 967
+    },
+    {
+      "source": "report",
+      "destination": "coordinator",
+      "request_id": "product-report",
+      "kind": "response",
+      "message_bytes": 989
+    },
+    {
+      "source": "report",
+      "destination": "coordinator",
+      "request_id": "day-report",
+      "kind": "response",
+      "message_bytes": 1109
+    }
+  ],
+  "cleanup_ok": true
+}

@@ -1,0 +1,4 @@
+kubernetes=1.37.1
+containerd_package=2.2.6-1~ubuntu.24.04~noble
+containerd containerd v2.2.6 11ce9d5f3c68c941867e82890e93e815c1304f1b
+v1.37.1

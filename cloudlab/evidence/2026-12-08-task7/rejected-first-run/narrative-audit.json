@@ -1,0 +1,16 @@
+{
+  "overall_acceptance": false,
+  "structured_revenue_facts_match_goldens": true,
+  "free_text_narrative_accepted": false,
+  "findings": [
+    {
+      "case": "day",
+      "issue": "Model narrative counted 20 line items as 20 orders; actual completed orders total 13 (2,3,3,2,3 by day)."
+    },
+    {
+      "case": "region",
+      "issue": "Model narrative states north+south share 86.4%; exact cents yield 86.292%, rounding to 86.3%."
+    }
+  ],
+  "action": "Preserve raw run, forbid unverified free-text metric claims, rerun the same three functional cases."
+}

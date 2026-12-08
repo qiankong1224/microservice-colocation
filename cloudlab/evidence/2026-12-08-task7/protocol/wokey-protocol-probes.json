@@ -1,0 +1,48 @@
+{
+  "native_tool_call": {
+    "success": true,
+    "arguments": {
+      "group_column": "group_key",
+      "value_column": "revenue_cents"
+    },
+    "tool_result": {
+      "metrics_cents": {
+        "probe": 1200
+      },
+      "top_group": "probe",
+      "total_cents": 1200
+    },
+    "metadata": {
+      "mode": "llm",
+      "api_base_url": "https://api.wokey.ai/v1",
+      "model_requested": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 468,
+        "total_tokens": 529,
+        "completion_tokens": 61,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "image_tokens": 0,
+          "text_tokens": 468
+        },
+        "completion_tokens_details": {
+          "text_tokens": 61
+        }
+      },
+      "api_call": true,
+      "response_id": "chatcmpl-8b1cb911-31de-9d6b-af91-862bf94c3962",
+      "finish_reason": "tool_calls",
+      "elapsed_ms": 1747.097,
+      "tool": "aggregate_rows",
+      "arguments": {
+        "group_column": "group_key",
+        "value_column": "revenue_cents"
+      }
+    }
+  },
+  "json_output": {
+    "success": false,
+    "error_type": "AssertionError"
+  }
+}

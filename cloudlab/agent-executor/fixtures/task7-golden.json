@@ -1,0 +1,5 @@
+{
+  "region": {"metrics_cents": {"north":136500,"south":178250,"east":40500,"west":9500},"top_group":"south","total_cents":364750},
+  "product": {"metrics_cents": {"widget":177800,"gadget":93975,"gizmo":93600,"adapter":14400},"top_group":"widget","total_cents":379775},
+  "day": {"metrics_cents": {"2026-12-01":208000,"2026-12-02":135750,"2026-12-03":21000,"2026-12-04":5300,"2026-12-05":9725},"top_group":"2026-12-01","total_cents":379775}
+}
