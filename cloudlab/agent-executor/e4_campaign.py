@@ -17,7 +17,7 @@ from e4_run import SCHEMES
 
 HERE=Path(__file__).resolve().parent
 FILES=['ax_runtime.py','bounded_runtime.py','task8_native.py','placement.py','relay.py','e2_run.py','e2_tool.py',
-       'e4_runtime.py','e4_database.py','e4_data.py','task7_data.py','e4_tool.py','e4_run.py']
+       'e4_runtime.py','e4_database.py','e4_data.py','task7_data.py','e4_tool.py','e4_run.py','e4_tls_probe.py']
 
 
 def save(path,data):path.write_text(json.dumps(data,indent=2)+'\n')
@@ -29,7 +29,8 @@ def cells():
             for scheme in SCHEMES for rtt in (0,50) for load in QUERIES]
 
 
-def prepare(c,root,artifact):
+def prepare(c,root,artifact,kind='pilot'):
+    if kind not in ('pilot','tls-diagnostic'):raise ValueError('Explicit E4 scope required')
     if dt.datetime.fromisoformat(c['EXPIRES_AT'])-dt.datetime.now(dt.timezone.utc)<dt.timedelta(hours=3):raise ValueError('New E4 pilot requires three hours including cleanup')
     root=root.absolute();root.mkdir(parents=True,mode=0o700,exist_ok=False)
     original=json.loads(artifact.read_text());remote=m.REMOTE+'/e4-'+hashlib.sha256(str(root).encode()).hexdigest()[:12]
@@ -46,18 +47,19 @@ with tarfile.open(fileobj=sys.stdin.buffer,mode='r|gz') as t:t.extractall(p/'cod
 ''',data.getvalue(),timeout=60)
     record={'root':str(root),'remote':remote,'sources':{n:hashlib.sha256((HERE/n).read_bytes()).hexdigest() for n in FILES},
         'dependency_bundle_sha256':original['dependency_bundle_sha256'],'lease_expires_at':c['EXPIRES_AT'],
-        'planned_cells':cells(),'scope':'One repetition per cell, descriptive pilot; no paid models',
+        'kind':kind,'planned_cells':cells() if kind=='pilot' else [],'scope':'One repetition per cell, descriptive pilot; no paid models' if kind=='pilot' else 'Connection-only classified TLS probe, not performance data',
         'frozen_at':dt.datetime.now(dt.timezone.utc).isoformat()}
     save(root/'prepared.json',record);return record
 
 
-def launch(c,prepared):
+def launch(c,prepared,driver='e4_run.py'):
+    if driver not in ('e4_run.py','e4_tls_probe.py'):raise ValueError('Owned E4 driver required')
     remote=prepared['remote']
     record=json.loads(m.remote(c,'node0',f'''from pathlib import Path
 import subprocess,os,json
 p=Path({remote!r});assert not (p/'controller.json').exists()
 context=subprocess.check_output(['kubectl','--kubeconfig=/etc/kubernetes/admin.conf','config','current-context'],text=True).strip()
-args=['python3','-u',str(p/'code/e4_run.py'),'--context',context,'--outdir',str(p/'results'),'--exclusive-pools',
+args=['python3','-u',str(p/'code'/{driver!r}),'--context',context,'--outdir',str(p/'results'),'--exclusive-pools',
  '--bundle',str(p/'dependencies.tar.gz'),'--bundle-sha256',{prepared['dependency_bundle_sha256']!r},'--expires-at',{c['EXPIRES_AT']!r}]
 with (p/'controller.log').open('xb') as log:
  process=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True,

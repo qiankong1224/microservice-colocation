@@ -3,6 +3,7 @@ import sys
 import unittest
 import argparse
 import tempfile
+import os
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'agent-executor'))
@@ -49,6 +50,25 @@ class E4PilotTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError,'database cleanup incomplete'):session.__exit__(None,None,None)
             self.assertEqual(observed,[False]);self.assertTrue(session.locked)
             self.assertEqual(session.audit['status'],'cleanup_failed')
+
+    def test_connection_diagnostics_do_not_export_dsn_or_password(self):
+        fake='SYNTHETIC-PRIVATE-DO-NOT-EXPORT'
+        error=RuntimeError('connection postgresql://user:'+fake+'@db failed: no pg_hba.conf entry for host "10.10.1.3", password='+fake)
+        output=e4_tool.connection_diagnostic(error)
+        self.assertEqual(output,{'category':'pg_hba_rejected','private_peer_ip':'10.10.1.3'})
+        self.assertNotIn(fake,str(output))
+        self.assertEqual(e4_tool.connection_diagnostic(RuntimeError('password='+fake)),{'category':'unclassified_connection_failure'})
+        redacted=e4_tool.connection_diagnostic(error,password=fake)
+        self.assertNotIn(fake,str(redacted));self.assertIn('[REDACTED]',redacted['redacted_message'])
+
+    @unittest.skipIf(os.getuid()==0,'non-root ownership test')
+    def test_private_home_replaces_inherited_root_without_changing_root(self):
+        with tempfile.TemporaryDirectory() as directory,patch.dict(os.environ,{'HOME':'/root'}):
+            private=Path(directory)/'private'
+            self.assertEqual(e4_tool.configure_home(private),str(private))
+            self.assertEqual(os.environ['HOME'],str(private));self.assertEqual(private.stat().st_mode&0o777,0o700)
+            unsafe=Path(directory)/'unsafe';unsafe.mkdir(mode=0o755)
+            with self.assertRaises(ValueError):e4_tool.configure_home(unsafe)
 
 
 if __name__=='__main__':unittest.main()

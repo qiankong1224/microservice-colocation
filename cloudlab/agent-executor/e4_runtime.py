@@ -25,7 +25,8 @@ class E4Session(BoundedSession):
         self.audit['owned_secret_paths']={n:sorted(p) for n,p in self.extra_secrets.items()};self.save()
         return result
 
-    def database_policy(self,host,relay):
+    def database_policy(self,host,relay,ports=(5433,)):
+        if tuple(ports) not in ((5433,),(5433,443),(443,)):raise ValueError('Only explicit owned DB service ports')
         if not re.fullmatch(r'db\.coloc-[a-f0-9]{12}-db\.svc\.cluster\.local',host):raise ValueError('Owned private database host required')
         from urllib.parse import urlsplit
         relay_host=urlsplit(relay).hostname
@@ -33,7 +34,7 @@ class E4Session(BoundedSession):
         self.database_gateway_created=True
         self.ax('apply','-f','-',data=json.dumps({'apiVersion':'ax.io/v1alpha1','kind':'Gateway',
             'metadata':{'name':self.database_gateway,'atespace':'default'},'spec':{'egress':[
-                {'http':{'hostnames':[relay_host]}},{'tlsPassthrough':{'hostnames':[host],'ports':{'numbers':[5433]}}}]}}))
+                {'http':{'hostnames':[relay_host]}},{'tlsPassthrough':{'hostnames':[host],'ports':{'numbers':list(ports)}}}]}}))
 
     def create_role(self,suffix,node,database_access):
         template=self.id+'-'+node

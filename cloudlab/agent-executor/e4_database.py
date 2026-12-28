@@ -53,7 +53,8 @@ ALTER ROLE e4_ro IN DATABASE e4_business SET idle_in_transaction_session_timeout
             self.s.apply({'apiVersion':'v1','kind':'Namespace','metadata':{'name':self.namespace,'labels':{'cloudlab-owner':'colocation','cloudlab-run':self.s.id}}},create=True)
             self.uid=json.loads(self.s.kc('get','namespace',self.namespace,'-o','json'))['metadata']['uid']
             data={'admin-password':admin.encode(),'reader-password':reader.encode(),'init.sql':initialization.encode(),
-                  'server.key':(self.private/'server.key').read_bytes(),'server.crt':(self.private/'server.crt').read_bytes()}
+                  'server.key':(self.private/'server.key').read_bytes(),'server.crt':(self.private/'server.crt').read_bytes(),
+                  'ca.crt':(self.private/'ca.crt').read_bytes()}
             self.s.apply({'apiVersion':'v1','kind':'Secret','metadata':{'name':'database-private','namespace':self.namespace},
                           'type':'Opaque','data':{k:base64.b64encode(v).decode() for k,v in data.items()}})
             self.s.apply({'apiVersion':'v1','kind':'ConfigMap','metadata':{'name':'postgres-config','namespace':self.namespace},

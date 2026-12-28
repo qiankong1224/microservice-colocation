@@ -2,6 +2,7 @@
 import argparse
 import contextlib
 import hashlib
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -18,9 +19,50 @@ QUERIES={
  'row_analysis':"SELECT o.order_id,o.day::text,o.region,p.name,i.quantity,i.unit_price_cents,i.quantity::bigint*i.unit_price_cents FROM sales.orders o JOIN sales.order_items i USING(order_id) JOIN sales.products p USING(product_id) WHERE o.status='completed' ORDER BY o.order_id,i.product_id"}
 
 
+def configure_home(path=Path('/workspace/e4-home')):
+    # Dropping UID does not update inherited HOME=/root. libpq otherwise probes
+    # /root/.postgresql/postgresql.crt and fails before attempting TLS.
+    if os.getuid()==0:raise ValueError('Unprivileged tool HOME required')
+    path=Path(path);path.mkdir(mode=0o700,exist_ok=True)
+    info=path.stat()
+    if info.st_uid!=os.getuid() or info.st_mode&0o777!=0o700:raise ValueError('Tool HOME must be private and owned')
+    os.environ['HOME']=str(path);return str(path)
+
+
+def connection_diagnostic(error,password=None):
+    # libpq messages can contain DSN/credential context. Only allowlisted
+    # categories and a private peer IP are exported, never the original text.
+    text=str(error).lower()
+    patterns=[('no pg_hba.conf entry','pg_hba_rejected'),('password authentication failed','authentication_rejected'),
+              ('certificate verify failed','certificate_verification_failed'),('certificate has expired','certificate_expired'),
+              ('certificate is not yet valid','certificate_not_yet_valid'),('does not match host name','certificate_hostname_mismatch'),
+              ('could not translate host name','dns_failed'),('invalid connection option','driver_option_rejected'),
+              ('no application protocol','tls_alpn_rejected'),('connection refused','connection_refused'),
+              ('server closed the connection','peer_closed_connection'),('eof detected','peer_closed_connection'),
+              ('closed unexpectedly','peer_closed_connection'),('timeout expired','connection_timeout'),('timed out','connection_timeout'),
+              ('ssl error','tls_error')]
+    category=next((name for needle,name in patterns if needle in text),'unclassified_connection_failure')
+    if 'could not open certificate file' in text and 'permission denied' in text:category='client_home_permission_denied'
+    result={'category':category}
+    if isinstance(password,str) and password:
+        safe=str(error).replace(password,'[REDACTED]')
+        safe=re.sub(r'postgres(?:ql)?://[^@\s]+@','postgresql://[REDACTED]@',safe)
+        safe=re.sub(r'(?i)(password\s*=\s*)(?:\x27[^\x27]*\x27|[^\s]+)',r'\1[REDACTED]',safe)
+        result['redacted_message']=safe[:1200]
+    state=getattr(error,'sqlstate',None)
+    if isinstance(state,str) and re.fullmatch(r'[A-Z0-9]{5}',state):result['sqlstate']=state
+    if category=='pg_hba_rejected':
+        found=re.search(r'host "([0-9.]+)"',text)
+        if found:
+            address=ipaddress.ip_address(found[1])
+            if address.is_private:result['private_peer_ip']=str(address)
+    return result
+
+
 class Tool:
     def __init__(self,config):
         started=time.monotonic()
+        configure_home()
         import numpy as np
         import pandas as pd
         import psycopg
@@ -41,7 +83,12 @@ class Tool:
         return cfg
 
     def connect(self,read_only=True):
-        c=self.psycopg.connect(**self.credentials());c.read_only=read_only
+        configure_home()
+        cfg=self.credentials()
+        try:c=self.psycopg.connect(**cfg)
+        except self.psycopg.OperationalError as exc:
+            self.last_connection_diagnostic=connection_diagnostic(exc,password=cfg.get('password'));raise
+        c.read_only=read_only
         try:
             ssl=c.execute('SELECT ssl,version,cipher FROM pg_catalog.pg_stat_ssl WHERE pid=pg_backend_pid()').fetchone()
             if not ssl or ssl[0] is not True:raise ValueError('End-to-end PostgreSQL TLS required')
@@ -159,7 +206,8 @@ def main():
                 elif req['op']=='exit':break
                 else:raise ValueError('Unsupported controlled operation')
                 print(json.dumps({'ok':True,'result':result}),flush=True)
-            except Exception as exc:print(json.dumps({'ok':False,'error_type':type(exc).__name__}),flush=True)
+            except Exception as exc:print(json.dumps({'ok':False,'error_type':type(exc).__name__,
+                'diagnostic':getattr(tool,'last_connection_diagnostic',None)}),flush=True)
     finally:tool.close()
 
 

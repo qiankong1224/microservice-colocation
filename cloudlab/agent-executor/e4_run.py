@@ -35,6 +35,14 @@ class E4Connection(Connection):
             # Never retain stderr from a database client: it may contain DSN context.
             self.abort();raise
 
+    def call(self,op,**kwargs):
+        started=time.monotonic();self.p.stdin.write((json.dumps({'op':op,**kwargs})+'\n').encode());self.p.stdin.flush()
+        reply=json.loads(self.line(90))
+        if reply.get('ok') is not True:
+            diagnostic=reply.get('diagnostic') or {}
+            raise RuntimeError('E4 controlled tool failed: '+str(reply.get('error_type'))+'; '+json.dumps(diagnostic))
+        return reply['result'],(time.monotonic()-started)*1000
+
 
 def wait(path,a,seconds=900):
     deadline=time.monotonic()+seconds
