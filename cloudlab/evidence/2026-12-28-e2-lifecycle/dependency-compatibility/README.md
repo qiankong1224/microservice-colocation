@@ -1,0 +1,6 @@
+# 依赖兼容性与安全资格分开判断
+
+九格矩阵的包版本来自Light/Data生命周期记录与Pillow12 Mock实测。
+Light的标准库要求可被三类环境满足；Data需要NumPy/Pandas/psycopg；Vision需要Pillow。
+依赖满足只是必要条件。不可写依赖层、完整性与新Agent身份/策略重新绑定均未得到完整运行时证明，因此这些假想跨Agent请求均不自动放行。
+不把受控同Task基准误称为已完成生产多租户安全复用。

@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "kind": "tls-diagnostic",
+  "samples": [],
+  "paid_model_calls": 0,
+  "session_id": "coloc-558eca5760e1",
+  "database": {
+    "namespace": "coloc-558eca5760e1-db",
+    "namespace_uid": "58f15540-8aaf-4bd0-ab17-63009313b1aa",
+    "node": "node1",
+    "pod_uid": "df4e94c6-27b5-4b4a-ae75-910828d69e98",
+    "pod_ip": "10.244.1.128",
+    "image": "docker.io/library/postgres@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+    "host": "db.coloc-558eca5760e1-db.svc.cluster.local",
+    "port": 5433,
+    "read_only_role": "e4_ro",
+    "tls": "private CA / verify-full / direct TLS / SNI",
+    "no_public_service": true,
+    "resources": {
+      "requests": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "limits": {
+        "cpu": "2",
+        "memory": "1Gi"
+      }
+    }
+  },
+  "connection": {
+    "libpq": 170006,
+    "uid": 1000,
+    "resolved_addresses": [
+      "10.101.130.230"
+    ],
+    "connection_ok": false,
+    "error_type": "OperationalError",
+    "diagnostic": {
+      "category": "unclassified_connection_failure"
+    }
+  },
+  "database_error_lines": [],
+  "service": {
+    "uid": "d0c4eb56-a3ea-435a-9c3f-aed0a4b1dc41",
+    "type": "ClusterIP",
+    "clusterIP": "10.101.130.230",
+    "ports": [
+      {
+        "port": 5433,
+        "protocol": "TCP",
+        "targetPort": 5433
+      }
+    ],
+    "externalIPs": []
+  },
+  "database_private_files_removed": true
+}

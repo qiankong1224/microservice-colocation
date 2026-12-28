@@ -1,0 +1,79 @@
+{
+  "status": "completed",
+  "kind": "tls-diagnostic",
+  "samples": [],
+  "paid_model_calls": 0,
+  "session_id": "coloc-660d51bc8a6c",
+  "database": {
+    "namespace": "coloc-660d51bc8a6c-db",
+    "namespace_uid": "98dc86ab-39c5-479d-9120-c53f7b933a64",
+    "node": "node1",
+    "pod_uid": "0ee68606-d6de-4c67-81d1-a7feb12c0301",
+    "pod_ip": "10.244.1.136",
+    "image": "docker.io/library/postgres@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+    "host": "db.coloc-660d51bc8a6c-db.svc.cluster.local",
+    "port": 5433,
+    "read_only_role": "e4_ro",
+    "tls": "private CA / verify-full / direct TLS / SNI",
+    "no_public_service": true,
+    "resources": {
+      "requests": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "limits": {
+        "cpu": "2",
+        "memory": "1Gi"
+      }
+    }
+  },
+  "native_postgres_tls_probe": "e4_ro|10.244.1.136|t\n",
+  "connection": {
+    "libpq": 170006,
+    "uid": 1000,
+    "home": "/workspace/e4-home",
+    "resolved_addresses": [
+      "10.107.236.130"
+    ],
+    "ports": [
+      {
+        "port": 5433,
+        "connection_ok": true,
+        "role": "e4_ro",
+        "db_seen_client_ip": "10.244.2.6/32",
+        "ssl": true,
+        "server_version": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"
+      },
+      {
+        "port": 443,
+        "connection_ok": true,
+        "role": "e4_ro",
+        "db_seen_client_ip": "10.244.2.6/32",
+        "ssl": true,
+        "server_version": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"
+      }
+    ]
+  },
+  "database_error_lines": [],
+  "service": {
+    "uid": "17c51acd-c5fa-473f-a94b-9397f7db93ea",
+    "type": "ClusterIP",
+    "clusterIP": "10.107.236.130",
+    "ports": [
+      {
+        "name": "postgres",
+        "port": 5433,
+        "protocol": "TCP",
+        "targetPort": 5433
+      },
+      {
+        "name": "tls-compatibility",
+        "port": 443,
+        "protocol": "TCP",
+        "targetPort": 5433
+      }
+    ],
+    "externalIPs": []
+  },
+  "database_private_files_removed": true
+}

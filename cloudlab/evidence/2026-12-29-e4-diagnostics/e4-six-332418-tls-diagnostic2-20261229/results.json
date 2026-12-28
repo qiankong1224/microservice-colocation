@@ -1,0 +1,80 @@
+{
+  "status": "completed",
+  "kind": "tls-diagnostic",
+  "samples": [],
+  "paid_model_calls": 0,
+  "session_id": "coloc-20baaa84f86e",
+  "database": {
+    "namespace": "coloc-20baaa84f86e-db",
+    "namespace_uid": "95904a69-1b8b-4f7c-a0d7-75a493a2c96c",
+    "node": "node1",
+    "pod_uid": "5b59bd5a-f36e-4d27-9823-cfefc436d9ae",
+    "pod_ip": "10.244.1.132",
+    "image": "docker.io/library/postgres@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+    "host": "db.coloc-20baaa84f86e-db.svc.cluster.local",
+    "port": 5433,
+    "read_only_role": "e4_ro",
+    "tls": "private CA / verify-full / direct TLS / SNI",
+    "no_public_service": true,
+    "resources": {
+      "requests": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "limits": {
+        "cpu": "2",
+        "memory": "1Gi"
+      }
+    }
+  },
+  "native_postgres_tls_probe": "e4_ro|10.244.1.132|t\n",
+  "connection": {
+    "libpq": 170006,
+    "uid": 1000,
+    "resolved_addresses": [
+      "10.106.150.96"
+    ],
+    "ports": [
+      {
+        "port": 5433,
+        "connection_ok": false,
+        "error_type": "OperationalError",
+        "diagnostic": {
+          "category": "unclassified_connection_failure",
+          "redacted_message": "connection failed: connection to server at \"10.106.150.96\", port 5433 failed: could not open certificate file \"/root/.postgresql/postgresql.crt\": Permission denied"
+        }
+      },
+      {
+        "port": 443,
+        "connection_ok": false,
+        "error_type": "OperationalError",
+        "diagnostic": {
+          "category": "unclassified_connection_failure",
+          "redacted_message": "connection failed: connection to server at \"10.106.150.96\", port 443 failed: could not open certificate file \"/root/.postgresql/postgresql.crt\": Permission denied"
+        }
+      }
+    ]
+  },
+  "database_error_lines": [],
+  "service": {
+    "uid": "e3ea8de6-358f-423f-b914-6c1794599d6c",
+    "type": "ClusterIP",
+    "clusterIP": "10.106.150.96",
+    "ports": [
+      {
+        "name": "postgres",
+        "port": 5433,
+        "protocol": "TCP",
+        "targetPort": 5433
+      },
+      {
+        "name": "tls-compatibility",
+        "port": 443,
+        "protocol": "TCP",
+        "targetPort": 5433
+      }
+    ],
+    "externalIPs": []
+  },
+  "database_private_files_removed": true
+}

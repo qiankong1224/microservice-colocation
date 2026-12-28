@@ -1,0 +1,26 @@
+{
+  "root": "/home/qiankong/Projects/colocation/cloudlab/results/e4-six-332418-tls-diagnostic3-homefix-20261229",
+  "remote": "/var/lib/cloudlab-colocation/e4-38a916f30fca",
+  "sources": {
+    "ax_runtime.py": "92fb0d1ce36aace3ad40821b00cbe315b8162d55a83bb048fb53f865efc670bd",
+    "bounded_runtime.py": "93b28be04b61c5a288849b2933c25fc7def8ccc41058f0e314f1042a925da745",
+    "task8_native.py": "ddc782555d19c77c482503605a131dd513de081c28b007742253360484db1e5e",
+    "placement.py": "e8b72cf5e386c96e3154be296ea0d88472fba7de9b1a4f4abc6200c04aea7667",
+    "relay.py": "80440787d58f3460275eee17c2e7ee42c79a13a134308823b08605818e32b1ea",
+    "e2_run.py": "f7f54830258affedf4d26ad02e78efec1755f6bb4a66629c1fcc0218071f9524",
+    "e2_tool.py": "cbe4c3b5cded0d4b2fd1a002ba139169678c6f5f774a7e87d41db47f08c5e92a",
+    "e4_runtime.py": "450ccea15ae7b535b3841f13220b358a2834835e1189b8680e1f960c1ddefa46",
+    "e4_database.py": "d34f561fe41efe2b91e0d4aca000e47aee74049b6e3fd5893ddaaed22460bbfa",
+    "e4_data.py": "a407c7763307726933b241b36cae71f102a767c64541edba5dc29cf3f00748a9",
+    "task7_data.py": "ebf792c1761fb67bbdf93a63acc4ba9d992a2c080d049d385b6512de2fce257d",
+    "e4_tool.py": "f6b42a3523c073be301492e1a16fef1c98d350a182993656403042fde21dbbeb",
+    "e4_run.py": "80cfb21fc0e932feaab9c07899995d257afd732375dc657be1dbd41f15812b5b",
+    "e4_tls_probe.py": "3114b6e324fb67e3ca6ef49891df8d06627bd49f967ef021fe13ba2b92e56f7b"
+  },
+  "dependency_bundle_sha256": "4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494",
+  "lease_expires_at": "2026-12-29T09:26:00+08:00",
+  "kind": "tls-diagnostic",
+  "planned_cells": [],
+  "scope": "Connection-only classified TLS probe, not performance data",
+  "frozen_at": "2026-12-28T16:08:13.231140+00:00"
+}

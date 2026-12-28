@@ -1,0 +1,26 @@
+[
+  {
+    "name": "e2-six-332418-smoke-20261228",
+    "status": "failed",
+    "partial_or_smoke_samples": 2,
+    "artifact": "e2-six-332418-smoke-20261228.tar.gz"
+  },
+  {
+    "name": "e2-six-332418-smoke2-20261228",
+    "status": "failed",
+    "partial_or_smoke_samples": 2,
+    "artifact": "e2-six-332418-smoke2-20261228.tar.gz"
+  },
+  {
+    "name": "e2-six-332418-smoke3-20261228",
+    "status": "completed",
+    "partial_or_smoke_samples": 4,
+    "artifact": "e2-six-332418-smoke3-20261228.tar.gz"
+  },
+  {
+    "name": "e2-six-332418-data-smoke2-20261228",
+    "status": "completed",
+    "partial_or_smoke_samples": 4,
+    "artifact": "e2-six-332418-data-smoke2-20261228.tar.gz"
+  }
+]

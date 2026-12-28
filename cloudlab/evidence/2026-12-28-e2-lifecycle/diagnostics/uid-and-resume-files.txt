@@ -1,0 +1,121 @@
+before total 1
+drwxrwxrwx 3 1000 1000  80 Dec 28 15:13 .
+drwxr-xr-x 1 root root 120 Dec 28 15:13 ..
+drwxr-xr-x 2 1000 1000  60 Dec 28 15:13 .ax
+-rw-r--r-- 1 root root  11 Dec 28 15:13 resume-marker
+Python 3.12.16
+
+task-before apiVersion: ax.io/v1alpha1
+kind: Task
+metadata:
+    name: coloc-597bcf65d9b9-resume-diagnostic
+    atespace: default
+    createTime: 2026-12-28T15:13:57.127625305Z
+    uid: b012b119-6924-4e1b-adb9-dd7f3d17a5cd
+    updateTime: 2026-12-28T15:13:57.127625305Z
+spec:
+    profile:
+        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+        resources:
+            limits:
+                cpu: 500m
+                memory: 512Mi
+    commands:
+        - sh
+        - -c
+        - sleep 1800
+    env:
+        - name: OPENBLAS_NUM_THREADS
+          value: "1"
+        - name: OMP_NUM_THREADS
+          value: "1"
+        - name: NUMEXPR_NUM_THREADS
+          value: "1"
+    debug: true
+    sessionId: b012b119-6924-4e1b-adb9-dd7f3d17a5cd
+status:
+    actor: coloc-597bcf65d9b9-resume-diagnostic
+    actorUid: 799adbbe-c978-4930-a2f9-a6b55d05bf8c
+    ateTemplate:
+        name: ax-01a16d4c5f61442a
+        atespace: default
+    conditions:
+        - type: WorkspaceReady
+          status: "True"
+          updateTime: 2026-12-28T15:13:57.130550905Z
+          reason: SetupComplete
+          message: Workspace requires no setup
+        - type: Ready
+          status: "True"
+          updateTime: 2026-12-28T15:13:57.776473369Z
+          reason: TaskRunning
+          message: Task is running and its workspace is ready
+    state: TASK_STATE_WORKING
+    attempt: 1
+    generation: "6"
+    resolvedArgv:
+        - sh
+        - -c
+        - sleep 1800
+
+after total 1
+drwxrwxrwx 3 1000 1000  80 Dec 28 15:13 .
+drwxr-xr-x 1 root root 120 Dec 28 15:13 ..
+drwxr-xr-x 2 1000 1000  60 Dec 28 15:13 .ax
+-rw-r--r-- 1 1000 1000  11 Dec 28 15:13 resume-marker
+Python 3.12.16
+MARKER_PRESENT
+
+task-after apiVersion: ax.io/v1alpha1
+kind: Task
+metadata:
+    name: coloc-597bcf65d9b9-resume-diagnostic
+    atespace: default
+    createTime: 2026-12-28T15:13:57.127625305Z
+    uid: b012b119-6924-4e1b-adb9-dd7f3d17a5cd
+    updateTime: 2026-12-28T15:13:57.127625305Z
+spec:
+    profile:
+        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+        resources:
+            limits:
+                cpu: 500m
+                memory: 512Mi
+    commands:
+        - sh
+        - -c
+        - sleep 1800
+    env:
+        - name: OPENBLAS_NUM_THREADS
+          value: "1"
+        - name: OMP_NUM_THREADS
+          value: "1"
+        - name: NUMEXPR_NUM_THREADS
+          value: "1"
+    debug: true
+    sessionId: b012b119-6924-4e1b-adb9-dd7f3d17a5cd
+status:
+    actor: coloc-597bcf65d9b9-resume-diagnostic
+    actorUid: 799adbbe-c978-4930-a2f9-a6b55d05bf8c
+    ateTemplate:
+        name: ax-01a16d4c5f61442a
+        atespace: default
+    conditions:
+        - type: WorkspaceReady
+          status: "True"
+          updateTime: 2026-12-28T15:13:57.130550905Z
+          reason: SetupComplete
+          message: Workspace requires no setup
+        - type: Ready
+          status: "True"
+          updateTime: 2026-12-28T15:13:58.569422346Z
+          reason: TaskRunning
+          message: Task is running and its workspace is ready
+    state: TASK_STATE_WORKING
+    attempt: 1
+    generation: "12"
+    resolvedArgv:
+        - sh
+        - -c
+        - sleep 1800
+

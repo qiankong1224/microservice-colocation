@@ -1,0 +1,54 @@
+{
+  "status": "failed",
+  "paid_model_calls": 0,
+  "samples": [],
+  "setup": [],
+  "started_at": "2026-12-28T15:54:24.526440+00:00",
+  "scope": "16-cell functionality/performance pilot; one repetition per cell; scripted SQL selection only",
+  "conditions": {
+    "schemes": [
+      "Direct",
+      "Tool-near-agent",
+      "Tool-near-db",
+      "Tool-remote"
+    ],
+    "loads": [
+      "aggregate",
+      "row_analysis"
+    ],
+    "extra_cross_site_rtt_ms": [
+      0,
+      50
+    ],
+    "copies": 500
+  },
+  "session_id": "coloc-8f5e38a3fbab",
+  "database": {
+    "namespace": "coloc-8f5e38a3fbab-db",
+    "namespace_uid": "4ab7b151-af3f-4579-be4b-a8b7f5af05eb",
+    "node": "node1",
+    "pod_uid": "a42c56ae-4df3-4b66-a9cb-8e88bcda6f06",
+    "pod_ip": "10.244.1.124",
+    "image": "docker.io/library/postgres@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+    "host": "db.coloc-8f5e38a3fbab-db.svc.cluster.local",
+    "port": 5433,
+    "read_only_role": "e4_ro",
+    "tls": "private CA / verify-full / direct TLS / SNI",
+    "no_public_service": true,
+    "resources": {
+      "requests": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "limits": {
+        "cpu": "2",
+        "memory": "1Gi"
+      }
+    }
+  },
+  "unauthorized_network_probe": {
+    "unauthorized_tcp_allowed": false
+  },
+  "error_type": "RuntimeError",
+  "finished_at": "2026-12-28T15:56:29.933001+00:00"
+}
