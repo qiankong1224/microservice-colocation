@@ -1,6 +1,7 @@
 """Owned AX trusted-baseline prewarm and clean-clone capability verification."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import time
 
@@ -89,6 +90,12 @@ def probe_clone(session,workspace,environment,url,connection_class):
             finally:
                 if conn.p.poll() is None:conn.close()
         finally:session.release(task)
+    uids=[]
+    for record in records:
+        found=re.findall(r'^    uid: ([a-z0-9-]+)$',record['task_yaml'],flags=re.MULTILINE)
+        if len(found)!=1:raise ValueError('Task UID not independently resolved')
+        record['task_uid']=found[0];uids+=found
+    if len(set(uids))!=2:raise ValueError('Workspace clones must have independent Task identities')
     # An otherwise identical explicit gateway grant succeeds; setup-only grant
     # must not be inherited. No provider or credential is involved.
     access=[]

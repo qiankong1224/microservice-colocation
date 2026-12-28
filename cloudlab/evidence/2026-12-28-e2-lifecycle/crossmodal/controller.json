@@ -1,0 +1,19 @@
+{
+  "pid": 375613,
+  "command": [
+    "python3",
+    "-u",
+    "/var/lib/cloudlab-colocation/e2-cross-8f4a646a12b0/code/e2_crossmodal_run.py",
+    "--context",
+    "kubernetes-admin@kubernetes",
+    "--outdir",
+    "/var/lib/cloudlab-colocation/e2-cross-8f4a646a12b0/results",
+    "--exclusive-pools",
+    "--bundle",
+    "/var/lib/cloudlab-colocation/e2-cross-8f4a646a12b0/pillow.tar.gz",
+    "--bundle-sha256",
+    "4d4f1e7e0c745e4354e43c23acc496b0cbfc73280580d09cdd4b37ea2008aa27",
+    "--expires-at",
+    "2026-12-29T09:26:00+08:00"
+  ]
+}

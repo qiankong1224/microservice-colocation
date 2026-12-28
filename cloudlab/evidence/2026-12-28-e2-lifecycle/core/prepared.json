@@ -1,0 +1,31 @@
+{
+  "root": "/home/qiankong/Projects/colocation/cloudlab/results/e2-six-332418-formal-20261228",
+  "remote": "/var/lib/cloudlab-colocation/e2-0bcdbcd9498c",
+  "dependency_bundle_sha256": "4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494",
+  "wheels": {
+    "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+    "pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl": "b3d11d2fda7eb164ef27ffc14b4fcab16a80e1ce67e9f57e19ec0afaf715ba89",
+    "psycopg-3.2.13-py3-none-any.whl": "a481374514f2da627157f767a9336705ebefe93ea7a0522a6cbacba165da179a",
+    "psycopg_binary-3.2.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "8f1189dc78553ef4b2e55d9e116fc74870191bc6a9a5f4442412a703c4cc6c3b",
+    "python_dateutil-2.9.0.post0-py2.py3-none-any.whl": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+    "pytz-2025.2-py2.py3-none-any.whl": "5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00",
+    "six-1.17.0-py2.py3-none-any.whl": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "typing_extensions-4.15.0-py3-none-any.whl": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+    "tzdata-2025.2-py2.py3-none-any.whl": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8"
+  },
+  "source_sha256": {
+    "ax_runtime.py": "92fb0d1ce36aace3ad40821b00cbe315b8162d55a83bb048fb53f865efc670bd",
+    "bounded_runtime.py": "93b28be04b61c5a288849b2933c25fc7def8ccc41058f0e314f1042a925da745",
+    "placement.py": "e8b72cf5e386c96e3154be296ea0d88472fba7de9b1a4f4abc6200c04aea7667",
+    "e2_tool.py": "cbe4c3b5cded0d4b2fd1a002ba139169678c6f5f774a7e87d41db47f08c5e92a",
+    "e2_run.py": "f7f54830258affedf4d26ad02e78efec1755f6bb4a66629c1fcc0218071f9524",
+    "sandbox_compatibility.py": "223a59a091480efd9b3dd8e07ddd95c401330b9cb6bcf7fe0b6912300ada6b93",
+    "e2_workspace.py": "9137249521e378ef3a3ea4eaeec2869ed6950e3a257bc634e82fc22cf143f9f4",
+    "e2_snapshot_run.py": "e91c564773ee53fdca6c1b8db22a442cd92061f53923325e7a1f392c842887fb",
+    "e2_multimodal.py": "c3f6af9c49441cb74b4788a5f5cd1dfe9e7993c1edfe9ed266fc988aaeb096c9",
+    "e2_crossmodal_run.py": "f116aeb4c73ec03db2b36704aafe81af9043398440e40c09641aae447dcd31e9"
+  },
+  "lease_expires_at": "2026-12-29T09:26:00+08:00",
+  "status": "prepared",
+  "paid_model_calls": 0
+}

@@ -1,0 +1,19 @@
+{
+  "README.md": "fa98230e7c8aa5a125af9be4d5722079938b68e04325800f82e0f6c99319e790",
+  "analysis/checks.json": "f9c7f43f4e734b0f993b45b9f02249187b6fd7e6db476ac3aca326c458476742",
+  "analysis/compatibility.json": "806a26e2ac838eae500891abb3721666df70e3b284229435080b30f473db5762",
+  "analysis/samples.csv": "946e4536437afee1bf044b0bc1b2c78d0aae47a02cb43e8937223e31dd20fbcc",
+  "analysis/summary.csv": "0254794845719b551da99f55dcc1d823a9ecef0d30fd0b07339ce6731859f9a5",
+  "controller.json": "c8ff8a46aab92863dd6cadcf0563928f5806b7b2952702e2c1326c3caced88c1",
+  "figures/lifecycle.pdf": "c760f6b59150504c9f2472674f13247474ee414bf1118caa94720d8d5051b113",
+  "figures/lifecycle.png": "1edf856e60b657fce4a3b78d2b1e5f3ab1a6c181f4ac9936f992417c3aaca467",
+  "figures/lifecycle.svg": "6b4f37ee2882e2a0ad969c6a08153d3e394b3c5d797124f5bdcffbedb5386e2a",
+  "figures/provenance.json": "d8cc486f0112c728a550d7f450c5cda56f5e5746f987a43b2a3aaf0e2ff79d2c",
+  "figures/requests.pdf": "01bec98dcc58d2b3b14fb2a94e99f4ca62cb6cf86781a2afaa971360f63ebb11",
+  "figures/requests.png": "14fe5ee1402a833eb8fce05f6fe5a9ed0f3b1e1818e8415bea8bd96a493fa445",
+  "figures/requests.svg": "88569299c3d5b886aa4482cc93bb411639bfc81f0956ff525f7e8e4afbbb990c",
+  "plan.json": "d55d4b39fc32273f07392909b12502e262098e3fbc406080183a91f09be5484d",
+  "prepared.json": "0dd6c51444397a5837d1b12504426e8aaed37a3d32eec42f1b83d7715d9d83bb",
+  "raw-runtime-and-results.tar.gz": "cb6f0f061c5797feca9ad9a343aa4ff2a45db720522f2d78873909796a4fa36c",
+  "results.json": "c06902de1bfea1e9f419998b41692679979c1b55a8efdc36cc2404d0543caf09"
+}

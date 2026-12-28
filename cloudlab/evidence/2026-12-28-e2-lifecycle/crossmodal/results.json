@@ -1,0 +1,127 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-28T15:47:36.146497+00:00",
+  "paid_model_calls": 0,
+  "cpu_only": true,
+  "session_id": "coloc-84ed1c09008e",
+  "description": {
+    "environment": "Vision",
+    "python_version": "3.12.16",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "packages": {
+      "pillow": "12.0.0"
+    },
+    "pid": 26,
+    "uid": 1000,
+    "gid": 1000,
+    "base_image": "pinned by controller",
+    "resources": {
+      "peak_rss_bytes": 42074112,
+      "process_cpu_ms": 540.0
+    },
+    "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+  },
+  "before_clean": {
+    "previous_marker_visible": {
+      "workdir": true,
+      "temporary_files": true,
+      "python_state": true,
+      "background_processes": true,
+      "user_packages": true,
+      "package_cache": true,
+      "mock_credentials": true,
+      "database_state": true,
+      "network_connections": true,
+      "task_logs": true
+    },
+    "all_declared_checks_clean": false,
+    "scope": "Declared controlled marker locations/state only"
+  },
+  "controlled_cleanup": {
+    "cleanup_ms": 5.162536000000273,
+    "previous_marker_visible": {
+      "workdir": false,
+      "temporary_files": false,
+      "python_state": false,
+      "background_processes": false,
+      "user_packages": false,
+      "package_cache": false,
+      "mock_credentials": false,
+      "database_state": false,
+      "network_connections": false,
+      "task_logs": false
+    },
+    "all_declared_checks_clean": true,
+    "scope": "Declared controlled marker locations/state only"
+  },
+  "cleanup_roundtrip_ms": 9.719653000502149,
+  "mock_process_roundtrip_ms": 1971.5053500003705,
+  "mock": {
+    "correct": true,
+    "paid_model_calls": 0,
+    "pillow": "12.0.0",
+    "gpu_inference_tested": false,
+    "text": {
+      "mock": true,
+      "modality": "text",
+      "answer": 16,
+      "subject": "synthetic-text-request"
+    },
+    "vision": {
+      "mock": true,
+      "modality": "vision",
+      "size": [
+        64,
+        64
+      ],
+      "mean_rgb": [
+        24.0,
+        80.0,
+        160.0
+      ],
+      "image_sha256": "3b18840ea0d340e9f71110346b9568ecc1a9250fe46bb0f3f69a6479c843f74d",
+      "subject": "synthetic-vision-request"
+    },
+    "text_roundtrip_ms": 4.51355899999939,
+    "vision_roundtrip_ms": 9.63825100000193,
+    "requests": [
+      {
+        "path": "/text",
+        "input_bytes": 41,
+        "synthetic_only": true
+      },
+      {
+        "path": "/vision",
+        "input_bytes": 309,
+        "synthetic_only": true
+      }
+    ],
+    "scope": "Same CPU sandbox; HTTP/multipart/image preprocessing/result parsing only. Synthetic request identity differs; AX identity and network policy stay fixed."
+  },
+  "next_request_residue_check": {
+    "previous_marker_visible": {
+      "workdir": false,
+      "temporary_files": false,
+      "python_state": false,
+      "background_processes": false,
+      "user_packages": false,
+      "package_cache": false,
+      "mock_credentials": false,
+      "database_state": false,
+      "network_connections": false,
+      "task_logs": false
+    },
+    "all_declared_checks_clean": true,
+    "scope": "Declared controlled marker locations/state only"
+  },
+  "placement": {
+    "worker_ip": "10.244.2.7",
+    "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+    "node": "node2",
+    "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+    "worker_images": [
+      "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+    ]
+  },
+  "finished_at": "2026-12-28T15:48:05.530269+00:00"
+}

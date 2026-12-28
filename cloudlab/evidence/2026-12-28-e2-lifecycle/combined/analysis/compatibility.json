@@ -1,0 +1,87 @@
+{
+  "matrix": [
+    {
+      "environment": "Light",
+      "case": "Measured controlled-clean mechanics; immutable dependency layer / AX identity rebind unverified",
+      "data_source": "measured_descriptors_with_explicit_unknowns",
+      "compatible": false,
+      "failures": [
+        "credentials_not_rebound",
+        "database_policy_not_rebound",
+        "dependency_integrity_unknown",
+        "filesystem_policy_not_rebound",
+        "network_policy_not_rebound",
+        "writable_dependency_layer"
+      ],
+      "scope": "Controller-verified controlled tools in one tenant/security domain only; not arbitrary-code sanitization"
+    },
+    {
+      "environment": "Light",
+      "case": "Counterfactual cross-security-domain request",
+      "data_source": "counterfactual_request",
+      "compatible": false,
+      "failures": [
+        "credentials_not_rebound",
+        "database_policy_not_rebound",
+        "dependency_integrity_unknown",
+        "filesystem_policy_not_rebound",
+        "network_policy_not_rebound",
+        "security_domain_mismatch",
+        "writable_dependency_layer"
+      ],
+      "scope": "Controller-verified controlled tools in one tenant/security domain only; not arbitrary-code sanitization"
+    },
+    {
+      "environment": "Data",
+      "case": "Measured controlled-clean mechanics; immutable dependency layer / AX identity rebind unverified",
+      "data_source": "measured_descriptors_with_explicit_unknowns",
+      "compatible": false,
+      "failures": [
+        "credentials_not_rebound",
+        "database_policy_not_rebound",
+        "dependency_integrity_unknown",
+        "filesystem_policy_not_rebound",
+        "network_policy_not_rebound",
+        "writable_dependency_layer"
+      ],
+      "scope": "Controller-verified controlled tools in one tenant/security domain only; not arbitrary-code sanitization"
+    },
+    {
+      "environment": "Data",
+      "case": "Counterfactual cross-security-domain request",
+      "data_source": "counterfactual_request",
+      "compatible": false,
+      "failures": [
+        "credentials_not_rebound",
+        "database_policy_not_rebound",
+        "dependency_integrity_unknown",
+        "filesystem_policy_not_rebound",
+        "network_policy_not_rebound",
+        "security_domain_mismatch",
+        "writable_dependency_layer"
+      ],
+      "scope": "Controller-verified controlled tools in one tenant/security domain only; not arbitrary-code sanitization"
+    }
+  ],
+  "costs": [
+    {
+      "environment": "Light",
+      "data_source": "measured",
+      "reuse_cost_ms": 2304.9002193976776,
+      "fresh_cost_ms": 3065.451226598816,
+      "selected": "fresh",
+      "compatibility_passed": false,
+      "scope": "Observed synchronous costs; any queue wait already included in calls. Zero additional queue term is accounting, not a measured absence of scheduler waiting. Safety gate takes precedence over potential speed."
+    },
+    {
+      "environment": "Data",
+      "data_source": "measured",
+      "reuse_cost_ms": 1409.3846816009318,
+      "fresh_cost_ms": 67415.0711891998,
+      "selected": "fresh",
+      "compatibility_passed": false,
+      "scope": "Observed synchronous costs; any queue wait already included in calls. Zero additional queue term is accounting, not a measured absence of scheduler waiting. Safety gate takes precedence over potential speed."
+    }
+  ],
+  "scope": "No automatic untrusted-code reuse approved; controlled benchmark success is not a safety proof."
+}

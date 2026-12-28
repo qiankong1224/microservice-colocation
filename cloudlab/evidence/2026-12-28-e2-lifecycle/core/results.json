@@ -1,0 +1,5006 @@
+{
+  "status": "completed",
+  "scope": "Controlled synthetic tools, no paid models; all variants same physical node2",
+  "started_at": "2026-12-28T15:28:12.608246+00:00",
+  "repetitions": 5,
+  "environments": [
+    "Light",
+    "Data"
+  ],
+  "dependency_bundle_sha256": "4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494",
+  "samples": [
+    {
+      "environment": "Light",
+      "method": "Fresh-cached",
+      "repeat": 1,
+      "create_ms": 75.04221199997119,
+      "resume_ms": 259.8593750008149,
+      "initialize_ms": 367.3166209991905,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 4.636571997252759,
+      "rebind_ms": 0,
+      "delete_ms": 57.131035999191226,
+      "paid_model_calls": 0,
+      "setup_amortized": false,
+      "dependency_provision_ms": 0,
+      "process_start_ms": 2300.8171939982276,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34082816,
+          "process_cpu_ms": 1640.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0027100000004054436,
+        "tool_ms": 3.8727559999998107,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 34082816,
+        "resources_before": {
+          "peak_rss_bytes": 34082816,
+          "process_cpu_ms": 1640.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34082816,
+          "process_cpu_ms": 1650.0
+        }
+      },
+      "work_roundtrip_ms": 70.42411099973833,
+      "correct": true,
+      "request_ready_and_work_ms": 3079.2014110011223,
+      "task": "coloc-6e9fb662b12a-light-fresh-1",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-light-fresh-1\n    atespace: default\n    createTime: 2026-12-28T15:28:27.093569129Z\n    uid: 8673bc40-c934-4093-9b9d-b4f5168866f1\n    updateTime: 2026-12-28T15:28:27.093569129Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 8673bc40-c934-4093-9b9d-b4f5168866f1\nstatus:\n    actor: coloc-6e9fb662b12a-light-fresh-1\n    actorUid: f47e2c47-7b45-4c5f-ae0c-d27f12fc78d0\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:27.096229986Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:30.484633593Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "1361156b73f575359631d016bf09129a793c08aeebc79e4e11903818df804929",
+      "workspace_logical_bytes": 44144,
+      "final_suspend_ms": 192.3672120028641,
+      "shutdown_process_ms": 114.01816899888217,
+      "controller_observed_wall_ms": 3987.5314450000587,
+      "lifecycle_operational_ms": 3442.71782800206,
+      "finished_at": "2026-12-28T15:28:31.062100+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Fresh-cached",
+      "repeat": 2,
+      "create_ms": 79.82752299722051,
+      "resume_ms": 256.00125699929777,
+      "initialize_ms": 341.1376960029884,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.28062200100976,
+      "rebind_ms": 0,
+      "delete_ms": 51.90000099901226,
+      "paid_model_calls": 0,
+      "setup_amortized": false,
+      "dependency_provision_ms": 0,
+      "process_start_ms": 2487.632794000092,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 35328000,
+          "process_cpu_ms": 1690.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0024960000000184834,
+        "tool_ms": 6.57376799999998,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 35328000,
+        "resources_before": {
+          "peak_rss_bytes": 35328000,
+          "process_cpu_ms": 1690.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 35328000,
+          "process_cpu_ms": 1700.0
+        }
+      },
+      "work_roundtrip_ms": 11.622622998402221,
+      "correct": true,
+      "request_ready_and_work_ms": 3182.6484499979415,
+      "task": "coloc-6e9fb662b12a-light-fresh-2",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-light-fresh-2\n    atespace: default\n    createTime: 2026-12-28T15:28:31.082109612Z\n    uid: ed9bd7a4-027e-4af7-b3a3-8c4f5122c86a\n    updateTime: 2026-12-28T15:28:31.082109612Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: ed9bd7a4-027e-4af7-b3a3-8c4f5122c86a\nstatus:\n    actor: coloc-6e9fb662b12a-light-fresh-2\n    actorUid: 8aa57ee0-a0ce-4c7c-af01-efe52b86ee73\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:31.084413321Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:34.569723573Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "5648f10ee5ebedd407cf7f0cdc1633f04b69d6d9d8ee18f3fd03ef0297d2d0f7",
+      "workspace_logical_bytes": 44144,
+      "final_suspend_ms": 175.61962800027686,
+      "shutdown_process_ms": 113.89080200024182,
+      "controller_observed_wall_ms": 4058.7707449994923,
+      "lifecycle_operational_ms": 3524.0588809974724,
+      "finished_at": "2026-12-28T15:28:35.121584+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Fresh-cached",
+      "repeat": 3,
+      "create_ms": 73.14257299731253,
+      "resume_ms": 257.31740599803743,
+      "initialize_ms": 339.8854580009356,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 4.984674000297673,
+      "rebind_ms": 0,
+      "delete_ms": 52.29418599992641,
+      "paid_model_calls": 0,
+      "setup_amortized": false,
+      "dependency_provision_ms": 0,
+      "process_start_ms": 2305.5555390019435,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34902016,
+          "process_cpu_ms": 1530.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0021349999999031866,
+        "tool_ms": 70.1661819999999,
+        "process_cpu_ms": 50.00000000000004,
+        "peak_rss_bytes": 34902016,
+        "resources_before": {
+          "peak_rss_bytes": 34902016,
+          "process_cpu_ms": 1530.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34902016,
+          "process_cpu_ms": 1580.0
+        }
+      },
+      "work_roundtrip_ms": 74.89155200164532,
+      "correct": true,
+      "request_ready_and_work_ms": 3056.9950340031937,
+      "task": "coloc-6e9fb662b12a-light-fresh-3",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-light-fresh-3\n    atespace: default\n    createTime: 2026-12-28T15:28:35.142773016Z\n    uid: 5919031f-0101-4089-a6bf-32b0dae596a0\n    updateTime: 2026-12-28T15:28:35.142773016Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 5919031f-0101-4089-a6bf-32b0dae596a0\nstatus:\n    actor: coloc-6e9fb662b12a-light-fresh-3\n    actorUid: 7705e3df-9077-46a4-a195-76f185d52268\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:35.145314311Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:38.524265455Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "2f2edef0b724e3428848bf0500d033f69a85909e33005168587248167666594d",
+      "workspace_logical_bytes": 44144,
+      "final_suspend_ms": 196.52812400090625,
+      "shutdown_process_ms": 63.8789770018775,
+      "controller_observed_wall_ms": 3937.1035330004815,
+      "lifecycle_operational_ms": 3369.696321005904,
+      "finished_at": "2026-12-28T15:28:39.059900+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Fresh-cached",
+      "repeat": 4,
+      "create_ms": 66.40081700243172,
+      "resume_ms": 261.0141969998949,
+      "initialize_ms": 308.75832499805256,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.1273059980303515,
+      "rebind_ms": 0,
+      "delete_ms": 52.41722099890467,
+      "paid_model_calls": 0,
+      "setup_amortized": false,
+      "dependency_provision_ms": 0,
+      "process_start_ms": 2504.1630230007286,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34988032,
+          "process_cpu_ms": 1740.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.001753000000270788,
+        "tool_ms": 67.05368099999998,
+        "process_cpu_ms": 60.00000000000006,
+        "peak_rss_bytes": 34988032,
+        "resources_before": {
+          "peak_rss_bytes": 34988032,
+          "process_cpu_ms": 1740.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34988032,
+          "process_cpu_ms": 1800.0
+        }
+      },
+      "work_roundtrip_ms": 72.29376000032062,
+      "correct": true,
+      "request_ready_and_work_ms": 3219.0866249984538,
+      "task": "coloc-6e9fb662b12a-light-fresh-4",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-light-fresh-4\n    atespace: default\n    createTime: 2026-12-28T15:28:39.080725024Z\n    uid: 322723a6-0a69-449c-b40b-622fa175ec07\n    updateTime: 2026-12-28T15:28:39.080725024Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 322723a6-0a69-449c-b40b-622fa175ec07\nstatus:\n    actor: coloc-6e9fb662b12a-light-fresh-4\n    actorUid: 387726d0-8ef6-4a23-bfd7-b233b73b6087\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:39.083819510Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:42.607829857Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "1ff8638be2f613ab46a96d093c2f6ee6eaf64c1049a31d5d04e930c49a7814b2",
+      "workspace_logical_bytes": 44144,
+      "final_suspend_ms": 195.8691869986069,
+      "shutdown_process_ms": 113.99211800016928,
+      "controller_observed_wall_ms": 4112.679629997729,
+      "lifecycle_operational_ms": 3581.3651509961346,
+      "finished_at": "2026-12-28T15:28:43.174102+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Fresh-cached",
+      "repeat": 5,
+      "create_ms": 64.37882099999115,
+      "resume_ms": 248.333368999738,
+      "initialize_ms": 300.85454000072787,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 4.6587950018874835,
+      "rebind_ms": 0,
+      "delete_ms": 53.04754899771069,
+      "paid_model_calls": 0,
+      "setup_amortized": false,
+      "dependency_provision_ms": 0,
+      "process_start_ms": 2405.129423998005,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 32763904,
+          "process_cpu_ms": 1790.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0017230000000090229,
+        "tool_ms": 69.51580299999982,
+        "process_cpu_ms": 30.00000000000003,
+        "peak_rss_bytes": 32763904,
+        "resources_before": {
+          "peak_rss_bytes": 32763904,
+          "process_cpu_ms": 1790.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 32763904,
+          "process_cpu_ms": 1820.0
+        }
+      },
+      "work_roundtrip_ms": 74.22123799915425,
+      "correct": true,
+      "request_ready_and_work_ms": 3099.0118749978137,
+      "task": "coloc-6e9fb662b12a-light-fresh-5",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-light-fresh-5\n    atespace: default\n    createTime: 2026-12-28T15:28:43.194810250Z\n    uid: 3a7b4c55-290a-43f6-9c31-245d62b7aa39\n    updateTime: 2026-12-28T15:28:43.194810250Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 3a7b4c55-290a-43f6-9c31-245d62b7aa39\nstatus:\n    actor: coloc-6e9fb662b12a-light-fresh-5\n    actorUid: b84978d4-6da4-4f99-a510-2ecd061213b1\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:43.197106701Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:46.600289147Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "e7565c8de92101fcb062543ecb6159c28ffb0945adc984473793960fb90724b0",
+      "workspace_logical_bytes": 44144,
+      "final_suspend_ms": 182.43499099844485,
+      "shutdown_process_ms": 113.96805600088555,
+      "controller_observed_wall_ms": 3984.4773080003506,
+      "lifecycle_operational_ms": 3448.462470994855,
+      "finished_at": "2026-12-28T15:28:47.160379+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Warm-session",
+      "repeat": 1,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.294465001497883,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1360.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0033140000006426362,
+        "tool_ms": 80.66741599999894,
+        "process_cpu_ms": 80.00000000000007,
+        "peak_rss_bytes": 34983936,
+        "resources_before": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1470.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1550.0
+        }
+      },
+      "work_roundtrip_ms": 85.88131400028942,
+      "correct": true,
+      "request_ready_and_work_ms": 91.76497199950973,
+      "task": "coloc-6e9fb662b12a-light-warm-session",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 44144,
+      "controller_observed_wall_ms": 619.019883000874,
+      "lifecycle_operational_ms": 91.76497199950973,
+      "finished_at": "2026-12-28T15:28:59.525693+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Warm-session",
+      "repeat": 2,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 4.722459001641255,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1360.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0017480000007452645,
+        "tool_ms": 62.05871900000126,
+        "process_cpu_ms": 60.00000000000006,
+        "peak_rss_bytes": 34983936,
+        "resources_before": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1550.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1610.0
+        }
+      },
+      "work_roundtrip_ms": 66.92053900042083,
+      "correct": true,
+      "request_ready_and_work_ms": 72.36372199986363,
+      "task": "coloc-6e9fb662b12a-light-warm-session",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 44144,
+      "controller_observed_wall_ms": 588.5357719998865,
+      "lifecycle_operational_ms": 72.36372199986363,
+      "finished_at": "2026-12-28T15:29:00.115996+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Warm-session",
+      "repeat": 3,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.00304199886159,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1360.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0019489999996125107,
+        "tool_ms": 67.39991799999956,
+        "process_cpu_ms": 59.99999999999983,
+        "peak_rss_bytes": 34983936,
+        "resources_before": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1610.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1670.0
+        }
+      },
+      "work_roundtrip_ms": 72.58170500062988,
+      "correct": true,
+      "request_ready_and_work_ms": 78.17653199890628,
+      "task": "coloc-6e9fb662b12a-light-warm-session",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 44144,
+      "controller_observed_wall_ms": 609.9903949980217,
+      "lifecycle_operational_ms": 78.17653199890628,
+      "finished_at": "2026-12-28T15:29:00.728136+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Warm-session",
+      "repeat": 4,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 4.991668000002392,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1360.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0014479999990157921,
+        "tool_ms": 54.64608800000015,
+        "process_cpu_ms": 50.00000000000004,
+        "peak_rss_bytes": 34983936,
+        "resources_before": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1670.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1720.0
+        }
+      },
+      "work_roundtrip_ms": 59.58712500068941,
+      "correct": true,
+      "request_ready_and_work_ms": 65.16472600196721,
+      "task": "coloc-6e9fb662b12a-light-warm-session",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 44144,
+      "controller_observed_wall_ms": 665.2706370005035,
+      "lifecycle_operational_ms": 65.16472600196721,
+      "finished_at": "2026-12-28T15:29:01.396466+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Warm-session",
+      "repeat": 5,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.437937001261162,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1360.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0014949999993518759,
+        "tool_ms": 5.853074000000902,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 34983936,
+        "resources_before": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1720.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1730.0
+        }
+      },
+      "work_roundtrip_ms": 11.044955997931538,
+      "correct": true,
+      "request_ready_and_work_ms": 17.046355998900253,
+      "task": "coloc-6e9fb662b12a-light-warm-session",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 44144,
+      "controller_observed_wall_ms": 519.4895149979857,
+      "lifecycle_operational_ms": 17.046355998900253,
+      "finished_at": "2026-12-28T15:29:01.918180+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Suspend-resume",
+      "repeat": 1,
+      "create_ms": 0,
+      "resume_ms": 258.5340900004667,
+      "initialize_ms": 0,
+      "suspend_ms": 319.7621879990038,
+      "cleanup_ms": 0,
+      "verify_ms": 5.198660997848492,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 18,
+        "socket_address": [
+          "127.0.0.1",
+          51345
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_start_ms": 2274.9928270022792,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": false,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 33804288,
+          "process_cpu_ms": 1610.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0012580000001705116,
+        "tool_ms": 3.7955040000001716,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 33804288,
+        "resources_before": {
+          "peak_rss_bytes": 33804288,
+          "process_cpu_ms": 1610.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 33804288,
+          "process_cpu_ms": 1620.0
+        }
+      },
+      "work_roundtrip_ms": 7.634125999175012,
+      "correct": true,
+      "request_ready_and_work_ms": 2866.926065998996,
+      "task": "coloc-6e9fb662b12a-light-suspend-resume",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 46201,
+      "post_request_cleanup": {
+        "cleanup_ms": 2.9758269999997644,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "controller_observed_wall_ms": 3394.481259998429,
+      "lifecycle_operational_ms": 2866.926065998996,
+      "finished_at": "2026-12-28T15:29:17.688627+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Suspend-resume",
+      "repeat": 2,
+      "create_ms": 0,
+      "resume_ms": 260.04100700083654,
+      "initialize_ms": 0,
+      "suspend_ms": 257.4838010004896,
+      "cleanup_ms": 0,
+      "verify_ms": 5.388255998695968,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 17,
+        "socket_address": [
+          "127.0.0.1",
+          23953
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_start_ms": 2213.8010139969992,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": false,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 33648640,
+          "process_cpu_ms": 1560.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.001922000000043056,
+        "tool_ms": 6.404412999999831,
+        "process_cpu_ms": 0.0,
+        "peak_rss_bytes": 33648640,
+        "resources_before": {
+          "peak_rss_bytes": 33648640,
+          "process_cpu_ms": 1560.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 33648640,
+          "process_cpu_ms": 1560.0
+        }
+      },
+      "work_roundtrip_ms": 11.135380998894107,
+      "correct": true,
+      "request_ready_and_work_ms": 2748.6825570013025,
+      "task": "coloc-6e9fb662b12a-light-suspend-resume",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 46201,
+      "post_request_cleanup": {
+        "cleanup_ms": 2.5942629999997635,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "controller_observed_wall_ms": 3313.0652050022036,
+      "lifecycle_operational_ms": 2748.6825570013025,
+      "finished_at": "2026-12-28T15:29:29.147159+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Suspend-resume",
+      "repeat": 3,
+      "create_ms": 0,
+      "resume_ms": 277.5366120004037,
+      "initialize_ms": 0,
+      "suspend_ms": 215.97303700036719,
+      "cleanup_ms": 0,
+      "verify_ms": 66.57951299712295,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 17,
+        "socket_address": [
+          "127.0.0.1",
+          58364
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_start_ms": 2196.3691290002316,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": false,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34668544,
+          "process_cpu_ms": 1480.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0020020000000009475,
+        "tool_ms": 4.526988999999926,
+        "process_cpu_ms": 0.0,
+        "peak_rss_bytes": 34668544,
+        "resources_before": {
+          "peak_rss_bytes": 34668544,
+          "process_cpu_ms": 1500.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34668544,
+          "process_cpu_ms": 1500.0
+        }
+      },
+      "work_roundtrip_ms": 9.489461001066957,
+      "correct": true,
+      "request_ready_and_work_ms": 2766.7131239977607,
+      "task": "coloc-6e9fb662b12a-light-suspend-resume",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 46201,
+      "post_request_cleanup": {
+        "cleanup_ms": 5.194472999999977,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "controller_observed_wall_ms": 3290.3603369995835,
+      "lifecycle_operational_ms": 2766.7131239977607,
+      "finished_at": "2026-12-28T15:29:41.049244+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Suspend-resume",
+      "repeat": 4,
+      "create_ms": 0,
+      "resume_ms": 319.2596529988805,
+      "initialize_ms": 0,
+      "suspend_ms": 254.17626700073015,
+      "cleanup_ms": 0,
+      "verify_ms": 5.151459998160135,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 17,
+        "socket_address": [
+          "127.0.0.1",
+          45185
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_start_ms": 2177.9176439995354,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": false,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 31723520,
+          "process_cpu_ms": 1430.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0023460000000419257,
+        "tool_ms": 6.987555999999895,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 31723520,
+        "resources_before": {
+          "peak_rss_bytes": 31723520,
+          "process_cpu_ms": 1430.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 31723520,
+          "process_cpu_ms": 1440.0
+        }
+      },
+      "work_roundtrip_ms": 11.541267002030509,
+      "correct": true,
+      "request_ready_and_work_ms": 2768.775432003167,
+      "task": "coloc-6e9fb662b12a-light-suspend-resume",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 46201,
+      "post_request_cleanup": {
+        "cleanup_ms": 2.2395589999999466,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "controller_observed_wall_ms": 3341.677181000705,
+      "lifecycle_operational_ms": 2768.775432003167,
+      "finished_at": "2026-12-28T15:29:52.775729+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Suspend-resume",
+      "repeat": 5,
+      "create_ms": 0,
+      "resume_ms": 247.0236000008299,
+      "initialize_ms": 0,
+      "suspend_ms": 218.00562900170917,
+      "cleanup_ms": 0,
+      "verify_ms": 6.128119999630144,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 17,
+        "socket_address": [
+          "127.0.0.1",
+          65048
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_start_ms": 2309.475885998836,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": false,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 32223232,
+          "process_cpu_ms": 1630.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0022820000000756124,
+        "tool_ms": 7.34485199999968,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 32223232,
+        "resources_before": {
+          "peak_rss_bytes": 32223232,
+          "process_cpu_ms": 1630.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 32223232,
+          "process_cpu_ms": 1640.0
+        }
+      },
+      "work_roundtrip_ms": 12.509871001384454,
+      "correct": true,
+      "request_ready_and_work_ms": 2793.890574001125,
+      "task": "coloc-6e9fb662b12a-light-suspend-resume",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 46201,
+      "post_request_cleanup": {
+        "cleanup_ms": 2.8099420000002873,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "controller_observed_wall_ms": 3342.808249999507,
+      "lifecycle_operational_ms": 2793.890574001125,
+      "finished_at": "2026-12-28T15:30:04.645510+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Clean-reuse",
+      "repeat": 1,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 10.092589996929746,
+      "verify_ms": 4.448001000127988,
+      "rebind_ms": 5.377487999794539,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 19,
+        "socket_address": [
+          "127.0.0.1",
+          42395
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "cleanup_check": {
+        "cleanup_ms": 5.367725999999351,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_restart_ms": 2181.290029999218,
+      "mock_rebind": {
+        "subject": "logical-request-1",
+        "mock_credential_file_verified": true,
+        "network_policy": "unchanged AX Task policy",
+        "scope": "Synthetic application identity only; not AX/mTLS identity or network-policy rebinding"
+      },
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 23,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34058240,
+          "process_cpu_ms": 1540.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0024960000004625726,
+        "tool_ms": 6.728864000001167,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 34058240,
+        "resources_before": {
+          "peak_rss_bytes": 34058240,
+          "process_cpu_ms": 1540.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34058240,
+          "process_cpu_ms": 1550.0
+        }
+      },
+      "work_roundtrip_ms": 11.581782997382106,
+      "correct": true,
+      "request_ready_and_work_ms": 2213.451473002351,
+      "task": "coloc-6e9fb662b12a-light-clean-reuse",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 44221,
+      "controller_observed_wall_ms": 2753.7886400023126,
+      "lifecycle_operational_ms": 2213.451473002351,
+      "finished_at": "2026-12-28T15:30:19.518617+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Clean-reuse",
+      "repeat": 2,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 10.519332998228492,
+      "verify_ms": 4.8751539980003145,
+      "rebind_ms": 7.343586999922991,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 26,
+        "socket_address": [
+          "127.0.0.1",
+          41519
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "cleanup_check": {
+        "cleanup_ms": 5.6126559999967185,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_restart_ms": 2204.806051002379,
+      "mock_rebind": {
+        "subject": "logical-request-2",
+        "mock_credential_file_verified": true,
+        "network_policy": "unchanged AX Task policy",
+        "scope": "Synthetic application identity only; not AX/mTLS identity or network-policy rebinding"
+      },
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 30,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34058240,
+          "process_cpu_ms": 1420.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.002536000000219474,
+        "tool_ms": 7.0298820000012086,
+        "process_cpu_ms": 0.0,
+        "peak_rss_bytes": 34058240,
+        "resources_before": {
+          "peak_rss_bytes": 34058240,
+          "process_cpu_ms": 1420.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34058240,
+          "process_cpu_ms": 1420.0
+        }
+      },
+      "work_roundtrip_ms": 70.65824199889903,
+      "correct": true,
+      "request_ready_and_work_ms": 2298.835259000043,
+      "task": "coloc-6e9fb662b12a-light-clean-reuse",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 44221,
+      "controller_observed_wall_ms": 2902.012148999347,
+      "lifecycle_operational_ms": 2298.835259000043,
+      "finished_at": "2026-12-28T15:30:30.354849+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Clean-reuse",
+      "repeat": 3,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 11.459579000074882,
+      "verify_ms": 4.944226999214152,
+      "rebind_ms": 69.88714299950516,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 34,
+        "socket_address": [
+          "127.0.0.1",
+          33969
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "cleanup_check": {
+        "cleanup_ms": 6.0922709999999825,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_restart_ms": 2100.563427000452,
+      "mock_rebind": {
+        "subject": "logical-request-3",
+        "mock_credential_file_verified": true,
+        "network_policy": "unchanged AX Task policy",
+        "scope": "Synthetic application identity only; not AX/mTLS identity or network-policy rebinding"
+      },
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 38,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 37625856,
+          "process_cpu_ms": 1420.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0026360000049407972,
+        "tool_ms": 6.96571099999943,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 37625856,
+        "resources_before": {
+          "peak_rss_bytes": 37625856,
+          "process_cpu_ms": 1420.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 37625856,
+          "process_cpu_ms": 1430.0
+        }
+      },
+      "work_roundtrip_ms": 11.558386002434418,
+      "correct": true,
+      "request_ready_and_work_ms": 2199.0633999994316,
+      "task": "coloc-6e9fb662b12a-light-clean-reuse",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 44221,
+      "controller_observed_wall_ms": 2698.558021998906,
+      "lifecycle_operational_ms": 2199.0633999994316,
+      "finished_at": "2026-12-28T15:30:41.666690+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Clean-reuse",
+      "repeat": 4,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 12.611487996764481,
+      "verify_ms": 6.661809999059187,
+      "rebind_ms": 5.6337040005018935,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 41,
+        "socket_address": [
+          "127.0.0.1",
+          42191
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "cleanup_check": {
+        "cleanup_ms": 7.923461000004295,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_restart_ms": 2484.379658002581,
+      "mock_rebind": {
+        "subject": "logical-request-4",
+        "mock_credential_file_verified": true,
+        "network_policy": "unchanged AX Task policy",
+        "scope": "Synthetic application identity only; not AX/mTLS identity or network-policy rebinding"
+      },
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 45,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 37888000,
+          "process_cpu_ms": 1660.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0020760000012387536,
+        "tool_ms": 7.223144999997544,
+        "process_cpu_ms": 0.0,
+        "peak_rss_bytes": 37888000,
+        "resources_before": {
+          "peak_rss_bytes": 37888000,
+          "process_cpu_ms": 1660.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 37888000,
+          "process_cpu_ms": 1660.0
+        }
+      },
+      "work_roundtrip_ms": 12.812572000257205,
+      "correct": true,
+      "request_ready_and_work_ms": 2522.771511998144,
+      "task": "coloc-6e9fb662b12a-light-clean-reuse",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 44221,
+      "controller_observed_wall_ms": 3034.8061179975048,
+      "lifecycle_operational_ms": 2522.771511998144,
+      "finished_at": "2026-12-28T15:30:52.692325+00:00"
+    },
+    {
+      "environment": "Light",
+      "method": "Clean-reuse",
+      "repeat": 5,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 12.430810002115322,
+      "verify_ms": 65.93406499814591,
+      "rebind_ms": 5.465565998747479,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 48,
+        "socket_address": [
+          "127.0.0.1",
+          36531
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "cleanup_check": {
+        "cleanup_ms": 7.611855000000389,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_restart_ms": 2315.7773859966255,
+      "mock_rebind": {
+        "subject": "logical-request-5",
+        "mock_credential_file_verified": true,
+        "network_policy": "unchanged AX Task policy",
+        "scope": "Synthetic application identity only; not AX/mTLS identity or network-policy rebinding"
+      },
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 52,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 37888000,
+          "process_cpu_ms": 1770.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.001969000003043675,
+        "tool_ms": 6.913694000004966,
+        "process_cpu_ms": 0.0,
+        "peak_rss_bytes": 37888000,
+        "resources_before": {
+          "peak_rss_bytes": 37888000,
+          "process_cpu_ms": 1780.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 37888000,
+          "process_cpu_ms": 1780.0
+        }
+      },
+      "work_roundtrip_ms": 12.172568000096362,
+      "correct": true,
+      "request_ready_and_work_ms": 2412.4729109971668,
+      "task": "coloc-6e9fb662b12a-light-clean-reuse",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 44221,
+      "controller_observed_wall_ms": 2940.5418839996855,
+      "lifecycle_operational_ms": 2412.4729109971668,
+      "finished_at": "2026-12-28T15:31:03.591299+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Fresh-cached",
+      "repeat": 1,
+      "create_ms": 82.24714300013147,
+      "resume_ms": 269.5116489994689,
+      "initialize_ms": 68110.64483699738,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.002959002013085,
+      "rebind_ms": 0,
+      "delete_ms": 62.99150100312545,
+      "paid_model_calls": 0,
+      "setup_amortized": false,
+      "dependency_provision_ms": 67787.88404899751,
+      "process_start_ms": 1114.6947080014797,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 44638208,
+          "process_cpu_ms": 740.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3405.4197850000064,
+        "tool_ms": 3471.6934049999963,
+        "process_cpu_ms": 2670.0,
+        "peak_rss_bytes": 139841536,
+        "resources_before": {
+          "peak_rss_bytes": 44638208,
+          "process_cpu_ms": 740.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139841536,
+          "process_cpu_ms": 3410.0
+        }
+      },
+      "work_roundtrip_ms": 3477.7912560020923,
+      "correct": true,
+      "request_ready_and_work_ms": 73061.92374000238,
+      "task": "coloc-6e9fb662b12a-data-fresh-1",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-data-fresh-1\n    atespace: default\n    createTime: 2026-12-28T15:31:04.014642253Z\n    uid: 6d5c1bf3-bd57-491f-98a5-c2db2dfac966\n    updateTime: 2026-12-28T15:31:04.014642253Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 6d5c1bf3-bd57-491f-98a5-c2db2dfac966\nstatus:\n    actor: coloc-6e9fb662b12a-data-fresh-1\n    actorUid: 8db99aba-76bb-454b-bac4-4feabf37b86b\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:31:04.017516150Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:32:17.368254288Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "71d569fe782bdb97fd4daabecd4cbcf5ac7fd1d1d1cb3acb9b827de429bfef3b",
+      "workspace_logical_bytes": 156970592,
+      "final_suspend_ms": 1319.1824139976234,
+      "shutdown_process_ms": 414.7838349999802,
+      "controller_observed_wall_ms": 75771.74869200098,
+      "lifecycle_operational_ms": 74858.88149000311,
+      "finished_at": "2026-12-28T15:32:19.767046+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Fresh-cached",
+      "repeat": 2,
+      "create_ms": 72.16867199895205,
+      "resume_ms": 318.95539100150927,
+      "initialize_ms": 66485.4922529994,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 4.937063000397757,
+      "rebind_ms": 0,
+      "delete_ms": 59.28025400135084,
+      "paid_model_calls": 0,
+      "setup_amortized": false,
+      "dependency_provision_ms": 66192.55527100177,
+      "process_start_ms": 1196.4673990005394,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 46759936,
+          "process_cpu_ms": 830.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3583.3425309999993,
+        "tool_ms": 3593.4747379999976,
+        "process_cpu_ms": 2840.0,
+        "peak_rss_bytes": 139190272,
+        "resources_before": {
+          "peak_rss_bytes": 46759936,
+          "process_cpu_ms": 830.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139190272,
+          "process_cpu_ms": 3670.0
+        }
+      },
+      "work_roundtrip_ms": 3599.029614997562,
+      "correct": true,
+      "request_ready_and_work_ms": 71679.11241500042,
+      "task": "coloc-6e9fb662b12a-data-fresh-2",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-data-fresh-2\n    atespace: default\n    createTime: 2026-12-28T15:32:19.795848330Z\n    uid: c77e13fd-4f45-4827-ba22-df886f5e262b\n    updateTime: 2026-12-28T15:32:19.795848330Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: c77e13fd-4f45-4827-ba22-df886f5e262b\nstatus:\n    actor: coloc-6e9fb662b12a-data-fresh-2\n    actorUid: 420cb40c-133a-4ce9-8b68-85b85de83170\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:32:19.798625254Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:33:31.796184868Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "ee145d0ce859128e1a049396f87d2f4f37a19ff85fc38eec0d9fc92dd42e6496",
+      "workspace_logical_bytes": 156970592,
+      "final_suspend_ms": 1440.526796002814,
+      "shutdown_process_ms": 314.43474200204946,
+      "controller_observed_wall_ms": 74385.58882800135,
+      "lifecycle_operational_ms": 73493.35420700663,
+      "finished_at": "2026-12-28T15:33:34.160395+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Fresh-cached",
+      "repeat": 3,
+      "create_ms": 79.36440499906894,
+      "resume_ms": 264.8786280005879,
+      "initialize_ms": 66176.06927299857,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.126010000822134,
+      "rebind_ms": 0,
+      "delete_ms": 67.54853500024183,
+      "paid_model_calls": 0,
+      "setup_amortized": false,
+      "dependency_provision_ms": 65803.41022599896,
+      "process_start_ms": 1283.15361100249,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 51953664,
+          "process_cpu_ms": 830.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3211.841062000005,
+        "tool_ms": 3220.5603190000006,
+        "process_cpu_ms": 2590.0,
+        "peak_rss_bytes": 139091968,
+        "resources_before": {
+          "peak_rss_bytes": 51953664,
+          "process_cpu_ms": 830.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139091968,
+          "process_cpu_ms": 3420.0
+        }
+      },
+      "work_roundtrip_ms": 3226.2005170014163,
+      "correct": true,
+      "request_ready_and_work_ms": 71036.96616600064,
+      "task": "coloc-6e9fb662b12a-data-fresh-3",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-data-fresh-3\n    atespace: default\n    createTime: 2026-12-28T15:33:34.187960978Z\n    uid: 641f7030-d4ac-4678-998a-b0f552291150\n    updateTime: 2026-12-28T15:33:34.187960978Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 641f7030-d4ac-4678-998a-b0f552291150\nstatus:\n    actor: coloc-6e9fb662b12a-data-fresh-3\n    actorUid: 3ecf7cd1-5071-4d1d-952c-420498dacfa2\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:33:34.190548770Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:34:45.546104266Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "854fd08a6243818f24f36badc6e2faf9e7232ed0f1366af607bc6b42da2dfce9",
+      "workspace_logical_bytes": 156970592,
+      "final_suspend_ms": 1269.493035000778,
+      "shutdown_process_ms": 414.8750079984893,
+      "controller_observed_wall_ms": 73681.24248100139,
+      "lifecycle_operational_ms": 72788.88274400015,
+      "finished_at": "2026-12-28T15:34:47.849455+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Fresh-cached",
+      "repeat": 4,
+      "create_ms": 79.84617100009928,
+      "resume_ms": 265.44946300055017,
+      "initialize_ms": 63893.2789649989,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 4.551912999886554,
+      "rebind_ms": 0,
+      "delete_ms": 175.73037599868258,
+      "paid_model_calls": 0,
+      "setup_amortized": false,
+      "dependency_provision_ms": 63587.31935999822,
+      "process_start_ms": 1099.1898399988713,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 25,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 46641152,
+          "process_cpu_ms": 630.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3225.312556999995,
+        "tool_ms": 3289.930736000002,
+        "process_cpu_ms": 2460.0,
+        "peak_rss_bytes": 140251136,
+        "resources_before": {
+          "peak_rss_bytes": 46641152,
+          "process_cpu_ms": 640.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 140251136,
+          "process_cpu_ms": 3100.0
+        }
+      },
+      "work_roundtrip_ms": 3295.6412530002126,
+      "correct": true,
+      "request_ready_and_work_ms": 68640.24068599974,
+      "task": "coloc-6e9fb662b12a-data-fresh-4",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-data-fresh-4\n    atespace: default\n    createTime: 2026-12-28T15:34:47.879227820Z\n    uid: 4a77bd58-37b2-420c-b2c7-33d5b9c53ee0\n    updateTime: 2026-12-28T15:34:47.879227820Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 4a77bd58-37b2-420c-b2c7-33d5b9c53ee0\nstatus:\n    actor: coloc-6e9fb662b12a-data-fresh-4\n    actorUid: 4a035836-7e6b-4ebe-a613-f04e623b6d77\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:34:47.882143709Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:35:56.825115310Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "e3cf0b95622f6ff279ee01162897bb481a468fbf098dfcc61cbe70af1492dfb6",
+      "workspace_logical_bytes": 156970592,
+      "final_suspend_ms": 1346.3065510004526,
+      "shutdown_process_ms": 314.4104899984086,
+      "controller_observed_wall_ms": 71386.5635459988,
+      "lifecycle_operational_ms": 70476.68810299729,
+      "finished_at": "2026-12-28T15:35:59.244503+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Fresh-cached",
+      "repeat": 5,
+      "create_ms": 68.67816600060905,
+      "resume_ms": 267.50713199726306,
+      "initialize_ms": 64821.57200500296,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.058425998868188,
+      "rebind_ms": 0,
+      "delete_ms": 69.78628499928163,
+      "paid_model_calls": 0,
+      "setup_amortized": false,
+      "dependency_provision_ms": 64498.05093100076,
+      "process_start_ms": 1101.509863998217,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 46477312,
+          "process_cpu_ms": 650.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3117.3183129999984,
+        "tool_ms": 3183.2927049999994,
+        "process_cpu_ms": 2510.0000000000005,
+        "peak_rss_bytes": 140038144,
+        "resources_before": {
+          "peak_rss_bytes": 46477312,
+          "process_cpu_ms": 650.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 140038144,
+          "process_cpu_ms": 3160.0
+        }
+      },
+      "work_roundtrip_ms": 3188.775118000194,
+      "correct": true,
+      "request_ready_and_work_ms": 69455.66667499952,
+      "task": "coloc-6e9fb662b12a-data-fresh-5",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-data-fresh-5\n    atespace: default\n    createTime: 2026-12-28T15:35:59.273326323Z\n    uid: 576922a7-53cf-4df1-b57a-471976345fe2\n    updateTime: 2026-12-28T15:35:59.273326323Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 576922a7-53cf-4df1-b57a-471976345fe2\nstatus:\n    actor: coloc-6e9fb662b12a-data-fresh-5\n    actorUid: 545e4f99-d0b9-409a-86c1-c3afbb2800ae\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:35:59.275605991Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:37:09.052530991Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "65c4c70c7e8548df1bfe9c27724cc5220caf71730becbca651d815ee3bf661f9",
+      "workspace_logical_bytes": 156970592,
+      "final_suspend_ms": 1224.9960289991577,
+      "shutdown_process_ms": 414.97973799778265,
+      "controller_observed_wall_ms": 72076.58677200016,
+      "lifecycle_operational_ms": 71165.42872699574,
+      "finished_at": "2026-12-28T15:37:11.329535+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Warm-session",
+      "repeat": 1,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 4.9358539981767535,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 46989312,
+          "process_cpu_ms": 900.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 0.02272599999741942,
+        "tool_ms": 55.29418399999031,
+        "process_cpu_ms": 10.000000000000231,
+        "peak_rss_bytes": 139730944,
+        "resources_before": {
+          "peak_rss_bytes": 139730944,
+          "process_cpu_ms": 3630.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139730944,
+          "process_cpu_ms": 3640.0
+        }
+      },
+      "work_roundtrip_ms": 60.385951001080684,
+      "correct": true,
+      "request_ready_and_work_ms": 65.90755499928491,
+      "task": "coloc-6e9fb662b12a-data-warm-session",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156970592,
+      "controller_observed_wall_ms": 1071.9440089997079,
+      "lifecycle_operational_ms": 65.90755499928491,
+      "finished_at": "2026-12-28T15:38:29.090343+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Warm-session",
+      "repeat": 2,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.173729001398897,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 46989312,
+          "process_cpu_ms": 900.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 0.019653000009611787,
+        "tool_ms": 9.53303900000435,
+        "process_cpu_ms": 9.999999999999787,
+        "peak_rss_bytes": 139730944,
+        "resources_before": {
+          "peak_rss_bytes": 139730944,
+          "process_cpu_ms": 3640.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139730944,
+          "process_cpu_ms": 3650.0
+        }
+      },
+      "work_roundtrip_ms": 14.44697700208053,
+      "correct": true,
+      "request_ready_and_work_ms": 20.184133001748705,
+      "task": "coloc-6e9fb662b12a-data-warm-session",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156970592,
+      "controller_observed_wall_ms": 906.7163250001613,
+      "lifecycle_operational_ms": 20.184133001748705,
+      "finished_at": "2026-12-28T15:38:30.004275+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Warm-session",
+      "repeat": 3,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.537807002838235,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 46989312,
+          "process_cpu_ms": 900.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 0.019575999999688065,
+        "tool_ms": 9.55213199999605,
+        "process_cpu_ms": 10.000000000000231,
+        "peak_rss_bytes": 139730944,
+        "resources_before": {
+          "peak_rss_bytes": 139730944,
+          "process_cpu_ms": 3650.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139730944,
+          "process_cpu_ms": 3660.0
+        }
+      },
+      "work_roundtrip_ms": 67.22288899982232,
+      "correct": true,
+      "request_ready_and_work_ms": 73.35903599960147,
+      "task": "coloc-6e9fb662b12a-data-warm-session",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156970592,
+      "controller_observed_wall_ms": 981.1120140002458,
+      "lifecycle_operational_ms": 73.35903599960147,
+      "finished_at": "2026-12-28T15:38:30.991246+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Warm-session",
+      "repeat": 4,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.4269249994831625,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 46989312,
+          "process_cpu_ms": 900.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 0.017960999997512772,
+        "tool_ms": 9.792232000009449,
+        "process_cpu_ms": 10.000000000000231,
+        "peak_rss_bytes": 139730944,
+        "resources_before": {
+          "peak_rss_bytes": 139730944,
+          "process_cpu_ms": 3670.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139730944,
+          "process_cpu_ms": 3680.0
+        }
+      },
+      "work_roundtrip_ms": 15.037328001199057,
+      "correct": true,
+      "request_ready_and_work_ms": 21.04752399827703,
+      "task": "coloc-6e9fb662b12a-data-warm-session",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156970592,
+      "controller_observed_wall_ms": 895.6832619987836,
+      "lifecycle_operational_ms": 21.04752399827703,
+      "finished_at": "2026-12-28T15:38:31.896832+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Warm-session",
+      "repeat": 5,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 0,
+      "verify_ms": 5.124956001964165,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 46989312,
+          "process_cpu_ms": 900.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 0.01657899998974699,
+        "tool_ms": 9.752319000000398,
+        "process_cpu_ms": 9.999999999999787,
+        "peak_rss_bytes": 139730944,
+        "resources_before": {
+          "peak_rss_bytes": 139730944,
+          "process_cpu_ms": 3680.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139730944,
+          "process_cpu_ms": 3690.0
+        }
+      },
+      "work_roundtrip_ms": 14.874443997541675,
+      "correct": true,
+      "request_ready_and_work_ms": 20.600871001079213,
+      "task": "coloc-6e9fb662b12a-data-warm-session",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156970592,
+      "controller_observed_wall_ms": 890.0125769978331,
+      "lifecycle_operational_ms": 20.600871001079213,
+      "finished_at": "2026-12-28T15:38:32.796806+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Suspend-resume",
+      "repeat": 1,
+      "create_ms": 0,
+      "resume_ms": 705.5038870021235,
+      "initialize_ms": 0,
+      "suspend_ms": 1379.3482930013852,
+      "cleanup_ms": 0,
+      "verify_ms": 5.265722000331152,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 25,
+        "socket_address": [
+          "127.0.0.1",
+          31504
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_start_ms": 5479.614567997487,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": false,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 11,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 40951808,
+          "process_cpu_ms": 1970.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 6493.489918,
+        "tool_ms": 6505.425606,
+        "process_cpu_ms": 5040.0,
+        "peak_rss_bytes": 145039360,
+        "resources_before": {
+          "peak_rss_bytes": 40951808,
+          "process_cpu_ms": 1970.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 145039360,
+          "process_cpu_ms": 7010.0
+        }
+      },
+      "work_roundtrip_ms": 6510.8107429987285,
+      "correct": true,
+      "request_ready_and_work_ms": 14081.30924699799,
+      "task": "coloc-6e9fb662b12a-data-suspend-resume",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156969149,
+      "post_request_cleanup": {
+        "cleanup_ms": 2.577270000001519,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "controller_observed_wall_ms": 14962.784069997724,
+      "lifecycle_operational_ms": 14081.30924699799,
+      "finished_at": "2026-12-28T15:40:02.130994+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Suspend-resume",
+      "repeat": 2,
+      "create_ms": 0,
+      "resume_ms": 834.595898999396,
+      "initialize_ms": 0,
+      "suspend_ms": 1380.855529998371,
+      "cleanup_ms": 0,
+      "verify_ms": 5.726199997297954,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 18,
+        "socket_address": [
+          "127.0.0.1",
+          38817
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_start_ms": 5090.160184001434,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": false,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 41373696,
+          "process_cpu_ms": 1630.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3223.5588570000004,
+        "tool_ms": 3232.6565570000002,
+        "process_cpu_ms": 2650.0000000000005,
+        "peak_rss_bytes": 138895360,
+        "resources_before": {
+          "peak_rss_bytes": 41373696,
+          "process_cpu_ms": 1630.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 138895360,
+          "process_cpu_ms": 4280.0
+        }
+      },
+      "work_roundtrip_ms": 3300.055435000104,
+      "correct": true,
+      "request_ready_and_work_ms": 10612.160209999274,
+      "task": "coloc-6e9fb662b12a-data-suspend-resume",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156969149,
+      "post_request_cleanup": {
+        "cleanup_ms": 2.557578000001115,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "controller_observed_wall_ms": 11591.648334997444,
+      "lifecycle_operational_ms": 10612.160209999274,
+      "finished_at": "2026-12-28T15:40:17.936563+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Suspend-resume",
+      "repeat": 3,
+      "create_ms": 0,
+      "resume_ms": 853.7872719971347,
+      "initialize_ms": 0,
+      "suspend_ms": 1353.873886000656,
+      "cleanup_ms": 0,
+      "verify_ms": 6.817687000875594,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 18,
+        "socket_address": [
+          "127.0.0.1",
+          51378
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_start_ms": 5466.807590000826,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": false,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 11,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 37576704,
+          "process_cpu_ms": 2050.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3518.160110000001,
+        "tool_ms": 3584.7823330000006,
+        "process_cpu_ms": 2830.0,
+        "peak_rss_bytes": 138604544,
+        "resources_before": {
+          "peak_rss_bytes": 37576704,
+          "process_cpu_ms": 2060.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 138604544,
+          "process_cpu_ms": 4880.0
+        }
+      },
+      "work_roundtrip_ms": 3590.5410289997235,
+      "correct": true,
+      "request_ready_and_work_ms": 11272.70597199822,
+      "task": "coloc-6e9fb662b12a-data-suspend-resume",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156969149,
+      "post_request_cleanup": {
+        "cleanup_ms": 2.9693399999999315,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "controller_observed_wall_ms": 12192.494282997359,
+      "lifecycle_operational_ms": 11272.70597199822,
+      "finished_at": "2026-12-28T15:40:34.715262+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Suspend-resume",
+      "repeat": 4,
+      "create_ms": 0,
+      "resume_ms": 824.4125230012287,
+      "initialize_ms": 0,
+      "suspend_ms": 1527.0406099989486,
+      "cleanup_ms": 0,
+      "verify_ms": 7.636956997885136,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 18,
+        "socket_address": [
+          "127.0.0.1",
+          56273
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_start_ms": 5469.888354000432,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": false,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 11,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34947072,
+          "process_cpu_ms": 1650.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3285.6227550000003,
+        "tool_ms": 3295.5819450000004,
+        "process_cpu_ms": 2639.9999999999995,
+        "peak_rss_bytes": 139534336,
+        "resources_before": {
+          "peak_rss_bytes": 34947072,
+          "process_cpu_ms": 1710.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139534336,
+          "process_cpu_ms": 4350.0
+        }
+      },
+      "work_roundtrip_ms": 3303.0362669996975,
+      "correct": true,
+      "request_ready_and_work_ms": 11132.753877998766,
+      "task": "coloc-6e9fb662b12a-data-suspend-resume",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156969149,
+      "post_request_cleanup": {
+        "cleanup_ms": 70.67341800000015,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "controller_observed_wall_ms": 12118.29441000009,
+      "lifecycle_operational_ms": 11132.753877998766,
+      "finished_at": "2026-12-28T15:40:51.216329+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Suspend-resume",
+      "repeat": 5,
+      "create_ms": 0,
+      "resume_ms": 786.0218269997858,
+      "initialize_ms": 0,
+      "suspend_ms": 1475.9618200005207,
+      "cleanup_ms": 0,
+      "verify_ms": 5.797155001346255,
+      "rebind_ms": 0,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 18,
+        "socket_address": [
+          "127.0.0.1",
+          51483
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_start_ms": 5564.100910996785,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": false,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 11,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 38391808,
+          "process_cpu_ms": 1860.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3326.19098,
+        "tool_ms": 3394.2810869999994,
+        "process_cpu_ms": 2630.0,
+        "peak_rss_bytes": 140255232,
+        "resources_before": {
+          "peak_rss_bytes": 38391808,
+          "process_cpu_ms": 1860.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 140255232,
+          "process_cpu_ms": 4490.0
+        }
+      },
+      "work_roundtrip_ms": 3400.121904000116,
+      "correct": true,
+      "request_ready_and_work_ms": 11232.774635001988,
+      "task": "coloc-6e9fb662b12a-data-suspend-resume",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156969149,
+      "post_request_cleanup": {
+        "cleanup_ms": 73.55079499999917,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "controller_observed_wall_ms": 12228.250729000138,
+      "lifecycle_operational_ms": 11232.774635001988,
+      "finished_at": "2026-12-28T15:41:07.870752+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Clean-reuse",
+      "repeat": 1,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 10.525099998631049,
+      "verify_ms": 4.8812120003276505,
+      "rebind_ms": 5.404454997915309,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 26,
+        "socket_address": [
+          "127.0.0.1",
+          55851
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "cleanup_check": {
+        "cleanup_ms": 5.684555999991403,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_restart_ms": 1105.2760159982427,
+      "mock_rebind": {
+        "subject": "logical-request-1",
+        "mock_credential_file_verified": true,
+        "network_policy": "unchanged AX Task policy",
+        "scope": "Synthetic application identity only; not AX/mTLS identity or network-policy rebinding"
+      },
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 30,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 630.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 2976.7268930000055,
+        "tool_ms": 2985.189848999994,
+        "process_cpu_ms": 2240.0,
+        "peak_rss_bytes": 138457088,
+        "resources_before": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 630.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 138457088,
+          "process_cpu_ms": 2870.0
+        }
+      },
+      "work_roundtrip_ms": 2991.246352001326,
+      "correct": true,
+      "request_ready_and_work_ms": 4118.033961000037,
+      "task": "coloc-6e9fb662b12a-data-clean-reuse",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156970669,
+      "controller_observed_wall_ms": 4946.02310999835,
+      "lifecycle_operational_ms": 4118.033961000037,
+      "finished_at": "2026-12-28T15:42:24.447590+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Clean-reuse",
+      "repeat": 2,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 11.182051999639953,
+      "verify_ms": 4.882322999037569,
+      "rebind_ms": 6.797103000280913,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 33,
+        "socket_address": [
+          "127.0.0.1",
+          33115
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "cleanup_check": {
+        "cleanup_ms": 6.140774000002125,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_restart_ms": 1573.0696009995881,
+      "mock_rebind": {
+        "subject": "logical-request-2",
+        "mock_credential_file_verified": true,
+        "network_policy": "unchanged AX Task policy",
+        "scope": "Synthetic application identity only; not AX/mTLS identity or network-policy rebinding"
+      },
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 37,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 740.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 2795.043176999997,
+        "tool_ms": 2805.447319999999,
+        "process_cpu_ms": 2230.0000000000005,
+        "peak_rss_bytes": 137990144,
+        "resources_before": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 740.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 137990144,
+          "process_cpu_ms": 2970.0
+        }
+      },
+      "work_roundtrip_ms": 2810.990332000074,
+      "correct": true,
+      "request_ready_and_work_ms": 4407.551787000557,
+      "task": "coloc-6e9fb662b12a-data-clean-reuse",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156970669,
+      "controller_observed_wall_ms": 5693.678794003063,
+      "lifecycle_operational_ms": 4407.551787000557,
+      "finished_at": "2026-12-28T15:42:34.408951+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Clean-reuse",
+      "repeat": 3,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 10.279917001753347,
+      "verify_ms": 5.15823800014914,
+      "rebind_ms": 6.127687000116566,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 40,
+        "socket_address": [
+          "127.0.0.1",
+          52718
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "cleanup_check": {
+        "cleanup_ms": 5.975976000001992,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_restart_ms": 1386.2574070044502,
+      "mock_rebind": {
+        "subject": "logical-request-3",
+        "mock_credential_file_verified": true,
+        "network_policy": "unchanged AX Task policy",
+        "scope": "Synthetic application identity only; not AX/mTLS identity or network-policy rebinding"
+      },
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 44,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 630.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3211.9305439999976,
+        "tool_ms": 3220.1739939999925,
+        "process_cpu_ms": 2800.0000000000005,
+        "peak_rss_bytes": 139952128,
+        "resources_before": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 630.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139952128,
+          "process_cpu_ms": 3440.0
+        }
+      },
+      "work_roundtrip_ms": 3225.719410998863,
+      "correct": true,
+      "request_ready_and_work_ms": 4634.1596669990395,
+      "task": "coloc-6e9fb662b12a-data-clean-reuse",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156970669,
+      "controller_observed_wall_ms": 5502.100868001435,
+      "lifecycle_operational_ms": 4634.1596669990395,
+      "finished_at": "2026-12-28T15:42:43.807602+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Clean-reuse",
+      "repeat": 4,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 10.122621999471448,
+      "verify_ms": 4.753233002702473,
+      "rebind_ms": 67.29013999938616,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 47,
+        "socket_address": [
+          "127.0.0.1",
+          23207
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "cleanup_check": {
+        "cleanup_ms": 5.831732999993733,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_restart_ms": 1411.239220004063,
+      "mock_rebind": {
+        "subject": "logical-request-4",
+        "mock_credential_file_verified": true,
+        "network_policy": "unchanged AX Task policy",
+        "scope": "Synthetic application identity only; not AX/mTLS identity or network-policy rebinding"
+      },
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 51,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 590.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3432.8965600000033,
+        "tool_ms": 3497.7715849999954,
+        "process_cpu_ms": 2800.0000000000005,
+        "peak_rss_bytes": 139313152,
+        "resources_before": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 650.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139313152,
+          "process_cpu_ms": 3450.0
+        }
+      },
+      "work_roundtrip_ms": 3503.2049589972303,
+      "correct": true,
+      "request_ready_and_work_ms": 4997.266635997221,
+      "task": "coloc-6e9fb662b12a-data-clean-reuse",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156970669,
+      "controller_observed_wall_ms": 5829.397258999961,
+      "lifecycle_operational_ms": 4997.266635997221,
+      "finished_at": "2026-12-28T15:42:53.241427+00:00"
+    },
+    {
+      "environment": "Data",
+      "method": "Clean-reuse",
+      "repeat": 5,
+      "create_ms": 0,
+      "resume_ms": 0,
+      "initialize_ms": 0,
+      "suspend_ms": 0,
+      "cleanup_ms": 10.233683002297767,
+      "verify_ms": 5.42095499986317,
+      "rebind_ms": 4.9553669996385,
+      "delete_ms": 0,
+      "paid_model_calls": 0,
+      "setup_amortized": true,
+      "marker_creation": {
+        "child_pid": 54,
+        "socket_address": [
+          "127.0.0.1",
+          31801
+        ],
+        "marker_categories": 10,
+        "synthetic_only": true
+      },
+      "before_transition": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "cleanup_check": {
+        "cleanup_ms": 5.360027999998351,
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "process_restart_ms": 1403.0670769971039,
+      "mock_rebind": {
+        "subject": "logical-request-5",
+        "mock_credential_file_verified": true,
+        "network_policy": "unchanged AX Task policy",
+        "scope": "Synthetic application identity only; not AX/mTLS identity or network-policy rebinding"
+      },
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 58,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 550.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 3079.5207010000067,
+        "tool_ms": 3088.9492240000036,
+        "process_cpu_ms": 2500.0,
+        "peak_rss_bytes": 139059200,
+        "resources_before": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 550.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 139059200,
+          "process_cpu_ms": 3050.0
+        }
+      },
+      "work_roundtrip_ms": 3094.9059029990167,
+      "correct": true,
+      "request_ready_and_work_ms": 4519.240219000494,
+      "task": "coloc-6e9fb662b12a-data-clean-reuse",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "workspace_logical_bytes": 156970669,
+      "controller_observed_wall_ms": 5405.648176998511,
+      "lifecycle_operational_ms": 4519.240219000494,
+      "finished_at": "2026-12-28T15:43:02.706121+00:00"
+    }
+  ],
+  "setup": [
+    {
+      "environment": "Light",
+      "method": "Warm-session",
+      "create_ms": 69.75366899860092,
+      "resume_ms": 260.0767590010946,
+      "initialize_ms": 310.27241199990385,
+      "dependency_provision_ms": 0,
+      "process_start_ms": 2312.0380100008333,
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34983936,
+          "process_cpu_ms": 1360.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-light-warm-session\n    atespace: default\n    createTime: 2026-12-28T15:28:47.180268457Z\n    uid: 556f821b-d197-4da1-acd1-7feaf7f961dd\n    updateTime: 2026-12-28T15:28:47.180268457Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 556f821b-d197-4da1-acd1-7feaf7f961dd\nstatus:\n    actor: coloc-6e9fb662b12a-light-warm-session\n    actorUid: 15368f08-4813-41d6-a778-0744a665685a\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:47.182644521Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:28:50.444885412Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "c355362bde83dfa4f6f4bbba2199a87a2be0403e9d6617c93e1719f12d967cf0",
+      "warmup_work_roundtrip_ms": 11.786299000959843,
+      "same_session_state_visible": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      }
+    },
+    {
+      "environment": "Light",
+      "method": "Suspend-resume",
+      "create_ms": 66.19190499986871,
+      "resume_ms": 303.8865829985298,
+      "initialize_ms": 250.91904000146315,
+      "dependency_provision_ms": 0,
+      "process_start_ms": 2390.237171002809,
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 16,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 31649792,
+          "process_cpu_ms": 1780.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-light-suspend-resume\n    atespace: default\n    createTime: 2026-12-28T15:29:02.393857670Z\n    uid: c018a960-3c4b-4898-9b99-547fc5b51074\n    updateTime: 2026-12-28T15:29:02.393857670Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: c018a960-3c4b-4898-9b99-547fc5b51074\nstatus:\n    actor: coloc-6e9fb662b12a-light-suspend-resume\n    actorUid: ef5a36c2-aeaa-4566-8c0d-6a1e248abaca\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:29:02.396071055Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:29:05.735341868Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "781e1402a61407f536a0c9839731e323b01d22e1a39354b7b4607fc5f60ae3c6"
+    },
+    {
+      "environment": "Light",
+      "method": "Clean-reuse",
+      "create_ms": 83.99753000048804,
+      "resume_ms": 281.3500150004984,
+      "initialize_ms": 343.70813200075645,
+      "dependency_provision_ms": 0,
+      "process_start_ms": 2413.054895998357,
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 17,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34058240,
+          "process_cpu_ms": 1610.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-light-clean-reuse\n    atespace: default\n    createTime: 2026-12-28T15:30:05.079519528Z\n    uid: 0f2f9005-c9e8-4c6b-95bb-d7bf2440a41e\n    updateTime: 2026-12-28T15:30:05.079519528Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 0f2f9005-c9e8-4c6b-95bb-d7bf2440a41e\nstatus:\n    actor: coloc-6e9fb662b12a-light-clean-reuse\n    actorUid: 07b2c53b-cb01-4fa3-b5ff-39fa0e453fee\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:30:05.081996715Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:30:08.521404853Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "6a0a11fa56d4295a5618167e613f3e1df72ea05b316edca6c5c442a8a7f72b2e"
+    },
+    {
+      "environment": "Data",
+      "method": "Warm-session",
+      "create_ms": 77.57445899915183,
+      "resume_ms": 297.41798999748426,
+      "initialize_ms": 66987.86370700327,
+      "dependency_provision_ms": 66695.4003940009,
+      "process_start_ms": 1289.6573500001978,
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 46989312,
+          "process_cpu_ms": 900.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-data-warm-session\n    atespace: default\n    createTime: 2026-12-28T15:37:11.360440794Z\n    uid: fa73aef0-486c-4767-938d-bba9ae5965aa\n    updateTime: 2026-12-28T15:37:11.360440794Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: fa73aef0-486c-4767-938d-bba9ae5965aa\nstatus:\n    actor: coloc-6e9fb662b12a-data-warm-session\n    actorUid: f643fb9d-50d0-4efa-8645-6fc7862fea46\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:37:11.362838403Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:38:20.328547202Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "a58274e62d9b3d83e78c3f6f87d86277a39eec2d07f1ff72dcd223c3cc657056",
+      "warmup_work_roundtrip_ms": 3358.6551629996393,
+      "same_session_state_visible": {
+        "previous_marker_visible": {
+          "workdir": true,
+          "temporary_files": true,
+          "python_state": true,
+          "background_processes": true,
+          "user_packages": true,
+          "package_cache": true,
+          "mock_credentials": true,
+          "database_state": true,
+          "network_connections": true,
+          "task_logs": true
+        },
+        "all_declared_checks_clean": false,
+        "scope": "Declared controlled marker locations/state only"
+      }
+    },
+    {
+      "environment": "Data",
+      "method": "Suspend-resume",
+      "create_ms": 77.20460199925583,
+      "resume_ms": 248.86787500145147,
+      "initialize_ms": 66291.82546599986,
+      "dependency_provision_ms": 65983.4148480004,
+      "process_start_ms": 1197.5150800026313,
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 23,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 48771072,
+          "process_cpu_ms": 700.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-data-suspend-resume\n    atespace: default\n    createTime: 2026-12-28T15:38:34.867576342Z\n    uid: 3882ff7a-aa36-4d10-b420-cd166c2e0f20\n    updateTime: 2026-12-28T15:38:34.867576342Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 3882ff7a-aa36-4d10-b420-cd166c2e0f20\nstatus:\n    actor: coloc-6e9fb662b12a-data-suspend-resume\n    actorUid: a1bf0d94-ee99-4917-b49f-b06322a08831\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:38:34.869884760Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:39:43.018119442Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "aea93dc162a489d6d83203cdabac7b998f0072b49afcbfaf58319fec26ae06d2"
+    },
+    {
+      "environment": "Data",
+      "method": "Clean-reuse",
+      "create_ms": 80.01891400272143,
+      "resume_ms": 332.53484099986963,
+      "initialize_ms": 63872.611995000625,
+      "dependency_provision_ms": 63580.564693998895,
+      "process_start_ms": 1120.795304999774,
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 24,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 49561600,
+          "process_cpu_ms": 680.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      },
+      "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-6e9fb662b12a-data-clean-reuse\n    atespace: default\n    createTime: 2026-12-28T15:41:09.638266292Z\n    uid: 014d83e2-7be2-45c1-afed-e5b1300e3000\n    updateTime: 2026-12-28T15:41:09.638266292Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    debug: true\n    sessionId: 014d83e2-7be2-45c1-afed-e5b1300e3000\nstatus:\n    actor: coloc-6e9fb662b12a-data-clean-reuse\n    actorUid: 7e03a24a-49f0-4591-b017-b39ee2066c2f\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:41:09.640677813Z\n          reason: SetupComplete\n          message: Workspace requires no setup\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:42:15.387624266Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+      "task_yaml_sha256": "3d11aae2afd5001d83e9ab837a8fb0131907b79b813e2f767713f17043ebaf8a"
+    }
+  ],
+  "paid_model_calls": 0,
+  "plan": {
+    "methods": [
+      "Fresh-cached",
+      "Warm-session",
+      "Suspend-resume",
+      "Clean-reuse"
+    ],
+    "order": "environment Light then Data; fixed method order; no inferential significance claims",
+    "clean_scope": "10 controlled marker categories, process restart; same Task/tenant/network policy",
+    "snapshot_size": "API does not expose snapshot object bytes; record logical workspace disk use separately",
+    "dependency_immutability": "Root tool can write /workspace; not an immutable security boundary. Automatic reuse gate must fail closed for untrusted code."
+  },
+  "session_id": "coloc-6e9fb662b12a",
+  "warmup_placement": {
+    "worker_ip": "10.244.2.7",
+    "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+    "node": "node2",
+    "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+    "worker_images": [
+      "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+    ]
+  },
+  "pre_destroy_marker_check": {
+    "previous_marker_visible": {
+      "workdir": true,
+      "temporary_files": true,
+      "python_state": true,
+      "background_processes": true,
+      "user_packages": true,
+      "package_cache": true,
+      "mock_credentials": true,
+      "database_state": true,
+      "network_connections": true,
+      "task_logs": true
+    },
+    "all_declared_checks_clean": false,
+    "scope": "Declared controlled marker locations/state only"
+  },
+  "shared_teardown": [
+    {
+      "environment": "Light",
+      "method": "Warm-session",
+      "teardown_ms": 237.75520700291963
+    },
+    {
+      "environment": "Light",
+      "method": "Suspend-resume",
+      "teardown_ms": 239.78204100058065
+    },
+    {
+      "environment": "Light",
+      "method": "Clean-reuse",
+      "teardown_ms": 275.8617059989774
+    },
+    {
+      "environment": "Data",
+      "method": "Warm-session",
+      "teardown_ms": 1668.957075002254
+    },
+    {
+      "environment": "Data",
+      "method": "Suspend-resume",
+      "teardown_ms": 1408.0765059989062
+    },
+    {
+      "environment": "Data",
+      "method": "Clean-reuse",
+      "teardown_ms": 1374.0478300023824
+    }
+  ],
+  "finished_at": "2026-12-28T15:43:05.580813+00:00"
+}

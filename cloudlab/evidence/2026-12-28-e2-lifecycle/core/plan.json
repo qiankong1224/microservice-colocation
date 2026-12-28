@@ -1,0 +1,20 @@
+{
+  "driver": "e2_run.py",
+  "repetitions": 5,
+  "environments": [
+    "Light",
+    "Data"
+  ],
+  "method_order": [
+    "Fresh-cached",
+    "Warm-session",
+    "Suspend-resume",
+    "Clean-reuse"
+  ],
+  "physical_node": "node2",
+  "maximum_concurrent_tasks": 1,
+  "base_image_cache": "one unmeasured Task first",
+  "Data_dependency_cache": "Wheels cached on node0; fresh Task explicitly provisions dependencies, timed separately",
+  "inference": "descriptive fixed-order microbenchmark; no significance claims",
+  "planned_at": "2026-12-28T15:28:09.056097+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "verified",
+  "samples": 40,
+  "sources": [
+    "cloudlab/results/e2-six-332418-formal-20261228"
+  ],
+  "paid_model_calls": 0,
+  "checks": {
+    "independent_integer_arithmetic": true,
+    "read_only_sqlite_enforced": true,
+    "same_node2": true,
+    "unprivileged_uid_1000": true,
+    "standard_worker_pod_stable": true,
+    "all_clean_reuse_checks": true
+  },
+  "suspend_retention_counts": {
+    "workdir": 10,
+    "user_packages": 10,
+    "package_cache": 10,
+    "mock_credentials": 10,
+    "database_state": 10,
+    "task_logs": 10
+  },
+  "limitations": [
+    "Fixed-order descriptive microbenchmark; no randomized cross-method causal inference.",
+    "Fresh-cached means Python base image cached; Data wheels cached on node0, explicitly transferred and installed for each fresh Task.",
+    "Warm/clean/suspend shared setup and teardown allocated across measured requests; diagnostic marker construction excluded.",
+    "Snapshot prewarm and artifact service separately charged and amortized; snapshot object byte size unavailable, workspace du is logical files only.",
+    "Clean-reuse resets ten declared marker categories then restarts Python in the same Task/security domain. No new AX identity or network-policy rebinding claimed.",
+    "Root can modify dependencies and restored files become UID1000-owned. Untrusted-code reuse eligibility remains denied; no immutable layer guarantee."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "pid": 357001,
+  "command": [
+    "python3",
+    "-u",
+    "/var/lib/cloudlab-colocation/e2-0bcdbcd9498c/code/e2_run.py",
+    "--context",
+    "kubernetes-admin@kubernetes",
+    "--outdir",
+    "/var/lib/cloudlab-colocation/e2-0bcdbcd9498c/results",
+    "--exclusive-pools",
+    "--bundle",
+    "/var/lib/cloudlab-colocation/e2-0bcdbcd9498c/dependencies.tar.gz",
+    "--bundle-sha256",
+    "4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494",
+    "--expires-at",
+    "2026-12-29T09:26:00+08:00",
+    "--repetitions",
+    "5",
+    "--environments",
+    "Light",
+    "Data"
+  ],
+  "scope": "One physical worker, controlled tools, no network mutation"
+}

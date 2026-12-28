@@ -1,0 +1,22 @@
+{
+  "root": "/home/qiankong/Projects/colocation/cloudlab/results/e2-six-332418-crossmodal-20261228",
+  "remote": "/var/lib/cloudlab-colocation/e2-cross-8f4a646a12b0",
+  "source_sha256": {
+    "ax_runtime.py": "92fb0d1ce36aace3ad40821b00cbe315b8162d55a83bb048fb53f865efc670bd",
+    "bounded_runtime.py": "93b28be04b61c5a288849b2933c25fc7def8ccc41058f0e314f1042a925da745",
+    "placement.py": "e8b72cf5e386c96e3154be296ea0d88472fba7de9b1a4f4abc6200c04aea7667",
+    "e2_tool.py": "cbe4c3b5cded0d4b2fd1a002ba139169678c6f5f774a7e87d41db47f08c5e92a",
+    "e2_run.py": "f7f54830258affedf4d26ad02e78efec1755f6bb4a66629c1fcc0218071f9524",
+    "sandbox_compatibility.py": "223a59a091480efd9b3dd8e07ddd95c401330b9cb6bcf7fe0b6912300ada6b93",
+    "e2_workspace.py": "638411281e1c8ea03267fa4f0ee3d761ec2e9d96d1606ea3f9d35a38667e4c5f",
+    "e2_snapshot_run.py": "e91c564773ee53fdca6c1b8db22a442cd92061f53923325e7a1f392c842887fb",
+    "e2_multimodal.py": "c3f6af9c49441cb74b4788a5f5cd1dfe9e7993c1edfe9ed266fc988aaeb096c9",
+    "e2_crossmodal_run.py": "f116aeb4c73ec03db2b36704aafe81af9043398440e40c09641aae447dcd31e9"
+  },
+  "pillow_wheel": {
+    "pillow-12.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "b87843e225e74576437fd5b6a4c2205d422754f84a06942cfaf1dc32243e45a8"
+  },
+  "dependency_bundle_sha256": "4d4f1e7e0c745e4354e43c23acc496b0cbfc73280580d09cdd4b37ea2008aa27",
+  "scope": "One CPU-only synthetic text/vision HTTP plumbing test; no actual model inference",
+  "paid_model_calls": 0
+}

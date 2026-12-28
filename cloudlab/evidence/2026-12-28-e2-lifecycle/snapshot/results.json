@@ -1,0 +1,1053 @@
+{
+  "status": "completed",
+  "method": "Snapshot-restore",
+  "paid_model_calls": 0,
+  "samples": [
+    {
+      "environment": "Light",
+      "method": "Snapshot-restore",
+      "repeat": 1,
+      "task": "coloc-45a44540cd2c-light-snapshot-1",
+      "create_ms": 78.34087299852399,
+      "resume_ms": 289.8188709987153,
+      "process_start_ms": 1509.1026230002171,
+      "verify_ms": 70.7255859997531,
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0017699999999010174,
+        "tool_ms": 6.832492000000023,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 33439744,
+        "resources_before": {
+          "peak_rss_bytes": 33439744,
+          "process_cpu_ms": 970.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 33439744,
+          "process_cpu_ms": 980.0
+        }
+      },
+      "work_roundtrip_ms": 12.084522997611202,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "correct": true,
+      "request_ready_and_work_ms": 1961.5591660003702,
+      "shutdown_process_ms": 114.153960999829,
+      "final_suspend_ms": 235.4682449986285,
+      "delete_ms": 55.19067600107519,
+      "paid_model_calls": 0,
+      "lifecycle_operational_ms": 2366.372047999903,
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 33439744,
+          "process_cpu_ms": 950.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "finished_at": "2026-12-28T15:44:11.136245+00:00",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      }
+    },
+    {
+      "environment": "Light",
+      "method": "Snapshot-restore",
+      "repeat": 2,
+      "task": "coloc-45a44540cd2c-light-snapshot-2",
+      "create_ms": 87.08948899948155,
+      "resume_ms": 306.9445140026801,
+      "process_start_ms": 1704.9960590011324,
+      "verify_ms": 71.06537800063961,
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0028530000000248634,
+        "tool_ms": 7.795736999999914,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 31531008,
+        "resources_before": {
+          "peak_rss_bytes": 31531008,
+          "process_cpu_ms": 1060.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 31531008,
+          "process_cpu_ms": 1070.0
+        }
+      },
+      "work_roundtrip_ms": 13.308235997101292,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "correct": true,
+      "request_ready_and_work_ms": 2184.937281002931,
+      "shutdown_process_ms": 114.15707099877181,
+      "final_suspend_ms": 216.32463299829396,
+      "delete_ms": 54.68570700031705,
+      "paid_model_calls": 0,
+      "lifecycle_operational_ms": 2570.1046920003137,
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 31531008,
+          "process_cpu_ms": 1060.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "finished_at": "2026-12-28T15:44:14.023763+00:00",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      }
+    },
+    {
+      "environment": "Light",
+      "method": "Snapshot-restore",
+      "repeat": 3,
+      "task": "coloc-45a44540cd2c-light-snapshot-3",
+      "create_ms": 89.77596400291077,
+      "resume_ms": 276.48354999837466,
+      "process_start_ms": 1778.9071610022802,
+      "verify_ms": 4.502727999351919,
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0014520000000128874,
+        "tool_ms": 4.340703000000001,
+        "process_cpu_ms": 0.0,
+        "peak_rss_bytes": 34770944,
+        "resources_before": {
+          "peak_rss_bytes": 34770944,
+          "process_cpu_ms": 1160.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34770944,
+          "process_cpu_ms": 1160.0
+        }
+      },
+      "work_roundtrip_ms": 9.116493998590158,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "correct": true,
+      "request_ready_and_work_ms": 2160.2007600013167,
+      "shutdown_process_ms": 114.04044699884253,
+      "final_suspend_ms": 184.7703029998229,
+      "delete_ms": 51.28350900122314,
+      "paid_model_calls": 0,
+      "lifecycle_operational_ms": 2510.295019001205,
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34770944,
+          "process_cpu_ms": 1160.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "finished_at": "2026-12-28T15:44:16.860413+00:00",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      }
+    },
+    {
+      "environment": "Light",
+      "method": "Snapshot-restore",
+      "repeat": 4,
+      "task": "coloc-45a44540cd2c-light-snapshot-4",
+      "create_ms": 85.58482099761022,
+      "resume_ms": 336.6819100010616,
+      "process_start_ms": 1582.7577199997904,
+      "verify_ms": 4.892274002486374,
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0012959999999839766,
+        "tool_ms": 3.3688400000000396,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 34058240,
+        "resources_before": {
+          "peak_rss_bytes": 34058240,
+          "process_cpu_ms": 900.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 34058240,
+          "process_cpu_ms": 910.0
+        }
+      },
+      "work_roundtrip_ms": 7.43933700141497,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "correct": true,
+      "request_ready_and_work_ms": 2018.7377290021686,
+      "shutdown_process_ms": 114.04518199924496,
+      "final_suspend_ms": 194.20500499836635,
+      "delete_ms": 52.66018499969505,
+      "paid_model_calls": 0,
+      "lifecycle_operational_ms": 2379.648100999475,
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 34058240,
+          "process_cpu_ms": 900.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "finished_at": "2026-12-28T15:44:19.567336+00:00",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      }
+    },
+    {
+      "environment": "Light",
+      "method": "Snapshot-restore",
+      "repeat": 5,
+      "task": "coloc-45a44540cd2c-light-snapshot-5",
+      "create_ms": 88.99468800154864,
+      "resume_ms": 256.85426099880715,
+      "process_start_ms": 1632.6247420001891,
+      "verify_ms": 4.846748001000378,
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {},
+        "read_only_enforced": true,
+        "import_ms": 0.0021590000001125986,
+        "tool_ms": 6.168004999999921,
+        "process_cpu_ms": 10.000000000000009,
+        "peak_rss_bytes": 31723520,
+        "resources_before": {
+          "peak_rss_bytes": 31723520,
+          "process_cpu_ms": 1140.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 31723520,
+          "process_cpu_ms": 1150.0
+        }
+      },
+      "work_roundtrip_ms": 10.881391001021257,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "correct": true,
+      "request_ready_and_work_ms": 1995.858844002214,
+      "shutdown_process_ms": 113.98721400109935,
+      "final_suspend_ms": 234.08495499825221,
+      "delete_ms": 65.75718499880168,
+      "paid_model_calls": 0,
+      "lifecycle_operational_ms": 2409.6881980003673,
+      "description": {
+        "environment": "Light",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {},
+        "pid": 12,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 31723520,
+          "process_cpu_ms": 1130.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "finished_at": "2026-12-28T15:44:22.281023+00:00",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      }
+    },
+    {
+      "environment": "Data",
+      "method": "Snapshot-restore",
+      "repeat": 1,
+      "task": "coloc-45a44540cd2c-data-snapshot-1",
+      "create_ms": 87.43800100273802,
+      "resume_ms": 742.1629819982627,
+      "process_start_ms": 5478.597509998508,
+      "verify_ms": 5.440924000140512,
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 5999.434186,
+        "tool_ms": 6011.412684000001,
+        "process_cpu_ms": 4890.000000000001,
+        "peak_rss_bytes": 143409152,
+        "resources_before": {
+          "peak_rss_bytes": 37134336,
+          "process_cpu_ms": 1900.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 143409152,
+          "process_cpu_ms": 6790.0
+        }
+      },
+      "work_roundtrip_ms": 6017.818885000452,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "correct": true,
+      "request_ready_and_work_ms": 12333.317993998207,
+      "shutdown_process_ms": 414.9960979993921,
+      "final_suspend_ms": 1388.3902019988454,
+      "delete_ms": 117.94669899973087,
+      "paid_model_calls": 0,
+      "lifecycle_operational_ms": 14254.650992996176,
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 11,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 37134336,
+          "process_cpu_ms": 1900.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "finished_at": "2026-12-28T15:46:20.740895+00:00",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      }
+    },
+    {
+      "environment": "Data",
+      "method": "Snapshot-restore",
+      "repeat": 2,
+      "task": "coloc-45a44540cd2c-data-snapshot-2",
+      "create_ms": 89.57053300036932,
+      "resume_ms": 740.929411000252,
+      "process_start_ms": 5676.814439997543,
+      "verify_ms": 4.901241001789458,
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 6591.293373000001,
+        "tool_ms": 6599.56104,
+        "process_cpu_ms": 5270.000000000001,
+        "peak_rss_bytes": 144072704,
+        "resources_before": {
+          "peak_rss_bytes": 39497728,
+          "process_cpu_ms": 1710.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 144072704,
+          "process_cpu_ms": 6980.0
+        }
+      },
+      "work_roundtrip_ms": 6605.080778001138,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "correct": true,
+      "request_ready_and_work_ms": 13118.699816997832,
+      "shutdown_process_ms": 314.58832700081985,
+      "final_suspend_ms": 1542.0211739983642,
+      "delete_ms": 60.6259099986346,
+      "paid_model_calls": 0,
+      "lifecycle_operational_ms": 15035.935227995651,
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 11,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 39497728,
+          "process_cpu_ms": 1710.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "finished_at": "2026-12-28T15:46:36.100021+00:00",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      }
+    },
+    {
+      "environment": "Data",
+      "method": "Snapshot-restore",
+      "repeat": 3,
+      "task": "coloc-45a44540cd2c-data-snapshot-3",
+      "create_ms": 92.93326099941623,
+      "resume_ms": 926.5761530004966,
+      "process_start_ms": 5472.516699999687,
+      "verify_ms": 5.271631998766679,
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 6288.125360999999,
+        "tool_ms": 6296.393153999999,
+        "process_cpu_ms": 5210.0,
+        "peak_rss_bytes": 144715776,
+        "resources_before": {
+          "peak_rss_bytes": 39198720,
+          "process_cpu_ms": 1720.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 144715776,
+          "process_cpu_ms": 6930.0
+        }
+      },
+      "work_roundtrip_ms": 6303.522731999692,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "correct": true,
+      "request_ready_and_work_ms": 12802.754681997612,
+      "shutdown_process_ms": 264.53345399932005,
+      "final_suspend_ms": 1250.9988530000555,
+      "delete_ms": 175.11152799852425,
+      "paid_model_calls": 0,
+      "lifecycle_operational_ms": 14493.398516995512,
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 11,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 39198720,
+          "process_cpu_ms": 1720.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "finished_at": "2026-12-28T15:46:50.914370+00:00",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      }
+    },
+    {
+      "environment": "Data",
+      "method": "Snapshot-restore",
+      "repeat": 4,
+      "task": "coloc-45a44540cd2c-data-snapshot-4",
+      "create_ms": 94.08797400101321,
+      "resume_ms": 787.1209589975479,
+      "process_start_ms": 5672.991473998991,
+      "verify_ms": 5.481266998685896,
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 6093.881029,
+        "tool_ms": 6102.529734000001,
+        "process_cpu_ms": 4720.000000000001,
+        "peak_rss_bytes": 143831040,
+        "resources_before": {
+          "peak_rss_bytes": 38596608,
+          "process_cpu_ms": 1930.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 143831040,
+          "process_cpu_ms": 6650.0
+        }
+      },
+      "work_roundtrip_ms": 6108.094551000249,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "correct": true,
+      "request_ready_and_work_ms": 12669.953161999729,
+      "shutdown_process_ms": 314.6367230001488,
+      "final_suspend_ms": 1413.8323679981113,
+      "delete_ms": 67.75601400295272,
+      "paid_model_calls": 0,
+      "lifecycle_operational_ms": 14466.178267000942,
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 11,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 38596608,
+          "process_cpu_ms": 1930.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "finished_at": "2026-12-28T15:47:05.696642+00:00",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      }
+    },
+    {
+      "environment": "Data",
+      "method": "Snapshot-restore",
+      "repeat": 5,
+      "task": "coloc-45a44540cd2c-data-snapshot-5",
+      "create_ms": 88.09892499994021,
+      "resume_ms": 863.4608289976313,
+      "process_start_ms": 5180.6202009975095,
+      "verify_ms": 6.528822999825934,
+      "work": {
+        "row_count": 2000,
+        "totals": {
+          "0": 2413000,
+          "1": 2421500,
+          "2": 2420000,
+          "3": 2418500
+        },
+        "mean_revenue": 4836.5,
+        "versions": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "libpq": 170006
+        },
+        "read_only_enforced": true,
+        "import_ms": 6206.480557,
+        "tool_ms": 6214.820063,
+        "process_cpu_ms": 5040.0,
+        "peak_rss_bytes": 143114240,
+        "resources_before": {
+          "peak_rss_bytes": 38350848,
+          "process_cpu_ms": 1430.0
+        },
+        "resources_after": {
+          "peak_rss_bytes": 143114240,
+          "process_cpu_ms": 6470.0
+        }
+      },
+      "work_roundtrip_ms": 6220.593869998993,
+      "verification": {
+        "previous_marker_visible": {
+          "workdir": false,
+          "temporary_files": false,
+          "python_state": false,
+          "background_processes": false,
+          "user_packages": false,
+          "package_cache": false,
+          "mock_credentials": false,
+          "database_state": false,
+          "network_connections": false,
+          "task_logs": false
+        },
+        "all_declared_checks_clean": true,
+        "scope": "Declared controlled marker locations/state only"
+      },
+      "correct": true,
+      "request_ready_and_work_ms": 12360.81489999924,
+      "shutdown_process_ms": 314.5654040017689,
+      "final_suspend_ms": 1374.2192299978342,
+      "delete_ms": 68.74698899991927,
+      "paid_model_calls": 0,
+      "lifecycle_operational_ms": 14118.346522998763,
+      "description": {
+        "environment": "Data",
+        "python_version": "3.12.16",
+        "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+        "packages": {
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "psycopg": "3.2.13",
+          "psycopg-binary": "3.2.13"
+        },
+        "pid": 11,
+        "uid": 1000,
+        "gid": 1000,
+        "base_image": "pinned by controller",
+        "resources": {
+          "peak_rss_bytes": 38350848,
+          "process_cpu_ms": 1430.0
+        },
+        "scope": "Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee"
+      },
+      "finished_at": "2026-12-28T15:47:20.147158+00:00",
+      "placement": {
+        "worker_ip": "10.244.2.7",
+        "worker_pod": "cloudlab-node2-5d5564c44b-k2t6j",
+        "node": "node2",
+        "worker_pod_uid": "2d5bdb81-18e1-490e-855d-fb15626e5d46",
+        "worker_images": [
+          "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+        ]
+      }
+    }
+  ],
+  "setup": [
+    {
+      "environment": "Light",
+      "prewarm_ms": 2714.9704479998036,
+      "workspace_yaml": "apiVersion: ax.io/v1alpha1\nkind: Workspace\nmetadata:\n    name: coloc-45a44540cd2c-light-baseline\n    atespace: default\n    createTime: 2026-12-28T15:43:49.699078927Z\n    uid: 770ffcb2-24c7-469f-abc0-71d99149c634\n    updateTime: 2026-12-28T15:43:49.699078927Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    setup:\n        files:\n            - path: e2-setup.py\n              content: |\n                from pathlib import Path\n                import hashlib,urllib.request,tarfile,subprocess,sys,json,os\n                root=Path('/workspace')\n                (root/'e2-baseline.json').write_text(json.dumps({'trusted':True,'environment':'Light','dependency_bundle_sha256':'4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494'}))\n                (root/'e2_tool.py').chmod(0o644)\n            - path: e2_tool.py\n              content: |\n                \"\"\"Bounded local tool and harmless residue fixture for E2 AX sandboxes.\n\n                Not an arbitrary Python executor. Only declared synthetic SQLite/Data work and\n                fixed marker operations are accepted. Clean checks cover this controlled scope,\n                not arbitrary user writes or a new tenant/security domain.\n                \"\"\"\n                import argparse\n                import csv\n                import contextlib\n                import importlib\n                import importlib.metadata\n                import io\n                import json\n                import os\n                from pathlib import Path\n                import platform\n                import re\n                import resource\n                import shutil\n                import socket\n                import sqlite3\n                import subprocess\n                import sys\n                import time\n                import types\n                import zipfile\n\n\n                class Tool:\n                    def __init__(self,root,environment,temporary=None):\n                        if environment not in ('Light','Data','Vision'):raise ValueError('Unknown environment')\n                        self.root=Path(root);self.root.mkdir(parents=True,exist_ok=True)\n                        self.temporary=Path(temporary or '/tmp/e2-controlled');self.environment=environment\n                        self.user=self.root/'user';self.cache=self.root/'package-cache'\n                        self.packages=self.root/'user-packages';self.database=self.root/'trusted-fixture.sqlite'\n                        self.nonce=None;self.python_marker=None;self.child=None;self.connection=None;self.network=None;self.listener=None\n                        deps=self.root.parent/'e2-base/deps'\n                        if deps.is_dir():sys.path.insert(0,str(deps))\n                        if not self.database.exists():\n                            with contextlib.closing(sqlite3.connect(self.database)) as db, db:\n                                db.execute('CREATE TABLE sales(id INTEGER PRIMARY KEY,bucket INTEGER,revenue INTEGER)')\n                                db.executemany('INSERT INTO sales VALUES(?,?,?)',[(i,i%4,(i*37)%10000) for i in range(2000)])\n                            self.database.chmod(0o400)\n\n                    def describe(self):\n                        packages={}\n                        for name in ('numpy','pandas','psycopg','psycopg-binary','pillow'):\n                            try:packages[name]=importlib.metadata.version(name)\n                            except importlib.metadata.PackageNotFoundError:pass\n                        return {'environment':self.environment,'python_version':platform.python_version(),'platform':platform.platform(),\n                                'packages':packages,'pid':os.getpid(),'uid':os.getuid(),'gid':os.getgid(),'base_image':'pinned by controller',\n                                'resources':self.resources(),\n                                'scope':'Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee'}\n\n                    def resources(self):\n                        out={'peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,\n                             'process_cpu_ms':time.process_time()*1000}\n                        for name in ('memory.current','memory.max','cpu.max','cpu.stat'):\n                            path=Path('/sys/fs/cgroup')/name\n                            if path.is_file():out[name]=path.read_text().strip()\n                        return out\n\n                    def work(self):\n                        started=time.monotonic();cpu=time.process_time();before=self.resources()\n                        imported=time.monotonic()\n                        if self.environment=='Data':\n                            import numpy as np\n                            import pandas as pd\n                            import psycopg\n                            versions={'numpy':np.__version__,'pandas':pd.__version__,'psycopg':psycopg.__version__,'libpq':psycopg.pq.version()}\n                        else:versions={}\n                        import_ms=(time.monotonic()-imported)*1000\n                        with contextlib.closing(sqlite3.connect(self.database.resolve().as_uri()+'?mode=ro',uri=True)) as db:\n                            db.execute('PRAGMA query_only=ON')\n                            rows=db.execute('SELECT bucket,revenue FROM sales ORDER BY id').fetchall()\n                            try:db.execute('INSERT INTO sales VALUES(2001,0,0)')\n                            except sqlite3.OperationalError:read_only=True\n                            else:raise RuntimeError('SQLite read-only enforcement failed')\n                        if self.environment=='Data':\n                            frame=pd.DataFrame(rows,columns=['bucket','revenue'])\n                            totals={str(k):int(v) for k,v in frame.groupby('bucket')['revenue'].sum().items()}\n                            mean=float(np.mean(frame['revenue'].to_numpy()))\n                        else:\n                            totals={str(i):0 for i in range(4)}\n                            for k,v in rows:totals[str(k)]+=v\n                            mean=sum(v for _,v in rows)/len(rows)\n                        return {'row_count':len(rows),'totals':totals,'mean_revenue':mean,'versions':versions,'read_only_enforced':read_only,\n                                'import_ms':import_ms,'tool_ms':(time.monotonic()-started)*1000,\n                                'process_cpu_ms':(time.process_time()-cpu)*1000,'peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,\n                                'resources_before':before,'resources_after':self.resources()}\n\n                    def dirty(self,nonce):\n                        if not isinstance(nonce,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}',nonce):raise ValueError('Bounded synthetic nonce required')\n                        if self.nonce is not None:raise ValueError('Clean the previous fixture first')\n                        self.nonce=nonce\n                        for p in (self.user,self.temporary,self.cache,self.packages):p.mkdir(parents=True,exist_ok=True)\n                        for p in (self.user/'previous.txt',self.temporary/'previous.txt',self.cache/'previous.txt',self.user/'previous.log'):\n                            p.write_text(nonce)\n                        (self.user/'mock-credential.json').write_text(json.dumps({'subject':nonce,'token':'SYNTHETIC-ONLY-'+nonce}))\n                        self.python_marker=nonce;module=types.ModuleType('e2_previous_module');module.marker=nonce;sys.modules[module.__name__]=module\n                        self.child=subprocess.Popen([sys.executable,'-c','import time;time.sleep(600)',nonce],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\n                        self.connection=sqlite3.connect(self.user/'previous.sqlite')\n                        self.connection.execute('CREATE TEMP TABLE previous(value TEXT)');self.connection.execute('INSERT INTO previous VALUES(?)',(nonce,))\n                        self.listener=socket.socket();self.listener.bind(('127.0.0.1',0));self.listener.listen(1)\n                        self.network=socket.create_connection(self.listener.getsockname());accepted,_=self.listener.accept();accepted.close()\n                        wheel=self.user/'e2_markerpkg-0.0.1-py3-none-any.whl'\n                        entries={'e2_markerpkg/__init__.py':'MARKER='+repr(nonce)+'\\n',\n                                 'e2_markerpkg-0.0.1.dist-info/METADATA':'Metadata-Version: 2.1\\nName: e2-markerpkg\\nVersion: 0.0.1\\n',\n                                 'e2_markerpkg-0.0.1.dist-info/WHEEL':'Wheel-Version: 1.0\\nGenerator: controlled-e2\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n'}\n                        records=io.StringIO();writer=csv.writer(records)\n                        for name in entries:writer.writerow([name,'',''])\n                        writer.writerow(['e2_markerpkg-0.0.1.dist-info/RECORD','','']);entries['e2_markerpkg-0.0.1.dist-info/RECORD']=records.getvalue()\n                        with zipfile.ZipFile(wheel,'w') as z:\n                            for name,content in entries.items():z.writestr(name,content)\n                        p=subprocess.run([sys.executable,'-m','pip','install','--no-index','--no-deps','--no-cache-dir','--target',str(self.packages),str(wheel)],capture_output=True,text=True,timeout=60)\n                        if p.returncode:raise RuntimeError('Controlled marker package installation failed')\n                        sys.path.insert(0,str(self.packages));importlib.invalidate_caches();importlib.import_module('e2_markerpkg')\n                        return {'child_pid':self.child.pid,'socket_address':self.listener.getsockname(),'marker_categories':10,'synthetic_only':True}\n\n                    def check(self):\n                        # Boolean findings only; previous task values/credentials are not output.\n                        findings={\n                            'workdir':(self.user/'previous.txt').exists(),\n                            'temporary_files':(self.temporary/'previous.txt').exists(),\n                            'python_state':self.python_marker is not None or 'e2_previous_module' in sys.modules,\n                            'background_processes':self.child is not None and self.child.poll() is None,\n                            'user_packages':any(self.packages.glob('*')) if self.packages.exists() else False,\n                            'package_cache':any(self.cache.glob('*')) if self.cache.exists() else False,\n                            'mock_credentials':(self.user/'mock-credential.json').exists(),\n                            'database_state':self.connection is not None or (self.user/'previous.sqlite').exists(),\n                            'network_connections':self.network is not None and self.network.fileno()>=0,\n                            'task_logs':(self.user/'previous.log').exists()}\n                        return {'previous_marker_visible':findings,'all_declared_checks_clean':not any(findings.values()),'scope':'Declared controlled marker locations/state only'}\n\n                    def cleanup(self):\n                        started=time.monotonic()\n                        if self.child is not None and self.child.poll() is None:\n                            self.child.terminate()\n                            try:self.child.wait(timeout=5)\n                            except subprocess.TimeoutExpired:self.child.kill();self.child.wait()\n                        if self.connection is not None:self.connection.rollback();self.connection.close()\n                        for s in (self.network,self.listener):\n                            if s is not None:s.close()\n                        self.child=self.connection=self.network=self.listener=None;self.python_marker=None\n                        for name in ('e2_previous_module','e2_markerpkg'):sys.modules.pop(name,None)\n                        while str(self.packages) in sys.path:sys.path.remove(str(self.packages))\n                        for p in (self.user,self.temporary,self.cache,self.packages):\n                            if p.exists():shutil.rmtree(p)\n                        (self.root/'current-request.json').unlink(missing_ok=True)\n                        self.nonce=None;importlib.invalidate_caches()\n                        return {'cleanup_ms':(time.monotonic()-started)*1000,**self.check()}\n\n                    def rebind(self,subject):\n                        if not isinstance(subject,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}',subject):raise ValueError('Synthetic subject required')\n                        path=self.root/'current-request.json'\n                        with path.open('w') as f:json.dump({'subject':subject,'token':'SYNTHETIC-ONLY-'+subject},f)\n                        path.chmod(0o600)\n                        if json.loads(path.read_text())['subject']!=subject:raise ValueError('Mock credential rebind failed')\n                        return {'subject':subject,'mock_credential_file_verified':True,'network_policy':'unchanged AX Task policy',\n                                'scope':'Synthetic application identity only; not AX/mTLS identity or network-policy rebinding'}\n\n\n                def main():\n                    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('/workspace/e2'));p.add_argument('--environment',choices=('Light','Data','Vision'),required=True);a=p.parse_args()\n                    tool=Tool(a.root,a.environment)\n                    print('E2_READY '+json.dumps(tool.describe()),flush=True)\n                    try:\n                        for line in sys.stdin:\n                            try:\n                                if len(line)>8192:raise ValueError('Request too large')\n                                request=json.loads(line)\n                                if not isinstance(request,dict) or set(request)-{'op','nonce'}:raise ValueError('Unknown fields')\n                                op=request['op']\n                                if op=='work':result=tool.work()\n                                elif op=='dirty':result=tool.dirty(request['nonce'])\n                                elif op=='check':result=tool.check()\n                                elif op=='cleanup':result=tool.cleanup()\n                                elif op=='describe':result=tool.describe()\n                                elif op=='rebind':result=tool.rebind(request['nonce'])\n                                elif op=='exit':break\n                                else:raise ValueError('Unsupported controlled operation')\n                                print(json.dumps({'ok':True,'op':op,'result':result}),flush=True)\n                            except Exception as exc:print(json.dumps({'ok':False,'error_type':type(exc).__name__}),flush=True)\n                    finally:tool.cleanup()\n\n\n                if __name__=='__main__':main()\n        commands:\n            - python3 /workspace/e2-setup.py\n        gateway:\n            name: coloc-45a44540cd2c-gw\nstatus:\n    phase: Ready\n    conditions:\n        - type: SetupComplete\n          status: \"True\"\n          updateTime: 2026-12-28T15:43:49.704938661Z\n          reason: SetupComplete\n          message: Workspace setup completed\n        - type: SnapshotReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:43:49.704938661Z\n          reason: SnapshotReady\n          message: Snapshot tag ws-d5be16c58adf2fb2-ab0b8ec2dfab4159-r1 ready\n",
+      "capability_validation": {
+        "clean_clone_verified": true,
+        "scope": "New Task from trusted Workspace tag; not arbitrary dirty Task cloning or memory rewind",
+        "clone_tasks": [
+          {
+            "task": "coloc-45a44540cd2c-clone-check-a",
+            "create_ms": 85.95652799704112,
+            "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-45a44540cd2c-clone-check-a\n    atespace: default\n    createTime: 2026-12-28T15:43:52.441187018Z\n    uid: 11d22819-07b5-45f8-9a96-186e27e07c7c\n    updateTime: 2026-12-28T15:43:52.441187018Z\nspec:\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    workspace:\n        name: coloc-45a44540cd2c-light-baseline\n    debug: true\n    sessionId: 11d22819-07b5-45f8-9a96-186e27e07c7c\nstatus:\n    actor: coloc-45a44540cd2c-clone-check-a\n    actorUid: 7e98a8a9-481c-49c7-b873-e28a96315611\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:43:52.445010055Z\n          reason: SetupComplete\n          message: Workspace seeded from snapshot tag ws-d5be16c58adf2fb2-ab0b8ec2dfab4159-r1\n        - type: Ready\n          status: \"False\"\n          updateTime: 2026-12-28T15:44:02.336295842Z\n          reason: Suspended\n          message: Actor is suspended\n    state: TASK_STATE_SUSPENDED\n    attempt: 1\n    generation: \"8\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+            "baseline": {
+              "trusted": true,
+              "environment": "Light",
+              "dependency_bundle_sha256": "4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494"
+            },
+            "check": {
+              "previous_marker_visible": {
+                "workdir": false,
+                "temporary_files": false,
+                "python_state": false,
+                "background_processes": false,
+                "user_packages": false,
+                "package_cache": false,
+                "mock_credentials": false,
+                "database_state": false,
+                "network_connections": false,
+                "task_logs": false
+              },
+              "all_declared_checks_clean": true,
+              "scope": "Declared controlled marker locations/state only"
+            },
+            "task_uid": "11d22819-07b5-45f8-9a96-186e27e07c7c"
+          },
+          {
+            "task": "coloc-45a44540cd2c-clone-check-b",
+            "create_ms": 83.77527300035581,
+            "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-45a44540cd2c-clone-check-b\n    atespace: default\n    createTime: 2026-12-28T15:44:02.503821292Z\n    uid: cc5002fa-608c-4cbd-94a8-91814d7a912f\n    updateTime: 2026-12-28T15:44:02.503821292Z\nspec:\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    workspace:\n        name: coloc-45a44540cd2c-light-baseline\n    debug: true\n    sessionId: cc5002fa-608c-4cbd-94a8-91814d7a912f\nstatus:\n    actor: coloc-45a44540cd2c-clone-check-b\n    actorUid: 0c41ea3f-f071-466b-a4e1-36bf26718bf6\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:44:02.506004322Z\n          reason: SetupComplete\n          message: Workspace seeded from snapshot tag ws-d5be16c58adf2fb2-ab0b8ec2dfab4159-r1\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:44:04.905520811Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+            "baseline": {
+              "trusted": true,
+              "environment": "Light",
+              "dependency_bundle_sha256": "4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494"
+            },
+            "check": {
+              "previous_marker_visible": {
+                "workdir": false,
+                "temporary_files": false,
+                "python_state": false,
+                "background_processes": false,
+                "user_packages": false,
+                "package_cache": false,
+                "mock_credentials": false,
+                "database_state": false,
+                "network_connections": false,
+                "task_logs": false
+              },
+              "all_declared_checks_clean": true,
+              "scope": "Declared controlled marker locations/state only"
+            },
+            "task_uid": "cc5002fa-608c-4cbd-94a8-91814d7a912f"
+          }
+        ],
+        "setup_gateway_not_inherited": [
+          {
+            "explicit_task_gateway": false,
+            "allowed": false,
+            "error_type": "URLError"
+          },
+          {
+            "explicit_task_gateway": true,
+            "allowed": true,
+            "bytes": 32
+          }
+        ]
+      }
+    },
+    {
+      "environment": "Data",
+      "prewarm_ms": 67035.377598997,
+      "workspace_yaml": "apiVersion: ax.io/v1alpha1\nkind: Workspace\nmetadata:\n    name: coloc-45a44540cd2c-data-baseline\n    atespace: default\n    createTime: 2026-12-28T15:44:22.605868010Z\n    uid: 605aa619-13f9-4e10-8131-06e7cbd40913\n    updateTime: 2026-12-28T15:44:22.605868010Z\nspec:\n    profile:\n        image: docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n        resources:\n            limits:\n                cpu: 500m\n                memory: 512Mi\n    setup:\n        files:\n            - path: e2-setup.py\n              content: |\n                from pathlib import Path\n                import hashlib,urllib.request,tarfile,subprocess,sys,json,os\n                root=Path('/workspace')\n                with urllib.request.urlopen('http://artifact.coloc-45a44540cd2c.svc.cluster.local/dependencies.tar.gz',timeout=120) as r:data=r.read(64*1024**2+1)\n                assert len(data)<=64*1024**2 and hashlib.sha256(data).hexdigest()=='4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494'\n                archive=root/'dependencies.tar.gz';archive.write_bytes(data)\n                target=root/'e2-base';target.mkdir(exist_ok=True)\n                with tarfile.open(archive) as t:t.extractall(target,filter='data')\n                files=sorted(str(x) for x in (target/'wheels').glob('*.whl'));assert len(files)==9\n                subprocess.run([sys.executable,'-m','pip','install','--no-index','--no-deps','--no-cache-dir','--target',str(target/'deps'),*files],check=True,timeout=120)\n                for wheel in (target/'wheels').glob('*'):wheel.unlink()\n                archive.unlink()\n                (root/'e2-baseline.json').write_text(json.dumps({'trusted':True,'environment':'Data','dependency_bundle_sha256':'4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494'}))\n                (root/'e2_tool.py').chmod(0o644)\n            - path: e2_tool.py\n              content: |\n                \"\"\"Bounded local tool and harmless residue fixture for E2 AX sandboxes.\n\n                Not an arbitrary Python executor. Only declared synthetic SQLite/Data work and\n                fixed marker operations are accepted. Clean checks cover this controlled scope,\n                not arbitrary user writes or a new tenant/security domain.\n                \"\"\"\n                import argparse\n                import csv\n                import contextlib\n                import importlib\n                import importlib.metadata\n                import io\n                import json\n                import os\n                from pathlib import Path\n                import platform\n                import re\n                import resource\n                import shutil\n                import socket\n                import sqlite3\n                import subprocess\n                import sys\n                import time\n                import types\n                import zipfile\n\n\n                class Tool:\n                    def __init__(self,root,environment,temporary=None):\n                        if environment not in ('Light','Data','Vision'):raise ValueError('Unknown environment')\n                        self.root=Path(root);self.root.mkdir(parents=True,exist_ok=True)\n                        self.temporary=Path(temporary or '/tmp/e2-controlled');self.environment=environment\n                        self.user=self.root/'user';self.cache=self.root/'package-cache'\n                        self.packages=self.root/'user-packages';self.database=self.root/'trusted-fixture.sqlite'\n                        self.nonce=None;self.python_marker=None;self.child=None;self.connection=None;self.network=None;self.listener=None\n                        deps=self.root.parent/'e2-base/deps'\n                        if deps.is_dir():sys.path.insert(0,str(deps))\n                        if not self.database.exists():\n                            with contextlib.closing(sqlite3.connect(self.database)) as db, db:\n                                db.execute('CREATE TABLE sales(id INTEGER PRIMARY KEY,bucket INTEGER,revenue INTEGER)')\n                                db.executemany('INSERT INTO sales VALUES(?,?,?)',[(i,i%4,(i*37)%10000) for i in range(2000)])\n                            self.database.chmod(0o400)\n\n                    def describe(self):\n                        packages={}\n                        for name in ('numpy','pandas','psycopg','psycopg-binary','pillow'):\n                            try:packages[name]=importlib.metadata.version(name)\n                            except importlib.metadata.PackageNotFoundError:pass\n                        return {'environment':self.environment,'python_version':platform.python_version(),'platform':platform.platform(),\n                                'packages':packages,'pid':os.getpid(),'uid':os.getuid(),'gid':os.getgid(),'base_image':'pinned by controller',\n                                'resources':self.resources(),\n                                'scope':'Trusted fixed tools; no arbitrary-code or cross-domain reuse guarantee'}\n\n                    def resources(self):\n                        out={'peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,\n                             'process_cpu_ms':time.process_time()*1000}\n                        for name in ('memory.current','memory.max','cpu.max','cpu.stat'):\n                            path=Path('/sys/fs/cgroup')/name\n                            if path.is_file():out[name]=path.read_text().strip()\n                        return out\n\n                    def work(self):\n                        started=time.monotonic();cpu=time.process_time();before=self.resources()\n                        imported=time.monotonic()\n                        if self.environment=='Data':\n                            import numpy as np\n                            import pandas as pd\n                            import psycopg\n                            versions={'numpy':np.__version__,'pandas':pd.__version__,'psycopg':psycopg.__version__,'libpq':psycopg.pq.version()}\n                        else:versions={}\n                        import_ms=(time.monotonic()-imported)*1000\n                        with contextlib.closing(sqlite3.connect(self.database.resolve().as_uri()+'?mode=ro',uri=True)) as db:\n                            db.execute('PRAGMA query_only=ON')\n                            rows=db.execute('SELECT bucket,revenue FROM sales ORDER BY id').fetchall()\n                            try:db.execute('INSERT INTO sales VALUES(2001,0,0)')\n                            except sqlite3.OperationalError:read_only=True\n                            else:raise RuntimeError('SQLite read-only enforcement failed')\n                        if self.environment=='Data':\n                            frame=pd.DataFrame(rows,columns=['bucket','revenue'])\n                            totals={str(k):int(v) for k,v in frame.groupby('bucket')['revenue'].sum().items()}\n                            mean=float(np.mean(frame['revenue'].to_numpy()))\n                        else:\n                            totals={str(i):0 for i in range(4)}\n                            for k,v in rows:totals[str(k)]+=v\n                            mean=sum(v for _,v in rows)/len(rows)\n                        return {'row_count':len(rows),'totals':totals,'mean_revenue':mean,'versions':versions,'read_only_enforced':read_only,\n                                'import_ms':import_ms,'tool_ms':(time.monotonic()-started)*1000,\n                                'process_cpu_ms':(time.process_time()-cpu)*1000,'peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,\n                                'resources_before':before,'resources_after':self.resources()}\n\n                    def dirty(self,nonce):\n                        if not isinstance(nonce,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}',nonce):raise ValueError('Bounded synthetic nonce required')\n                        if self.nonce is not None:raise ValueError('Clean the previous fixture first')\n                        self.nonce=nonce\n                        for p in (self.user,self.temporary,self.cache,self.packages):p.mkdir(parents=True,exist_ok=True)\n                        for p in (self.user/'previous.txt',self.temporary/'previous.txt',self.cache/'previous.txt',self.user/'previous.log'):\n                            p.write_text(nonce)\n                        (self.user/'mock-credential.json').write_text(json.dumps({'subject':nonce,'token':'SYNTHETIC-ONLY-'+nonce}))\n                        self.python_marker=nonce;module=types.ModuleType('e2_previous_module');module.marker=nonce;sys.modules[module.__name__]=module\n                        self.child=subprocess.Popen([sys.executable,'-c','import time;time.sleep(600)',nonce],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\n                        self.connection=sqlite3.connect(self.user/'previous.sqlite')\n                        self.connection.execute('CREATE TEMP TABLE previous(value TEXT)');self.connection.execute('INSERT INTO previous VALUES(?)',(nonce,))\n                        self.listener=socket.socket();self.listener.bind(('127.0.0.1',0));self.listener.listen(1)\n                        self.network=socket.create_connection(self.listener.getsockname());accepted,_=self.listener.accept();accepted.close()\n                        wheel=self.user/'e2_markerpkg-0.0.1-py3-none-any.whl'\n                        entries={'e2_markerpkg/__init__.py':'MARKER='+repr(nonce)+'\\n',\n                                 'e2_markerpkg-0.0.1.dist-info/METADATA':'Metadata-Version: 2.1\\nName: e2-markerpkg\\nVersion: 0.0.1\\n',\n                                 'e2_markerpkg-0.0.1.dist-info/WHEEL':'Wheel-Version: 1.0\\nGenerator: controlled-e2\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n'}\n                        records=io.StringIO();writer=csv.writer(records)\n                        for name in entries:writer.writerow([name,'',''])\n                        writer.writerow(['e2_markerpkg-0.0.1.dist-info/RECORD','','']);entries['e2_markerpkg-0.0.1.dist-info/RECORD']=records.getvalue()\n                        with zipfile.ZipFile(wheel,'w') as z:\n                            for name,content in entries.items():z.writestr(name,content)\n                        p=subprocess.run([sys.executable,'-m','pip','install','--no-index','--no-deps','--no-cache-dir','--target',str(self.packages),str(wheel)],capture_output=True,text=True,timeout=60)\n                        if p.returncode:raise RuntimeError('Controlled marker package installation failed')\n                        sys.path.insert(0,str(self.packages));importlib.invalidate_caches();importlib.import_module('e2_markerpkg')\n                        return {'child_pid':self.child.pid,'socket_address':self.listener.getsockname(),'marker_categories':10,'synthetic_only':True}\n\n                    def check(self):\n                        # Boolean findings only; previous task values/credentials are not output.\n                        findings={\n                            'workdir':(self.user/'previous.txt').exists(),\n                            'temporary_files':(self.temporary/'previous.txt').exists(),\n                            'python_state':self.python_marker is not None or 'e2_previous_module' in sys.modules,\n                            'background_processes':self.child is not None and self.child.poll() is None,\n                            'user_packages':any(self.packages.glob('*')) if self.packages.exists() else False,\n                            'package_cache':any(self.cache.glob('*')) if self.cache.exists() else False,\n                            'mock_credentials':(self.user/'mock-credential.json').exists(),\n                            'database_state':self.connection is not None or (self.user/'previous.sqlite').exists(),\n                            'network_connections':self.network is not None and self.network.fileno()>=0,\n                            'task_logs':(self.user/'previous.log').exists()}\n                        return {'previous_marker_visible':findings,'all_declared_checks_clean':not any(findings.values()),'scope':'Declared controlled marker locations/state only'}\n\n                    def cleanup(self):\n                        started=time.monotonic()\n                        if self.child is not None and self.child.poll() is None:\n                            self.child.terminate()\n                            try:self.child.wait(timeout=5)\n                            except subprocess.TimeoutExpired:self.child.kill();self.child.wait()\n                        if self.connection is not None:self.connection.rollback();self.connection.close()\n                        for s in (self.network,self.listener):\n                            if s is not None:s.close()\n                        self.child=self.connection=self.network=self.listener=None;self.python_marker=None\n                        for name in ('e2_previous_module','e2_markerpkg'):sys.modules.pop(name,None)\n                        while str(self.packages) in sys.path:sys.path.remove(str(self.packages))\n                        for p in (self.user,self.temporary,self.cache,self.packages):\n                            if p.exists():shutil.rmtree(p)\n                        (self.root/'current-request.json').unlink(missing_ok=True)\n                        self.nonce=None;importlib.invalidate_caches()\n                        return {'cleanup_ms':(time.monotonic()-started)*1000,**self.check()}\n\n                    def rebind(self,subject):\n                        if not isinstance(subject,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}',subject):raise ValueError('Synthetic subject required')\n                        path=self.root/'current-request.json'\n                        with path.open('w') as f:json.dump({'subject':subject,'token':'SYNTHETIC-ONLY-'+subject},f)\n                        path.chmod(0o600)\n                        if json.loads(path.read_text())['subject']!=subject:raise ValueError('Mock credential rebind failed')\n                        return {'subject':subject,'mock_credential_file_verified':True,'network_policy':'unchanged AX Task policy',\n                                'scope':'Synthetic application identity only; not AX/mTLS identity or network-policy rebinding'}\n\n\n                def main():\n                    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('/workspace/e2'));p.add_argument('--environment',choices=('Light','Data','Vision'),required=True);a=p.parse_args()\n                    tool=Tool(a.root,a.environment)\n                    print('E2_READY '+json.dumps(tool.describe()),flush=True)\n                    try:\n                        for line in sys.stdin:\n                            try:\n                                if len(line)>8192:raise ValueError('Request too large')\n                                request=json.loads(line)\n                                if not isinstance(request,dict) or set(request)-{'op','nonce'}:raise ValueError('Unknown fields')\n                                op=request['op']\n                                if op=='work':result=tool.work()\n                                elif op=='dirty':result=tool.dirty(request['nonce'])\n                                elif op=='check':result=tool.check()\n                                elif op=='cleanup':result=tool.cleanup()\n                                elif op=='describe':result=tool.describe()\n                                elif op=='rebind':result=tool.rebind(request['nonce'])\n                                elif op=='exit':break\n                                else:raise ValueError('Unsupported controlled operation')\n                                print(json.dumps({'ok':True,'op':op,'result':result}),flush=True)\n                            except Exception as exc:print(json.dumps({'ok':False,'error_type':type(exc).__name__}),flush=True)\n                    finally:tool.cleanup()\n\n\n                if __name__=='__main__':main()\n        commands:\n            - python3 /workspace/e2-setup.py\n        gateway:\n            name: coloc-45a44540cd2c-gw\nstatus:\n    phase: Ready\n    conditions:\n        - type: SetupComplete\n          status: \"True\"\n          updateTime: 2026-12-28T15:44:22.613766316Z\n          reason: SetupComplete\n          message: Workspace setup completed\n        - type: SnapshotReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:44:22.613766316Z\n          reason: SnapshotReady\n          message: Snapshot tag ws-d3803c14821f0852-ab0b8ec2dfab4159-r1 ready\n",
+      "capability_validation": {
+        "clean_clone_verified": true,
+        "scope": "New Task from trusted Workspace tag; not arbitrary dirty Task cloning or memory rewind",
+        "clone_tasks": [
+          {
+            "task": "coloc-45a44540cd2c-clone-check-a",
+            "create_ms": 105.23726199971861,
+            "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-45a44540cd2c-clone-check-a\n    atespace: default\n    createTime: 2026-12-28T15:45:29.672317587Z\n    uid: d1e0d7f9-b91e-4c90-bb3c-e94cc589cd59\n    updateTime: 2026-12-28T15:45:29.672317587Z\nspec:\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    workspace:\n        name: coloc-45a44540cd2c-data-baseline\n    debug: true\n    sessionId: d1e0d7f9-b91e-4c90-bb3c-e94cc589cd59\nstatus:\n    actor: coloc-45a44540cd2c-clone-check-a\n    actorUid: f9218a77-a4da-41cf-8d3a-35c37706e3e1\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:45:29.675553006Z\n          reason: SetupComplete\n          message: Workspace seeded from snapshot tag ws-d3803c14821f0852-ab0b8ec2dfab4159-r1\n        - type: Ready\n          status: \"False\"\n          updateTime: 2026-12-28T15:45:43.372490115Z\n          reason: Suspended\n          message: Actor is suspended\n    state: TASK_STATE_SUSPENDED\n    attempt: 1\n    generation: \"8\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+            "baseline": {
+              "trusted": true,
+              "environment": "Data",
+              "dependency_bundle_sha256": "4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494"
+            },
+            "check": {
+              "previous_marker_visible": {
+                "workdir": false,
+                "temporary_files": false,
+                "python_state": false,
+                "background_processes": false,
+                "user_packages": false,
+                "package_cache": false,
+                "mock_credentials": false,
+                "database_state": false,
+                "network_connections": false,
+                "task_logs": false
+              },
+              "all_declared_checks_clean": true,
+              "scope": "Declared controlled marker locations/state only"
+            },
+            "task_uid": "d1e0d7f9-b91e-4c90-bb3c-e94cc589cd59"
+          },
+          {
+            "task": "coloc-45a44540cd2c-clone-check-b",
+            "create_ms": 96.31468799852883,
+            "task_yaml": "apiVersion: ax.io/v1alpha1\nkind: Task\nmetadata:\n    name: coloc-45a44540cd2c-clone-check-b\n    atespace: default\n    createTime: 2026-12-28T15:45:43.553796814Z\n    uid: 8cbc2107-f4d7-4d31-b99a-6daa1e060662\n    updateTime: 2026-12-28T15:45:43.553796814Z\nspec:\n    commands:\n        - sh\n        - -c\n        - sleep 1800\n    env:\n        - name: OPENBLAS_NUM_THREADS\n          value: \"1\"\n        - name: OMP_NUM_THREADS\n          value: \"1\"\n        - name: NUMEXPR_NUM_THREADS\n          value: \"1\"\n    workspace:\n        name: coloc-45a44540cd2c-data-baseline\n    debug: true\n    sessionId: 8cbc2107-f4d7-4d31-b99a-6daa1e060662\nstatus:\n    actor: coloc-45a44540cd2c-clone-check-b\n    actorUid: 61f22a6c-9828-48cb-8e3c-0846f8af6d7c\n    ateTemplate:\n        name: ax-01a16d4c5f61442a\n        atespace: default\n    conditions:\n        - type: WorkspaceReady\n          status: \"True\"\n          updateTime: 2026-12-28T15:45:43.556327640Z\n          reason: SetupComplete\n          message: Workspace seeded from snapshot tag ws-d3803c14821f0852-ab0b8ec2dfab4159-r1\n        - type: Ready\n          status: \"True\"\n          updateTime: 2026-12-28T15:45:50.209335664Z\n          reason: TaskRunning\n          message: Task is running and its workspace is ready\n    state: TASK_STATE_WORKING\n    attempt: 1\n    generation: \"6\"\n    resolvedArgv:\n        - sh\n        - -c\n        - sleep 1800\n",
+            "baseline": {
+              "trusted": true,
+              "environment": "Data",
+              "dependency_bundle_sha256": "4b4e21a331be22df09576f01b50ef068472213a77776e8adc2a02b4823552494"
+            },
+            "check": {
+              "previous_marker_visible": {
+                "workdir": false,
+                "temporary_files": false,
+                "python_state": false,
+                "background_processes": false,
+                "user_packages": false,
+                "package_cache": false,
+                "mock_credentials": false,
+                "database_state": false,
+                "network_connections": false,
+                "task_logs": false
+              },
+              "all_declared_checks_clean": true,
+              "scope": "Declared controlled marker locations/state only"
+            },
+            "task_uid": "8cbc2107-f4d7-4d31-b99a-6daa1e060662"
+          }
+        ],
+        "setup_gateway_not_inherited": [
+          {
+            "explicit_task_gateway": false,
+            "allowed": false,
+            "error_type": "URLError"
+          },
+          {
+            "explicit_task_gateway": true,
+            "allowed": true,
+            "bytes": 32
+          }
+        ]
+      }
+    }
+  ],
+  "started_at": "2026-12-28T15:43:30.652656+00:00",
+  "repetitions": 5,
+  "environments": [
+    "Light",
+    "Data"
+  ],
+  "scope": "New Task from a trusted prewarmed Workspace tag; no arbitrary dirty Task clone or memory rewind",
+  "session_id": "coloc-45a44540cd2c",
+  "artifact_service_ms": 17227.766141000757,
+  "finished_at": "2026-12-28T15:47:22.036882+00:00"
+}

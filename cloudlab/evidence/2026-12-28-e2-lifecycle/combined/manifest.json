@@ -1,0 +1,13 @@
+{
+  "analysis/checks.json": "54f10a8b9e1006a9403a5261b74e93713f03499690b938819748823b808de8ad",
+  "analysis/compatibility.json": "806a26e2ac838eae500891abb3721666df70e3b284229435080b30f473db5762",
+  "analysis/samples.csv": "95df7a5b7c7c5bd7273ed679b21baab258121cae19221287b09a1336228ec0df",
+  "analysis/summary.csv": "dff2e9e376e78873f33956fea4d048744231165ffa5bea503b55940a636ddae8",
+  "figures/lifecycle.pdf": "6a9a783e2e71b8bbdfec99bad83a29c0cd1726f60124c35593865c57c837ea9b",
+  "figures/lifecycle.png": "d34ea834fe9a9a66c4359c2aa142144033f43e1c75aa4945409a3cbdc03737f7",
+  "figures/lifecycle.svg": "a4be90bf4d228e51c2d05d4cbdd3fb2e0260ded396b2e096768cb2e2af37adfc",
+  "figures/provenance.json": "ab2358e511c86b09c726b4e0fb32dc524f2c6f1ef7512d335e420b4b0658a652",
+  "figures/requests.pdf": "2be3af9a9b3281bc4ef352f8a2231bbdd0eb1b7ae10c1ccb8ea576c8d0ff27d6",
+  "figures/requests.png": "593d66e64a0bf0960e77c2a05d2babd87d971e70feaea24bd5aa03ccb6e0a7a5",
+  "figures/requests.svg": "bfd22d49fd381105a28a32399a073a277d9ea038465d3a54c6f36d2764615580"
+}
