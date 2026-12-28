@@ -22,6 +22,7 @@ def run(args, **kw):
 
 
 def config(path=None):
+    global NODES
     path = Path(path or os.environ.get('CLOUDLAB_CONFIG', ROOT / 'config/nodes.env'))
     if not path.is_file():
         raise ValueError(f'Missing {path}; copy config/nodes.example.env and fill official SSH endpoints/IPs')
@@ -29,8 +30,14 @@ def config(path=None):
     data = run(['bash', '-c', 'set -a; source "$1"; env -0', 'cloudlab', str(path.resolve())],
                capture_output=True).stdout
     c = dict(v.split('=', 1) for v in data.split('\0') if '=' in v)
+    count = int(c.get('NODE_COUNT', '3'))
+    if count not in (3, 6):
+        raise ValueError('Only explicitly configured three/six-node topologies supported')
+    nodes = tuple(f'node{i}' for i in range(count))
+    if count == 6 and (not c.get('NETWORK_BASELINE') or not Path(c['NETWORK_BASELINE']).is_absolute()):
+        raise ValueError('Six-node lease requires a separate absolute NETWORK_BASELINE path')
     ips = []
-    for i in range(3):
+    for i in range(count):
         host = c.get(f'NODE{i}_SSH', '')
         if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.@-]*', host):
             raise ValueError(f'NODE{i}_SSH missing/invalid; supply actual CloudLab SSH address')
@@ -40,7 +47,7 @@ def config(path=None):
         port = int(c.get(f'NODE{i}_PORT', '22'))
         if not 1 <= port <= 65535:
             raise ValueError('Invalid SSH port')
-    if len(set(ips)) != 3:
+    if len(set(ips)) != count:
         raise ValueError('Internal IPs must be distinct')
     pods, services = (ipaddress.IPv4Network(c[k]) for k in ('POD_CIDR', 'SERVICE_CIDR'))
     if pods.overlaps(services) or any(ip in pods or ip in services for ip in ips):
@@ -51,6 +58,7 @@ def config(path=None):
         raise ValueError('CNI must use a release tag')
     if not Path(c['SSH_KEY']).is_file():
         raise ValueError('SSH_KEY does not exist')
+    NODES = nodes
     return c
 
 
@@ -87,7 +95,7 @@ def result_dir(prefix):
 def network_guard(c):
     state = ROOT / '.state'
     state.mkdir(exist_ok=True, mode=0o700)
-    path = state / 'network-before.json'
+    path = Path(c.get('NETWORK_BASELINE', state / 'network-before.json'))
     baseline = json.loads(path.read_text()) if path.exists() else {}
     current = {}
     for node in NODES:
@@ -122,7 +130,7 @@ sudo -n ss -lntup
 sudo -n nft list ruleset 2>/dev/null || sudo -n iptables-save || true
 for target in "$@"; do ip route get "$target"; ping -c 5 -W 2 "$target"; done
 '''
-            r = ssh(c, node, s, [c[f'NODE{j}_IP'] for j in range(3) if j != i], capture=True)
+            r = ssh(c, node, s, [c[f'NODE{j}_IP'] for j in range(len(NODES)) if j != i], capture=True)
             (out / f'{node}.txt').write_text(r.stdout + r.stderr)
         except subprocess.CalledProcessError as e:
             (out / f'{node}.txt').write_text((e.stdout or '') + (e.stderr or ''))
@@ -190,7 +198,7 @@ net.ipv4.ip_forward = 1
 SYSCTL
 sysctl -p /etc/sysctl.d/90-cloudlab-colocation.conf
 printf '%s\\n' "$*" > /var/lib/cloudlab-colocation/prepared
-''', [c['POD_CIDR'], c['SERVICE_CIDR'], c[f'NODE{i}_IP'], *[c[f'NODE{j}_IP'] for j in range(3) if j != i]], sudo=True)
+''', [c['POD_CIDR'], c['SERVICE_CIDR'], c[f'NODE{i}_IP'], *[c[f'NODE{j}_IP'] for j in range(len(NODES)) if j != i]], sudo=True)
 
 
 def install(c, node):
@@ -336,7 +344,7 @@ def probe_namespace(out):
 def verify(c, out):
     print(kube(c, ['wait', '--for=condition=Ready', 'nodes', '--all', '--timeout=300s']))
     d = json.loads(kube(c, ['get', 'nodes', '-o', 'json']))
-    assert {n['metadata']['name'] for n in d['items']} == set(NODES), 'Expected exactly three nodes'
+    assert {n['metadata']['name'] for n in d['items']} == set(NODES), 'Cluster membership differs from configured topology'
     for i, node in enumerate(NODES):
         n = next(x for x in d['items'] if x['metadata']['name'] == node)
         assert c[f'NODE{i}_IP'] in [x['address'] for x in n['status']['addresses'] if x['type'] == 'InternalIP']
@@ -360,12 +368,18 @@ def verify(c, out):
     print(kube(c,['apply','-f','-'],yaml.safe_dump_all(docs)))
     print(kube(c,['wait','-n',ns,'pod','--all','--for=condition=Ready','--timeout=180s']))
     logs=[]
-    for src,dst in [('node1','node2'),('node2','node1')]:
-        ip=json.loads(kube(c,['get','pod','-n',ns,dst,'-o','json']))['status']['podIP']
-        for command in [['nslookup','kubernetes.default.svc.cluster.local'],['ping','-c','5',ip],['wget','-O','/dev/null',f'http://{ip}:8080']]:
-            logs.append(f'{src} -> {dst}: {command}\n'+kube(c,['exec','-n',ns,src,'--',*command]))
+    for src in NODES[1:]:
+        for dst in NODES[1:]:
+            if src == dst:
+                continue
+            ip=json.loads(kube(c,['get','pod','-n',ns,dst,'-o','json']))['status']['podIP']
+            for command in [['nslookup','kubernetes.default.svc.cluster.local'],['ping','-c','5',ip],['wget','-O','/dev/null',f'http://{ip}:8080']]:
+                logs.append(f'{src} -> {dst}: {command}\n'+kube(c,['exec','-n',ns,src,'--',*command]))
     (out/'pod-network.txt').write_text('\n'.join(logs))
     (out/'probe-namespace.txt').write_text(ns+'\n')
+    if c.get('VERIFY_CLEANUP') == 'yes':
+        kube(c, ['delete', 'namespace', ns, '--wait=true', '--timeout=90s'])
+        (out/'probe-cleaned.txt').write_text(ns+'\n')
 
 
 def main():

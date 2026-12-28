@@ -50,6 +50,7 @@ def grade(workflow,logs,copies,mode):
 
 
 def run(args):
+    lifecycle_started=time.monotonic()
     args.actor_count=9;args.real=args.mode=='llm'
     if args.layout!='split':raise ValueError('Nine-actor comparison fixes node1=5, node2=4')
     if args.plan:
@@ -59,7 +60,10 @@ def run(args):
     else:
         if args.strategy!='staged':raise ValueError('Profile/freeze a plan before optimization')
         roles={r:('node1' if r in ('coordinator','validator') or r.startswith('sql_') else 'node2') for r in s.ROLES}
-    s.validate_roles(roles)
+    capacities = getattr(args, 'node_slots', None) or {'node1':5,'node2':4}
+    s.validate_roles(roles, capacities)
+    if getattr(args, 'node_slots', None) and args.real:
+        raise ValueError('Six-node E1 is scripted only; model calls are prohibited')
     key=''
     if args.real:
         if not args.key_file or not args.key_file.is_file() or args.key_file.stat().st_mode&0o077:raise ValueError('Owner-only credential file required')
@@ -72,6 +76,9 @@ def run(args):
             'experiment_label':args.experiment_label,'extra_context_bytes':0,'netem':False,
             'scope':'three parallel SQL/analysis branches, report fan-in and independent row auditor; separate from four-role Task8',
             'api_base_url':args.api_base_url if args.real else None,'model_requested':args.model if args.real else None}
+        if getattr(args,'node_slots',None):
+            record.update(capacities=capacities,extra_rtt_ms=args.extra_rtt_ms,netem=args.extra_rtt_ms>0,
+                          network_protocol='Site-specific private NIC prio/netem; matched queue hierarchy in both 0/50ms arms; startup unshaped')
         processes=[];handles=[];coordinator=None
         try:
             relay=session.relay(real=args.real,api_host='api.wokey.ai')
@@ -79,13 +86,14 @@ def run(args):
             tasks={role:session.task(role.replace('_','-'),gateway=True,template=session.id+'-'+roles[role]) for role in s.ROLES}
             request={'run_id':session.id,'tasks':tasks,'relay':relay,'mode':args.mode,'model':args.model,
                      'api_base_url':args.api_base_url,'fixture_copies':args.fixture_copies}
+            if getattr(args,'trace_v4',False):request['trace_v4']=True
             for task in tasks.values():
                 for filename in ('task7_data.py','task7_tools.py','task7_agent.py','task8_scale.py','task8_scale_agent.py'):
                     session.upload(task,filename,(Path(__file__).parent/filename).read_text())
                 session.upload(task,'scale_request.json',json.dumps(request))
                 if key:session.upload(task,'dk',key,private=True)
             actual=placement.task_nodes(list(tasks.values()))
-            if Counter(v['node'] for v in actual.values())!=Counter({'node1':5,'node2':4}) or len({v['worker_ip'] for v in actual.values()})!=9:
+            if Counter(v['node'] for v in actual.values())!=Counter(capacities) or len({v['worker_ip'] for v in actual.values()})!=9:
                 raise ValueError('Nine distinct workers and 5+4 physical layout required')
             if any(actual[tasks[r]]['node']!=roles[r] for r in roles):raise ValueError('Native role placement mismatch')
             record['placement_before']=actual
@@ -100,6 +108,8 @@ def run(args):
                 if all('"event": "ready"' in (session.out/(r+'.log')).read_text() for r,_ in processes):break
                 time.sleep(.5)
             else:raise TimeoutError('Peer readiness timeout')
+            if getattr(args,'lifecycle_timing',False):record['startup_to_peer_ready_ms']=(time.monotonic()-lifecycle_started)*1000
+            barrier_started=time.monotonic()
             if args.measurement_barrier:
                 ready=session.out/'MEASUREMENT_READY'
                 temporary=session.out/'ready.pending'
@@ -109,6 +119,7 @@ def run(args):
                     if (session.out/'GO').exists():break
                     time.sleep(.5)
                 else:raise TimeoutError('Start barrier timeout')
+            if getattr(args,'lifecycle_timing',False):record['pre_workflow_barrier_ms']=(time.monotonic()-barrier_started)*1000
             start=time.monotonic()
             with (session.out/'coordinator.log').open('w') as log:
                 coordinator=subprocess.Popen(argv('coordinator'),stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,env=env)
@@ -131,6 +142,9 @@ def run(args):
             lines=[line.removeprefix('SCALE_WORKFLOW_RESULT ') for line in (session.out/'coordinator.log').read_text().splitlines() if line.startswith('SCALE_WORKFLOW_RESULT ')]
             if len(lines)!=1:raise ValueError('Missing workflow result')
             workflow=json.loads(lines[0]);checks=grade(workflow,session.out,args.fixture_copies,args.mode)
+            if getattr(args,'lifecycle_timing',False):
+                record['question_release_ms']={branch:workflow['elapsed_ms'] for branch in s.BRANCHES}
+                record['question_release_semantics']='All three answers released together after the mandatory independent Quality barrier'
             after=placement.task_nodes(list(tasks.values()))
             if after!=actual:raise ValueError('Physical placement drift')
             messages=[]
@@ -149,6 +163,7 @@ def run(args):
             for handle in handles:handle.close()
             (session.out/'scale-result.json').write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
     record['cleanup_ok']=True
+    if getattr(args,'lifecycle_timing',False):record['lifecycle_total_ms']=(time.monotonic()-lifecycle_started)*1000
     (session.out/'scale-result.json').write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps({'run_id':record['run_id'],'status':record['status'],'checks':checks}),flush=True)
     return record
@@ -157,10 +172,14 @@ def run(args):
 def main():
     p=argparse.ArgumentParser(description=__doc__);add_arguments(p)
     p.add_argument('--mode',choices=('scripted','llm'),default='scripted');p.add_argument('--fixture-copies',type=int,choices=(1,10,100),default=100)
-    p.add_argument('--strategy',choices=('staged','balanced_random','actor_cut','transport_aware'),default='staged')
+    p.add_argument('--strategy',choices=('staged','balanced_random','actor_cut','transport_aware','network_aware'),default='staged')
     p.add_argument('--plan',type=Path);p.add_argument('--key-file',type=Path)
     p.add_argument('--model',default='deepseek-v4.1-flash');p.add_argument('--api-base-url',default='https://api.wokey.ai/v1')
     p.add_argument('--measurement-barrier',action='store_true');p.add_argument('--experiment-label')
+    p.add_argument('--trace-v4',action='store_true')
+    p.add_argument('--node-slots',type=json.loads,help='Explicit six-node E1 worker capacities as JSON')
+    p.add_argument('--lifecycle-timing',action='store_true')
+    p.add_argument('--extra-rtt-ms',type=int,choices=(0,50),default=0)
     args=p.parse_args()
     with terminate_on_signal():run(args)
 

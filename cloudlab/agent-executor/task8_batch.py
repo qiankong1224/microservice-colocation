@@ -45,6 +45,8 @@ def api_calls(record):
 def guard(c,baseline):
     def node_check(node):
         wanted=list(baseline[node]['addresses'])
+        peer='node2' if node=='node1' else 'node1'
+        peer_ip=c['NODE'+str(m.cl.NODES.index(peer))+'_IP']
         code=f'''import json,subprocess,shutil
 from pathlib import Path
 interfaces=json.loads(subprocess.check_output(['ip','-j','address']))
@@ -54,7 +56,11 @@ state={{'addresses':addresses,'default':[{{k:r.get(k) for k in ('dst','gateway',
 disk=shutil.disk_usage('{m.REMOTE}')
 out={{'network':state,'free_disk_bytes':disk.free}}
 if '{node}'!='node0':
- q=json.loads(subprocess.check_output(['tc','-j','qdisc','show','dev','enp94s0f0np0']))
+ route=json.loads(subprocess.check_output(['ip','-j','route','get','{peer_ip}']))[0]
+ public={{x['dev'] for x in json.loads(subprocess.check_output(['ip','-j','route','show','default']))}}
+ dev=route['dev'];assert dev not in public,'private NIC must not be the default-route interface'
+ out['private_interface']=dev
+ q=json.loads(subprocess.check_output(['tc','-j','qdisc','show','dev',dev]))
  out['private_root_qdisc']=[x['kind'] for x in q if x.get('root')]
  assert out['private_root_qdisc']==['mq'] and not any(x['kind']=='netem' for x in q)
 assert disk.free>=15*1024**3,'Disk safety margin below 15GiB'

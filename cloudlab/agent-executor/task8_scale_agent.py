@@ -21,6 +21,21 @@ def envelope(source,request_id,kind,payload):
     return {'source':source,'request_id':request_id,'kind':kind,'payload':payload}
 
 
+class TimedRelay(Relay):
+    def send(self, role, payload):
+        start = time.time_ns(); tick = time.monotonic_ns()
+        super().send(role, payload)
+        emit('v4_send', request_id=payload['request_id'], start_ns=start,
+             end_ns=time.time_ns(), duration_ns=time.monotonic_ns()-tick)
+
+    def receive(self, role, *args, **kwargs):
+        start = time.time_ns(); tick = time.monotonic_ns()
+        payload = super().receive(role, *args, **kwargs)
+        emit('v4_receive', request_id=payload['request_id'], start_ns=start,
+             end_ns=time.time_ns(), duration_ns=time.monotonic_ns()-tick)
+        return payload
+
+
 def action(model,kind,context,tool,*,custom=None,scripted=None):
     traces=[];error=None
     for _ in range(2 if kind=='sql' else 1):
@@ -34,6 +49,8 @@ def action(model,kind,context,tool,*,custom=None,scripted=None):
                 continue
             raise
         traces.append({'model':meta,'tool_success':True,'tool_ms':round((time.monotonic()-started)*1000,3)})
+        if getattr(model, 'trace_v4', False):
+            emit('v4_tool', stage=kind, duration_ms=traces[-1]['tool_ms'])
         return result,traces
     raise RuntimeError('SQL retry budget exhausted')
 
@@ -51,6 +68,7 @@ def run(role,request,model,relay,database_dir=Path('/tmp')):
     emit('ready',logical_role=role,run_id=request['run_id'],mode=request['mode'])
     if role=='coordinator':
         start=time.monotonic()
+        if request.get('trace_v4'):emit('v4_origin')
         phases=['sql','analysis','report','validator']
         custom=definition('plan_parallel_workflow',{'phases':{'type':'array','items':{'type':'string','enum':phases},'minItems':4,'maxItems':4}})
         custom['function']['description']='Plan all three branches using this exact dependency order: sql, analysis, report, validator. SQL/analysis branches may run concurrently; verification is mandatory.'
@@ -106,6 +124,7 @@ def run(role,request,model,relay,database_dir=Path('/tmp')):
             payload=incoming[branch]
             context={'case':payload['case'],'analysis':payload['analysis']}
             report,traces=action(model,'report',context,lambda a:execute_tool('report',a,context))
+            if request.get('trace_v4'):emit('v4_report_ready', branch=branch)
             reports[branch]={**payload,'report':report,'report_traces':traces}
         relay.send('validator',envelope(role,'reports','reports',{'reports':reports}))
     else:
@@ -150,7 +169,8 @@ def main():
     request=json.loads(Path(a.request).read_text());mode=request['mode']
     if mode not in ('scripted','llm'):raise ValueError('Explicit mode required')
     model=Model(mode,request['model'],base_url=request['api_base_url'])
-    relay=Relay(request['relay'],request['run_id'],request['tasks'])
+    model.trace_v4=request.get('trace_v4',False)
+    relay=(TimedRelay if model.trace_v4 else Relay)(request['relay'],request['run_id'],request['tasks'])
     try:run(a.role,request,model,relay)
     except Exception as exc:
         emit('role_error',logical_role=a.role,error_type=type(exc).__name__)

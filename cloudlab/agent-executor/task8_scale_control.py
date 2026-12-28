@@ -132,19 +132,29 @@ print(json.dumps({{name:hashlib.sha256((p/name).read_bytes()).hexdigest() for na
     return {'sources':wanted,'helper_binary_sha256':helper_sha,'sandbox_omits_reference':True}
 
 
-def execute(c,out,copies=100,strategy='staged',plan_path=None,mode='scripted',key_file=None):
+def execute(c,out,copies=100,strategy='staged',plan_path=None,mode='scripted',key_file=None,*,trace_v4=False,ready_hook=None,extra_rtt_ms=None):
     m.RESULTS=RESULTS
-    if mode not in ('scripted','llm') or strategy not in ('staged','balanced_random','actor_cut','transport_aware'):raise ValueError('Invalid condition')
+    six = len(m.cl.NODES) == 6
+    strategies = ('staged','balanced_random','actor_cut','transport_aware') + (('network_aware',) if six else ())
+    if mode not in ('scripted','llm') or strategy not in strategies:raise ValueError('Invalid condition')
+    if six and mode != 'scripted':raise ValueError('Six-node E1 prohibits model calls')
+    if six and extra_rtt_ms not in (0,50):raise ValueError('Six-node E1 requires an explicit frozen RTT condition')
     if (dt.datetime.fromisoformat(c['EXPIRES_AT'])-dt.datetime.now(dt.timezone.utc)).total_seconds()<3600:raise ValueError('Lease margin below one hour')
     label='scale-'+uuid.uuid4().hex[:12];out.mkdir(parents=True,exist_ok=True)
     pidfile=m.REMOTE+'/task8-control/'+label+'.pid';secret=m.REMOTE+'/credentials/'+label+'.key'
     args=['python3','-u',CODE+'/task8_scale_run.py','--context','kubernetes-admin@kubernetes','--layout','split',
         '--exclusive-pools','--outdir',RESULTS,'--mode',mode,'--fixture-copies',str(copies),'--strategy',strategy,
         '--measurement-barrier','--experiment-label',label]
+    if six:args+=['--lifecycle-timing','--extra-rtt-ms',str(extra_rtt_ms)]
+    if trace_v4:
+        if mode!='scripted':raise ValueError('V4 measurements are scripted only')
+        args.append('--trace-v4')
     if plan_path:
         raw=plan_path.read_bytes();plan=json.loads(raw)
         if plan['actor_count']!=9 or plan['fixture_copies']!=copies:raise ValueError('Plan/data mismatch')
-        scale.validate_roles(plan['strategies'][strategy]['placement'])
+        capacities = plan.get('capacities') if six else None
+        scale.validate_roles(plan['strategies'][strategy]['placement'], capacities)
+        if six:args+=['--node-slots',json.dumps(capacities,separators=(',',':'))]
         sha=hashlib.sha256(raw).hexdigest();remote_path=CODE+'/plan-'+sha[:12]+'.json'
         m.remote(c,'node0',f"from pathlib import Path;import sys;Path('{remote_path}').write_bytes(sys.stdin.buffer.read())",raw)
         args+=['--plan',remote_path]
@@ -157,6 +167,7 @@ def execute(c,out,copies=100,strategy='staged',plan_path=None,mode='scripted',ke
     script+='timeout --signal=TERM --kill-after=120s 1200s '+shlex.join(args)+' &\nchild=$!\nprintf "%s" "$child" > '+shlex.quote(pidfile)+'\nwait "$child"'
     result={'label':label,'actor_count':9,'strategy':strategy,'fixture_copies':copies,'mode':mode,'plan_sha256':sha,'status':'failed',
             'measurement_started':False,'connection_protocol':'fresh SSH RPC channels at READY, before idle/counter windows'}
+    if six:result['extra_rtt_ms']=extra_rtt_ms
     run=None;process=None;deadline=time.monotonic()+900
     try:
         if mode=='llm':
@@ -175,6 +186,7 @@ def execute(c,out,copies=100,strategy='staged',plan_path=None,mode='scripted',ke
                 time.sleep(1)
             else:raise TimeoutError('Readiness deadline')
             refresh_controls(c)
+            if ready_hook:result['ready_hook_evidence']=ready_hook(current)
             result['topology_before']=m.topology(c)
             idle=m.counters(c);time.sleep(5);before=m.counters(c)
             result['measurement_started']=True
@@ -192,6 +204,9 @@ def execute(c,out,copies=100,strategy='staged',plan_path=None,mode='scripted',ke
         topology=m.topology(c)
         if not record.get('valid') or not record.get('cleanup_ok') or session.get('cleanup_errors') or not session.get('native_pool_labels_restored'):raise ValueError('Quality/cleanup gate failed')
         if result['topology_before']!=topology:raise ValueError('Proxy topology changed')
+        if trace_v4:
+            post=m.counters(c);time.sleep(5);post_end=m.counters(c)
+            result.update(post_idle_before=post,post_idle_after=post_end,post_idle_private_nic=m.counter_delta(post,post_end))
         counters=m.counter_delta(before,after)
         result.update(status='ok',run_id=run,idle_before=idle,counter_before=before,counter_after=after,
             private_nic=counters,idle_private_nic=m.counter_delta(idle,before),topology_after=topology,

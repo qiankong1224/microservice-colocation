@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"regexp"
+	"strings"
 	"time"
 
 	"github.com/google/ax/internal/substrate"
@@ -20,7 +21,7 @@ const runner = "ghcr.io/google/ax/ax-runner-volume@sha256:ac849f8357ac5b412d2d35
 const label = "cloudlab-colocation-node"
 
 func template(runID, node string) (*ate.ActorTemplate, error) {
-	if !regexp.MustCompile(`^coloc-[0-9a-f]{12}$`).MatchString(runID) || (node != "node1" && node != "node2") {
+	if !regexp.MustCompile(`^coloc-[0-9a-f]{12}$`).MatchString(runID) || !regexp.MustCompile(`^node[1-5]$`).MatchString(node) {
 		return nil, fmt.Errorf("invalid owned run ID or worker node")
 	}
 	t := substrate.BuildActorTemplate("default", runID+"-"+node, image, nil, nil, "", &ate.ResourceRequirements{
@@ -32,9 +33,16 @@ func template(runID, node string) (*ate.ActorTemplate, error) {
 	return t, nil
 }
 
-func execute(action, runID string) error {
+func execute(action, runID string, nodes ...string) error {
 	if action != "create" && action != "delete" {
 		return fmt.Errorf("unsupported action")
+	}
+	if len(nodes) == 0 {
+		nodes = []string{"node1", "node2"}
+	}
+	joined := strings.Join(nodes, ",")
+	if joined != "node1,node2" && joined != "node1,node2,node3,node4,node5" {
+		return fmt.Errorf("explicit two/five worker set required")
 	}
 	client, err := substrate.NewClientWithOptions(substrate.ClientOptions{})
 	if err != nil {
@@ -43,7 +51,14 @@ func execute(action, runID string) error {
 	defer client.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
-	for _, node := range []string{"node1", "node2"} {
+	// A clean AX installation has not necessarily created its lazy default
+	// Substrate atespace yet. Do not depend on a previous smoke/LLM task.
+	if action == "create" {
+		if err := client.EnsureAtespace(ctx, "default"); err != nil {
+			return err
+		}
+	}
+	for _, node := range nodes {
 		spec, err := template(runID, node)
 		if err != nil {
 			return err
@@ -75,12 +90,13 @@ func execute(action, runID string) error {
 func main() {
 	action := flag.String("action", "", "create/delete owned templates")
 	run := flag.String("run-id", "", "owned coloc-<12 hex> run ID")
+	nodes := flag.String("nodes", "node1,node2", "explicit worker node set")
 	flag.Parse()
 	if _, err := template(*run, "node1"); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)
 	}
-	if err := execute(*action, *run); err != nil {
+	if err := execute(*action, *run, strings.Split(*nodes, ",")...); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

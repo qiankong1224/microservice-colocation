@@ -7,10 +7,22 @@ import (
 )
 
 func TestRejectUnownedTargets(t *testing.T) {
-	for _, input := range [][2]string{{"other-task", "node1"}, {"coloc-123456789abc", "node0"}, {"coloc-123456789abc;rm", "node1"}} {
+	for _, input := range [][2]string{{"other-task", "node1"}, {"coloc-123456789abc", "node0"}, {"coloc-123456789abc", "node6"}, {"coloc-123456789abc;rm", "node1"}} {
 		if _, err := template(input[0], input[1]); err == nil {
 			t.Fatalf("accepted invalid target %v", input)
 		}
+	}
+}
+func TestFifthPhysicalWorker(t *testing.T) {
+	tpl, err := template("coloc-123456789abc", "node5")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if tpl.GetWorkerSelector().GetMatchLabels()[label] != "node5" {
+		t.Fatal("fifth worker selector missing")
+	}
+	if err := execute("create", "coloc-123456789abc", "node1", "node5"); err == nil {
+		t.Fatal("non-frozen worker set accepted")
 	}
 }
 func TestPreserveRunnerWorkspaceTrustAndResources(t *testing.T) {

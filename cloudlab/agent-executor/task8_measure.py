@@ -144,14 +144,16 @@ mem={{line.split(':')[0]:int(line.split()[1])*1024 for line in Path('/proc/memin
 print(json.dumps({{'node':'{node}','interface':dev,'wall_time_ns':time.time_ns(),'monotonic_ns':time.monotonic_ns(),'cpu_ticks':cpu,'memory_bytes':mem,**{{n:int((p/n).read_text()) for n in ('tx_bytes','rx_bytes','tx_packets','rx_packets')}}}}))
 '''
         return json.loads(remote(c,node,script))
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        values=list(pool.map(read,('node1','node2')))
+    with ThreadPoolExecutor(max_workers=len(cl.NODES)-1) as pool:
+        values=list(pool.map(read,cl.NODES[1:]))
     return {v['node']:v for v in values}
 
 
 def counter_delta(before,after):
     out={}
-    for node in ('node1','node2'):
+    if set(before) != set(after) or not before:
+        raise ValueError('Counter node membership changed')
+    for node in before:
         if before[node]['interface']!=after[node]['interface']:
             raise ValueError('Counter interface changed')
         values={k:after[node][k]-before[node][k] for k in ('tx_bytes','rx_bytes','tx_packets','rx_packets')}

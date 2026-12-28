@@ -16,10 +16,12 @@ POOL_LABEL = 'cloudlab-colocation-node'
 POOL_NAMES = {'node1':'ax-workers','node2':'cloudlab-node2'}
 
 
-def helper_job(run_id, action, server_spec):
+def helper_job(run_id, action, server_spec, nodes=('node1', 'node2')):
     import re
     if not re.fullmatch(r'coloc-[0-9a-f]{12}',run_id) or action not in ('create','delete'):
         raise ValueError('Only owned native template operations are supported')
+    if tuple(nodes) not in (('node1','node2'), ('node1','node2','node3','node4','node5')):
+        raise ValueError('Explicit two/five worker template set required')
     if server_spec.get('serviceAccountName') != 'ax-server':
         raise ValueError('Unexpected AX service account')
     source_volumes = {v['name']:v for v in server_spec.get('volumes',[])}
@@ -40,7 +42,7 @@ def helper_job(run_id, action, server_spec):
                 'spec':{'serviceAccountName':'ax-server','automountServiceAccountToken':False,
                     'restartPolicy':'Never','nodeSelector':{'cloudlab-node':'node1'},'volumes':volumes,
                     'containers':[{'name':'helper','image':IMAGE,'imagePullPolicy':'IfNotPresent',
-                        'command':['/helper/placement-helper','--action',action,'--run-id',run_id],
+                        'command':['/helper/placement-helper','--action',action,'--run-id',run_id,'--nodes',','.join(nodes)],
                         'securityContext':{'runAsUser':0,'allowPrivilegeEscalation':False,'readOnlyRootFilesystem':True},
                         'resources':{'requests':{'cpu':'25m','memory':'32Mi'},'limits':{'cpu':'500m','memory':'128Mi'}},
                         'volumeMounts':[{'name':'helper','mountPath':'/helper','readOnly':True},
@@ -54,11 +56,13 @@ class NativeTemplates:
         self.created=False
         self.jobs=[]
         self.labels=[]
+        pools = getattr(session, 'pool_nodes', None)
+        self.pool_names = pools if isinstance(pools, dict) else POOL_NAMES
 
     def _job(self, action):
         s=self.session
         deployment=json.loads(s.kc('-n','ax-system','get','deployment','ax-server','-o','json'))
-        job=helper_job(s.id,action,deployment['spec']['template']['spec'])
+        job=helper_job(s.id,action,deployment['spec']['template']['spec'],tuple(self.pool_names))
         name=job['metadata']['name']
         self.jobs.append(name)
         s.apply(job,create=True)
@@ -76,8 +80,8 @@ class NativeTemplates:
             if not status.get('succeeded'):
                 raise RuntimeError('Native helper failed; see native-'+action+'.log')
             records=[json.loads(line) for line in log.splitlines() if line.startswith('{')]
-            expected={s.id+'-node1',s.id+'-node2'}
-            if {r.get('name') for r in records}!=expected or len(records)!=2:
+            expected={s.id+'-'+n for n in self.pool_names}
+            if {r.get('name') for r in records}!=expected or len(records)!=len(expected):
                 raise ValueError('Incomplete native template evidence')
             return records
         finally:
@@ -86,7 +90,7 @@ class NativeTemplates:
             self.jobs.remove(name)
 
     def start(self):
-        for node,pool in POOL_NAMES.items():
+        for node,pool in self.pool_names.items():
             obj=json.loads(self.session.kc('-n','ate-workers','get','workerpool',pool,'-o','json'))
             old=obj['metadata'].get('labels',{}).get(POOL_LABEL)
             if obj['metadata']['uid']!=self.session.snapshots[pool]['uid'] or old not in (None,node):

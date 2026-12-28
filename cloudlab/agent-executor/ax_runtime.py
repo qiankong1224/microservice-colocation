@@ -63,6 +63,18 @@ class Session:
         self.ns = self.id
         self.gateway = self.id + '-gw'
         self.args = args
+        slots = getattr(args, 'node_slots', None)
+        if slots is not None:
+            expected = {f'node{i}': (1 if i == 1 else 2) for i in range(1, 6)}
+            if slots != expected or args.layout != 'split' or getattr(args, 'actor_count', None) != 9:
+                raise ValueError('Six-node E1 requires the frozen 1+2+2+2+2 nine-actor capacity')
+            self.expected_nodes = {'node0', *slots}
+            self.pool_nodes = {n: ('ax-workers' if n == 'node1' else 'cloudlab-'+n) for n in slots}
+            self.desired_counts = {self.pool_nodes[n]: slots[n] for n in slots}
+        else:
+            self.expected_nodes = {'node0', 'node1', 'node2'}
+            self.pool_nodes = {'node1': POOLS[0], 'node2': POOLS[1]}
+            self.desired_counts = dict(zip(POOLS, pool_counts(args.layout, getattr(args, 'actor_count', 2))))
         self.out = args.outdir / self.id
         self.out.mkdir(mode=0o700, parents=True, exist_ok=False)
         self.kubectl = ['kubectl', '--kubeconfig=/etc/kubernetes/admin.conf', '--context', args.context]
@@ -76,7 +88,7 @@ class Session:
         self.forward = None
         self.locked = self.namespace_created = self.gateway_created = False
         self.audit = {'run_id': self.id, 'context': args.context, 'layout': args.layout,
-                      'status': 'starting', 'desired_pool_counts': dict(zip(POOLS, pool_counts(args.layout, getattr(args, 'actor_count', 2)))),
+                      'status': 'starting', 'desired_pool_counts': self.desired_counts,
                       'pool_snapshots': self.snapshots, 'owned_tasks': self.tasks,
                       'relay_namespace': self.ns, 'gateway': self.gateway}
 
@@ -87,7 +99,19 @@ class Session:
         return command(self.kubectl + list(args), **kwargs)
 
     def ax(self, *args, **kwargs):
-        return command(self.axcli + list(args), **kwargs)
+        started = time.monotonic()
+        error = None
+        try:
+            return command(self.axcli + list(args), **kwargs)
+        except BaseException as exc:
+            error = type(exc).__name__
+            raise
+        finally:
+            if getattr(self.args, 'lifecycle_timing', False):
+                self.audit.setdefault('ax_operation_timings', []).append({
+                    'operation': args[0] if args else '',
+                    'duration_ms': (time.monotonic()-started)*1000, 'error_type': error})
+                self.save()
 
     def apply(self, obj, create=False):
         return self.kc('create' if create else 'apply', '-f', '-', data=json.dumps(obj))
@@ -109,6 +133,7 @@ class Session:
             '--address=127.0.0.1', 'svc/ax-server', f'{port}:8080'],
             stdin=subprocess.DEVNULL, stdout=self.forward_log, stderr=subprocess.STDOUT)
         self.axcli += ['--server', f'http://127.0.0.1:{port}']
+        self.audit['local_ax_server'] = f'http://127.0.0.1:{port}'
         for _ in range(30):
             if self.forward.poll() is not None:
                 break
@@ -124,8 +149,8 @@ class Session:
         try:
             # Require the expected three RFC1918 nodes. This only reads addresses.
             nodes = json.loads(self.kc('get', 'nodes', '-o', 'json'))['items']
-            if {n['metadata']['name'] for n in nodes} != {'node0', 'node1', 'node2'}:
-                raise RuntimeError('Expected node0/node1/node2; check selected context')
+            if {n['metadata']['name'] for n in nodes} != self.expected_nodes:
+                raise RuntimeError('Node membership differs from the explicit experiment topology')
             private = [ipaddress.ip_network(x) for x in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16')]
             for n in nodes:
                 ips = [a['address'] for a in n['status']['addresses'] if a['type'] == 'InternalIP']
@@ -137,19 +162,18 @@ class Session:
             self.locked = True
             self.start_forward()
             self.assert_idle()
-            for name, node in zip(POOLS, ('node1', 'node2')):
+            for node, name in self.pool_nodes.items():
                 obj = json.loads(self.kc('-n', 'ate-workers', 'get', 'workerpool', name, '-o', 'json'))
                 if obj['spec']['template'].get('nodeSelector') != {'cloudlab-node': node}:
                     raise RuntimeError('Pool selector differs from expected physical node: ' + name)
                 self.snapshots[name] = {'uid': obj['metadata']['uid'],
                                         'replicas': obj['spec'].get('replicas', 1)}
             self.save()  # durable original replicas before the first mutation
-            for name, count in zip(POOLS, pool_counts(self.args.layout, getattr(self.args, 'actor_count', 2))):
+            for name, count in self.desired_counts.items():
                 self.changed.append((name, count))  # also restore an uncertain partial failure
                 self.kc('-n', 'ate-workers', 'patch', 'workerpool', name, '--type=merge',
                         '-p', json.dumps({'spec': {'replicas': count}}))
-            counts = pool_counts(self.args.layout, getattr(self.args, 'actor_count', 2))
-            expected = {node: count for node, count in zip(('node1','node2'), counts) if count}
+            expected = {node: self.desired_counts[pool] for node, pool in self.pool_nodes.items() if self.desired_counts[pool]}
             for _ in range(80):
                 pods = json.loads(self.kc('-n', 'ate-workers', 'get', 'pods', '-o', 'json'))['items']
                 live = [p for p in pods if not p['metadata'].get('deletionTimestamp')]
@@ -267,6 +291,7 @@ class Session:
         self.tasks.remove(name)
 
     def __exit__(self, typ, value, tb):
+        cleanup_started = time.monotonic()
         errors = []
         for name in list(reversed(self.tasks)):
             try:
@@ -325,6 +350,8 @@ class Session:
                 errors.append('cluster lock removal failed')
         self.audit.update(status='cleanup_failed' if errors else ('failed' if typ else 'finished'),
                           cleanup_errors=errors)
+        if getattr(self.args, 'lifecycle_timing', False):
+            self.audit['cleanup_ms'] = (time.monotonic()-cleanup_started)*1000
         self.save()
         if errors:
             raise RuntimeError('; '.join(errors) + '; recovery: ' + str(self.out)) from value

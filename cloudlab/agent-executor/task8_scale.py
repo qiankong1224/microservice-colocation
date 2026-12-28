@@ -91,6 +91,8 @@ def build_plan(messages,profile_run_id,copies):
         'candidates':candidates,'actual_wire_traffic':False}
 
 
-def validate_roles(roles):
-    if set(roles)!=set(ROLES) or Counter(roles.values())!=Counter({'node1':5,'node2':4}):
-        raise ValueError('Exactly nine declared roles, five node1 and four node2 slots required')
+def validate_roles(roles, capacities=None):
+    capacities = capacities or {'node1':5,'node2':4}
+    permitted = ({'node1':5,'node2':4}, {f'node{i}': (1 if i==1 else 2) for i in range(1,6)})
+    if capacities not in permitted or set(roles)!=set(ROLES) or Counter(roles.values())!=Counter(capacities):
+        raise ValueError('Exactly nine declared roles and the explicit frozen node capacity required')
