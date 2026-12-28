@@ -15,6 +15,7 @@ import ax_runtime
 import e1_plan as p
 import e1_netem as netem
 import e1_campaign as campaign
+from e1_supervisor import infrastructure_key
 import task8_scale as scale
 
 
@@ -34,6 +35,14 @@ def topology():
 
 
 class SixNodePlanningTests(unittest.TestCase):
+    def test_infrastructure_guard_detects_uid_or_location_drift(self):
+        rows=[{'namespace':'ate-system','name':'ate-api-server-a','phase':'Running','uid':'api-1','node':'node5'},
+              {'namespace':'ate-workers','name':'worker-new','phase':'Running','uid':'worker-1','node':'node2'}]
+        first=infrastructure_key(rows)
+        rows[1]['uid']='worker-2';self.assertEqual(first,infrastructure_key(rows))
+        rows[0]['node']='node3';self.assertNotEqual(first,infrastructure_key(rows))
+        rows[0]['node']='node5';rows[0]['uid']='api-2';self.assertNotEqual(first,infrastructure_key(rows))
+
     def test_remote_probe_programs_compile_including_nested_actor_script(self):
         scripts=[]
         def remote(c,node,code,*args,**kwargs):
