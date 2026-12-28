@@ -2,6 +2,8 @@
 
 > 六节点新研究：已部署并验证 1 控制面 + 5 worker；E1 的原始 RTT、实际 egress/relay 与同步控制依赖已核查，22680 个候选及 24 轮顺序冻结，核心版本 `cf388de`。正式阶段由独立监督器逐轮检查基础设施位置与清理；进度见本机 `results/e1-six-332418-20261228/supervisor-status.json`，此行不代表正式实验已完成。入口见 [六节点计划](six-node-research-plan.md) 和 [E1 操作说明](../agent-executor/README-e1-six-node.md)。
 
+> E1 已完成并归档：[六节点 24 轮先导结果](../evidence/2026-12-28-e1-six-node/README.md)，72 项题目检查通过、0 API 调用；原地址/默认路由不变，私网 mq、临时 AX 资源与凭据已清理，五 WorkerPool 各恢复 1。50ms 下 staged / network_aware / actor_cut 平均约 2.89 / 3.09 / 3.17 秒，未支持稳定加速；原始数据、全部候选评分与原 Git blob 校验的冻结源码均保留。后续按优先级开展 E2/E4，不用正式数据回头改布局或拟合后冒称预测成功。
+
 > 历史扩大重复已补齐归档：[campaign-v5-r3，40 轮 / 10 完整区组](../evidence/2026-12-09-task8-nine-repeat/README.md)，120 项题目检查通过、0 API 调用，包含完整正式原始记录压缩包。两种优化平均私网 TX 分别低约 12.3% / 9.1%，业务时间没有下降；与六节点 E1 独立分析。
 
 > 2026-12-08 更新：[Task7 Wokey真实模型四角色验收](task7-wokey-20261208.md)已完成三题功能验证，包含报告事实约束修复和最终实机证据。[Task8原生放置与测量说明](../agent-executor/README-task8.md)：原生放置、通信规划和19对38轮验收已完成；128 KiB固定逻辑条件私网TX均值下降29.66%，尚无工作流加速证据，见[完整结果](../evidence/2026-12-08-task8/README.md)；下文有日期的状态保留为历史快照。

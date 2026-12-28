@@ -27,6 +27,8 @@
 
 六节点 Kubernetes 1.37.1/containerd 2.2.6 已 Ready，Flannel 固定 v0.28.10 host-gw；正在完成五 worker 的全方向 DNS/ping/HTTP 验证及 AX/Substrate 部署。AX 工具固定 v0.4.0-rc.1，Substrate 固定 v1.0.0。此处“Ready”不等于完成 E1，后续状态以独立实机证据为准。
 
+后续实机验证与 E1 已完成，见[24 轮独立归档](../evidence/2026-12-28-e1-six-node/README.md)。3 个完整区组、72 项检查通过、0 API 调用；50ms 下当前优化布局没有取得相对 staged 的平均加速。控制依赖和大消息成本仍需进一步建模；不修改本批冻结口径。最后快照确认原地址/默认路由不变、私网恢复 mq、AX 临时资源/凭据无残留、五 WorkerPool 各 1。
+
 ## E1 执行门槛
 
 1. 五个 WorkerPool 真实 Ready；映射九个独立 AX Task 到九个不同 worker Pod，数量严格为 1+2+2+2+2。

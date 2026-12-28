@@ -1,0 +1,5 @@
+{
+  "sha256": "0434552e962022477acb6c26d03ba495151628526d306ae5a72bedb4b1537116",
+  "source_git": "ae6e09d438b3e9b7ef0fa06ef28e4232c087a773",
+  "scope": "Additional read-only infrastructure UID/location guards outside counters and graceful SIGTERM; frozen E1 workload/plan/order/statistics unchanged"
+}

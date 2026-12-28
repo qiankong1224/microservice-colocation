@@ -1,0 +1,22 @@
+{
+  "node1": {
+    "interface": "enp6s0f1np1",
+    "nominal_link_mbps": 10000
+  },
+  "node2": {
+    "interface": "enp4s0f1np1",
+    "nominal_link_mbps": 10000
+  },
+  "node3": {
+    "interface": "enp4s0f1np1",
+    "nominal_link_mbps": 10000
+  },
+  "node4": {
+    "interface": "enp4s0f1np1",
+    "nominal_link_mbps": 10000
+  },
+  "node5": {
+    "interface": "enp4s0f1np1",
+    "nominal_link_mbps": 10000
+  }
+}

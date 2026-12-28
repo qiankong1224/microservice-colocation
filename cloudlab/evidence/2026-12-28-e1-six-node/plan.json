@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "actor_count": 9,
+  "fixture_copies": 100,
+  "capacities": {
+    "node1": 1,
+    "node2": 2,
+    "node3": 2,
+    "node4": 2,
+    "node5": 2
+  },
+  "feasible_assignments": 22680,
+  "topology": {
+    "sites": {
+      "node0": "A",
+      "node1": "A",
+      "node2": "A",
+      "node3": "A",
+      "node4": "B",
+      "node5": "B"
+    },
+    "request_path": [
+      "$actor",
+      "node2",
+      "node1"
+    ],
+    "path_verified": true,
+    "same_site_rtt_ms": 0.162,
+    "base_cross_site_rtt_ms": 0.1725,
+    "bandwidth_mbps": 10000,
+    "bandwidth_source": "All five sysfs private link speeds are 10000Mbps; nominal serialization lower bound, not a throughput benchmark",
+    "request_roundtrip_ms_by_site": {
+      "0": {
+        "A": 55.14166299999346,
+        "B": 55.54440249999715
+      },
+      "50": {
+        "A": 166.13201900000263,
+        "B": 316.9170275000006
+      }
+    },
+    "request_cost_source": "Median of five timed GETs after two warmups per worker; median across workers within site; measured before formal sampling on identical tasks at 0/50ms",
+    "request_cost_scope": "Includes tunnel/CONNECT and synchronous metadata/control dependencies. No formal workflow completion times used to fit request costs. All non-propagation cost charged before request reaches relay; approximation.",
+    "control_dependencies": {
+      "egress": "node2",
+      "substrate_api": "node5",
+      "substrate_metadata_postgres": "node1",
+      "source": "CONNECT validateActor->GetActor->PostgreSQL; proxy/control-path bytes excluded from relay-envelope byte estimate and included in physical NIC counters"
+    },
+    "proof_sha256": {
+      "pod-path-verified.json": "f772ac263704109fd85d4cb2206f3f6c608c9781406c0a77193a8ee2bd85b30a",
+      "path-infrastructure.json": "6bdd7d7b2956c287556e1853c642d6419ce8d1187aa1180e0935681df419715f",
+      "application-calibration-before.json": "04e91d867d69a461d8b708ecc72c9986edd9342c436d157f3650be6f74ef8c19",
+      "network-calibration/application.json": "31e412cdccbef78701eb37eacfacce6455da7a5c575b683e14bdfd42d26c889c",
+      "network-calibration/calibration.json": "d8b7485a46654e9ab0e762fc2395b711dec64bc0cffc623fb5faf57158bc4fbe",
+      "link-speeds.json": "2c656dc01f9df2d0eb14734ef5a4a60f06616a85a26811026af9f6e575d3ac1c"
+    },
+    "node0_scope": "Node0 is not shaped or eligible for actors. Site A label is a bookkeeping label; only five worker pairs are shaped."
+  },
+  "compute_ms": {
+    "coordinator": 0.005,
+    "validator": 28.844,
+    "report": 0.29200000000000004,
+    "sql_region": 7.365,
+    "analysis_region": 2.06,
+    "sql_product": 10.258,
+    "analysis_product": 3.316,
+    "sql_day": 11.505,
+    "analysis_day": 3.43
+  },
+  "graph": [
+    {
+      "source": "coordinator",
+      "destination": "sql_region",
+      "messages": 1,
+      "envelope_bytes": 400
+    },
+    {
+      "source": "coordinator",
+      "destination": "sql_product",
+      "messages": 1,
+      "envelope_bytes": 403
+    },
+    {
+      "source": "coordinator",
+      "destination": "sql_day",
+      "messages": 1,
+      "envelope_bytes": 388
+    },
+    {
+      "source": "sql_region",
+      "destination": "analysis_region",
+      "messages": 1,
+      "envelope_bytes": 57619
+    },
+    {
+      "source": "sql_region",
+      "destination": "validator",
+      "messages": 1,
+      "envelope_bytes": 57622
+    },
+    {
+      "source": "analysis_region",
+      "destination": "report",
+      "messages": 1,
+      "envelope_bytes": 1458
+    },
+    {
+      "source": "sql_product",
+      "destination": "analysis_product",
+      "messages": 1,
+      "envelope_bytes": 97522
+    },
+    {
+      "source": "sql_product",
+      "destination": "validator",
+      "messages": 1,
+      "envelope_bytes": 97525
+    },
+    {
+      "source": "analysis_product",
+      "destination": "report",
+      "messages": 1,
+      "envelope_bytes": 1469
+    },
+    {
+      "source": "sql_day",
+      "destination": "analysis_day",
+      "messages": 1,
+      "envelope_bytes": 105502
+    },
+    {
+      "source": "sql_day",
+      "destination": "validator",
+      "messages": 1,
+      "envelope_bytes": 105505
+    },
+    {
+      "source": "analysis_day",
+      "destination": "report",
+      "messages": 1,
+      "envelope_bytes": 1490
+    },
+    {
+      "source": "report",
+      "destination": "validator",
+      "messages": 1,
+      "envelope_bytes": 7800
+    },
+    {
+      "source": "validator",
+      "destination": "coordinator",
+      "messages": 1,
+      "envelope_bytes": 9109
+    }
+  ],
+  "source_run_id": "coloc-3a54221c2d36",
+  "strategies": {
+    "staged": {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "sql_product": "node2",
+        "sql_day": "node3",
+        "validator": "node3",
+        "analysis_region": "node4",
+        "analysis_product": "node4",
+        "analysis_day": "node5",
+        "report": "node5"
+      },
+      "0ms": {
+        "cross_actor_envelope_bytes": 436817,
+        "cross_actor_messages": 12,
+        "cross_site_actor_bytes": 268443,
+        "cross_site_actor_messages": 4,
+        "estimated_private_application_bytes": 1864157,
+        "estimated_cross_site_application_bytes": 277277,
+        "cross_site_payload_hops": 10,
+        "predicted_workflow_ms": 431.27212959996154,
+        "predicted_all_roles_ms": 431.27212959996154
+      },
+      "50ms": {
+        "cross_actor_envelope_bytes": 436817,
+        "cross_actor_messages": 12,
+        "cross_site_actor_bytes": 268443,
+        "cross_site_actor_messages": 4,
+        "estimated_private_application_bytes": 1864157,
+        "estimated_cross_site_application_bytes": 277277,
+        "cross_site_payload_hops": 10,
+        "predicted_workflow_ms": 1804.8329214000103,
+        "predicted_all_roles_ms": 1804.8329214000103
+      }
+    },
+    "balanced_random": {
+      "placement": {
+        "analysis_day": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "sql_region": "node3",
+        "coordinator": "node3",
+        "sql_product": "node4",
+        "analysis_region": "node4",
+        "report": "node5",
+        "validator": "node5"
+      },
+      "0ms": {
+        "cross_actor_envelope_bytes": 535612,
+        "cross_actor_messages": 12,
+        "cross_site_actor_bytes": 330739,
+        "cross_site_actor_messages": 8,
+        "estimated_private_application_bytes": 1864862,
+        "estimated_cross_site_application_bytes": 544305,
+        "cross_site_payload_hops": 14,
+        "predicted_workflow_ms": 431.1874175999615,
+        "predicted_all_roles_ms": 431.1874175999615
+      },
+      "50ms": {
+        "cross_actor_envelope_bytes": 535612,
+        "cross_actor_messages": 12,
+        "cross_site_actor_bytes": 330739,
+        "cross_site_actor_messages": 8,
+        "estimated_private_application_bytes": 1864862,
+        "estimated_cross_site_application_bytes": 544305,
+        "cross_site_payload_hops": 14,
+        "predicted_workflow_ms": 1955.6643451000086,
+        "predicted_all_roles_ms": 1980.6550207000087
+      }
+    },
+    "actor_cut": {
+      "placement": {
+        "report": "node1",
+        "coordinator": "node2",
+        "validator": "node2",
+        "sql_region": "node3",
+        "analysis_region": "node3",
+        "sql_product": "node4",
+        "analysis_product": "node4",
+        "sql_day": "node5",
+        "analysis_day": "node5"
+      },
+      "0ms": {
+        "cross_actor_envelope_bytes": 274060,
+        "cross_actor_messages": 10,
+        "cross_site_actor_bytes": 206780,
+        "cross_site_actor_messages": 6,
+        "estimated_private_application_bytes": 1887387,
+        "estimated_cross_site_application_bytes": 612828,
+        "cross_site_payload_hops": 10,
+        "predicted_workflow_ms": 431.25036239996166,
+        "predicted_all_roles_ms": 431.25036239996166
+      },
+      "50ms": {
+        "cross_actor_envelope_bytes": 274060,
+        "cross_actor_messages": 10,
+        "cross_site_actor_bytes": 206780,
+        "cross_site_actor_messages": 6,
+        "estimated_private_application_bytes": 1887387,
+        "estimated_cross_site_application_bytes": 612828,
+        "cross_site_payload_hops": 10,
+        "predicted_workflow_ms": 1508.9473924000138,
+        "predicted_all_roles_ms": 1508.9473924000138
+      }
+    },
+    "network_aware": {
+      "placement": {
+        "coordinator": "node1",
+        "report": "node2",
+        "validator": "node2",
+        "sql_day": "node3",
+        "analysis_day": "node3",
+        "sql_region": "node4",
+        "analysis_region": "node4",
+        "sql_product": "node5",
+        "analysis_product": "node5"
+      },
+      "0ms": {
+        "cross_actor_envelope_bytes": 275369,
+        "cross_actor_messages": 10,
+        "cross_site_actor_bytes": 158877,
+        "cross_site_actor_messages": 6,
+        "estimated_private_application_bytes": 1885470,
+        "estimated_cross_site_application_bytes": 469159,
+        "cross_site_payload_hops": 10,
+        "predicted_workflow_ms": 430.4456913999543,
+        "predicted_all_roles_ms": 430.4456913999543
+      },
+      "50ms": {
+        "cross_actor_envelope_bytes": 275369,
+        "cross_actor_messages": 10,
+        "cross_site_actor_bytes": 158877,
+        "cross_site_actor_messages": 6,
+        "estimated_private_application_bytes": 1885470,
+        "estimated_cross_site_application_bytes": 469159,
+        "cross_site_payload_hops": 10,
+        "predicted_workflow_ms": 1503.2860188000143,
+        "predicted_all_roles_ms": 1503.2860188000143
+      }
+    }
+  },
+  "transport_aware_offline": {
+    "placement": {
+      "coordinator": "node1",
+      "sql_day": "node2",
+      "validator": "node2",
+      "sql_region": "node3",
+      "analysis_region": "node3",
+      "sql_product": "node4",
+      "analysis_product": "node4",
+      "analysis_day": "node5",
+      "report": "node5"
+    },
+    "0ms": {
+      "cross_actor_envelope_bytes": 281676,
+      "cross_actor_messages": 10,
+      "cross_site_actor_bytes": 212688,
+      "cross_site_actor_messages": 5,
+      "estimated_private_application_bytes": 1686292,
+      "estimated_cross_site_application_bytes": 413650,
+      "cross_site_payload_hops": 11,
+      "predicted_workflow_ms": 431.1738903999616,
+      "predicted_all_roles_ms": 431.1738903999616
+    },
+    "50ms": {
+      "cross_actor_envelope_bytes": 281676,
+      "cross_actor_messages": 10,
+      "cross_site_actor_bytes": 212688,
+      "cross_site_actor_messages": 5,
+      "estimated_private_application_bytes": 1686292,
+      "estimated_cross_site_application_bytes": 413650,
+      "cross_site_payload_hops": 11,
+      "predicted_workflow_ms": 1809.1408334000105,
+      "predicted_all_roles_ms": 1809.1408334000105
+    }
+  },
+  "network_layout_policy": "Optimize for 50ms once, hold the same four layouts fixed at both RTT conditions",
+  "physical_execution_verified": false,
+  "scope": "Predictive discrete-event model, no TCP/link contention; requires empirical calibration",
+  "source_git": "cf388de55842b97e6c2c1e620b7c8f94254f75ed"
+}

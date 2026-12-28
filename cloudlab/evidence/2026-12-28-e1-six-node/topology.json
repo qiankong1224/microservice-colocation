@@ -1,0 +1,47 @@
+{
+  "sites": {
+    "node0": "A",
+    "node1": "A",
+    "node2": "A",
+    "node3": "A",
+    "node4": "B",
+    "node5": "B"
+  },
+  "request_path": [
+    "$actor",
+    "node2",
+    "node1"
+  ],
+  "path_verified": true,
+  "same_site_rtt_ms": 0.162,
+  "base_cross_site_rtt_ms": 0.1725,
+  "bandwidth_mbps": 10000,
+  "bandwidth_source": "All five sysfs private link speeds are 10000Mbps; nominal serialization lower bound, not a throughput benchmark",
+  "request_roundtrip_ms_by_site": {
+    "0": {
+      "A": 55.14166299999346,
+      "B": 55.54440249999715
+    },
+    "50": {
+      "A": 166.13201900000263,
+      "B": 316.9170275000006
+    }
+  },
+  "request_cost_source": "Median of five timed GETs after two warmups per worker; median across workers within site; measured before formal sampling on identical tasks at 0/50ms",
+  "request_cost_scope": "Includes tunnel/CONNECT and synchronous metadata/control dependencies. No formal workflow completion times used to fit request costs. All non-propagation cost charged before request reaches relay; approximation.",
+  "control_dependencies": {
+    "egress": "node2",
+    "substrate_api": "node5",
+    "substrate_metadata_postgres": "node1",
+    "source": "CONNECT validateActor->GetActor->PostgreSQL; proxy/control-path bytes excluded from relay-envelope byte estimate and included in physical NIC counters"
+  },
+  "proof_sha256": {
+    "pod-path-verified.json": "f772ac263704109fd85d4cb2206f3f6c608c9781406c0a77193a8ee2bd85b30a",
+    "path-infrastructure.json": "6bdd7d7b2956c287556e1853c642d6419ce8d1187aa1180e0935681df419715f",
+    "application-calibration-before.json": "04e91d867d69a461d8b708ecc72c9986edd9342c436d157f3650be6f74ef8c19",
+    "network-calibration/application.json": "31e412cdccbef78701eb37eacfacce6455da7a5c575b683e14bdfd42d26c889c",
+    "network-calibration/calibration.json": "d8b7485a46654e9ab0e762fc2395b711dec64bc0cffc623fb5faf57158bc4fbe",
+    "link-speeds.json": "2c656dc01f9df2d0eb14734ef5a4a60f06616a85a26811026af9f6e575d3ac1c"
+  },
+  "node0_scope": "Node0 is not shaped or eligible for actors. Site A label is a bookkeeping label; only five worker pairs are shaped."
+}

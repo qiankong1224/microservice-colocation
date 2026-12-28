@@ -1,0 +1,128 @@
+{
+  "seed": 332419,
+  "runs": [
+    {
+      "block": 1,
+      "strategy": "staged",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 1,
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 1,
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 1,
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 1,
+      "strategy": "staged",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 1,
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 1,
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 1,
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 2,
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 2,
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 2,
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 2,
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 2,
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 2,
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 2,
+      "strategy": "staged",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 2,
+      "strategy": "staged",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 3,
+      "strategy": "staged",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 3,
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 3,
+      "strategy": "staged",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 3,
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 3,
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 3,
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0
+    },
+    {
+      "block": 3,
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50
+    },
+    {
+      "block": 3,
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50
+    }
+  ],
+  "model_api_budget": 0,
+  "minimum_cleanup_margin_seconds": 1800,
+  "primary_analysis": "Complete blocks of eight only; no pooling historical experiments; pilot n=3 per cell"
+}

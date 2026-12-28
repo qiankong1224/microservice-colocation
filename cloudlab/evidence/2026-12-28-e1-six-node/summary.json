@@ -1,0 +1,996 @@
+{
+  "complete_blocks": [
+    1,
+    2,
+    3
+  ],
+  "verified_formal_runs": 24,
+  "primary_runs": 24,
+  "questions_passed": 72,
+  "api_calls": 0,
+  "cells": [
+    {
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0,
+      "runs": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 445.21500000000003,
+          "min": 411.933,
+          "max": 480.595,
+          "paired_delta_vs_staged": [
+            -22.253999999999962,
+            -92.87900000000002,
+            -20.68399999999997
+          ],
+          "mean_delta_vs_staged": -45.272333333333314
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3215381.3333333335,
+          "min": 2966028,
+          "max": 3656800,
+          "paired_delta_vs_staged": [
+            25702,
+            -5009,
+            416926
+          ],
+          "mean_delta_vs_staged": 145873
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3204413.3333333335,
+          "min": 2953306,
+          "max": 3646420,
+          "paired_delta_vs_staged": [
+            9162,
+            -9677,
+            420895
+          ],
+          "mean_delta_vs_staged": 140126.66666666666
+        },
+        "startup_ms": {
+          "mean": 35171.85716066706,
+          "min": 32134.480352000537,
+          "max": 40847.791304000566,
+          "paired_delta_vs_staged": [
+            -9568.761301999984,
+            436.41511100031494,
+            -679.8584909993224
+          ],
+          "mean_delta_vs_staged": -3270.734893999664
+        },
+        "cleanup_ms": {
+          "mean": 9552.197562666757,
+          "min": 8509.486343999924,
+          "max": 10654.817517000083,
+          "paired_delta_vs_staged": [
+            -9.538491000057547,
+            -2059.4917529997474,
+            -1020.0282669993612
+          ],
+          "mean_delta_vs_staged": -1029.6861703330553
+        },
+        "lifecycle_ms": {
+          "mean": 95878.99165366676,
+          "min": 91207.61215699985,
+          "max": 102425.83646300045,
+          "paired_delta_vs_staged": [
+            -5969.869388000021,
+            -1795.336406999937,
+            295.61580100016727
+          ],
+          "mean_delta_vs_staged": -2489.8633313332634
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 274061,
+          "min": 274057,
+          "max": 274064,
+          "paired_delta_vs_staged": [
+            -162756,
+            -162753,
+            -162754
+          ],
+          "mean_delta_vs_staged": -162754.33333333334
+        },
+        "cross_site_actor_bytes": {
+          "mean": 206780,
+          "min": 206779,
+          "max": 206781,
+          "paired_delta_vs_staged": [
+            -61662,
+            -61662,
+            -61662
+          ],
+          "mean_delta_vs_staged": -61662
+        },
+        "estimated_private_application_bytes": {
+          "mean": 1887389.3333333333,
+          "min": 1887367,
+          "max": 1887405,
+          "paired_delta_vs_staged": [
+            23224,
+            23241,
+            23240
+          ],
+          "mean_delta_vs_staged": 23235
+        },
+        "estimated_cross_site_application_bytes": {
+          "mean": 612827.3333333334,
+          "min": 612825,
+          "max": 612829,
+          "paired_delta_vs_staged": [
+            335550,
+            335550,
+            335548
+          ],
+          "mean_delta_vs_staged": 335549.3333333333
+        }
+      }
+    },
+    {
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50,
+      "runs": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 3171.286,
+          "min": 3050.557,
+          "max": 3317.086,
+          "paired_delta_vs_staged": [
+            160.3439999999996,
+            454.5150000000003,
+            237.57599999999957
+          ],
+          "mean_delta_vs_staged": 284.1449999999998
+        },
+        "private_nic_tx_bytes": {
+          "mean": 4248437.333333333,
+          "min": 3786665,
+          "max": 4862451,
+          "paired_delta_vs_staged": [
+            290663,
+            21158,
+            921675
+          ],
+          "mean_delta_vs_staged": 411165.3333333333
+        },
+        "private_nic_rx_bytes": {
+          "mean": 4251070.333333333,
+          "min": 3808785,
+          "max": 4856488,
+          "paired_delta_vs_staged": [
+            296778,
+            17740,
+            915084
+          ],
+          "mean_delta_vs_staged": 409867.3333333333
+        },
+        "startup_ms": {
+          "mean": 35442.41735033362,
+          "min": 32273.782630000824,
+          "max": 41590.34330200029,
+          "paired_delta_vs_staged": [
+            -452.283095999519,
+            318.01489000099536,
+            -16145.153473000391
+          ],
+          "mean_delta_vs_staged": -5426.473892999638
+        },
+        "cleanup_ms": {
+          "mean": 54039.79180766661,
+          "min": 51562.49791600021,
+          "max": 58644.074107999586,
+          "paired_delta_vs_staged": [
+            -2682.8963839998323,
+            1625.2510699996492,
+            -1020.9236629998486
+          ],
+          "mean_delta_vs_staged": -692.8563256666772
+        },
+        "lifecycle_ms": {
+          "mean": 148228.08448333337,
+          "min": 144656.93708399977,
+          "max": 152373.69229900013,
+          "paired_delta_vs_staged": [
+            -230.4187359995849,
+            3706.0233250003657,
+            -16887.125375999865
+          ],
+          "mean_delta_vs_staged": -4470.5069289996945
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 274060.6666666667,
+          "min": 274057,
+          "max": 274064,
+          "paired_delta_vs_staged": [
+            -162751,
+            -162758,
+            -162762
+          ],
+          "mean_delta_vs_staged": -162757
+        },
+        "cross_site_actor_bytes": {
+          "mean": 206779.66666666666,
+          "min": 206779,
+          "max": 206781,
+          "paired_delta_vs_staged": [
+            -61660,
+            -61665,
+            -61665
+          ],
+          "mean_delta_vs_staged": -61663.333333333336
+        },
+        "estimated_private_application_bytes": {
+          "mean": 1887388,
+          "min": 1887370,
+          "max": 1887405,
+          "paired_delta_vs_staged": [
+            23260,
+            23220,
+            23201
+          ],
+          "mean_delta_vs_staged": 23227
+        },
+        "estimated_cross_site_application_bytes": {
+          "mean": 612826.3333333334,
+          "min": 612825,
+          "max": 612829,
+          "paired_delta_vs_staged": [
+            335552,
+            335545,
+            335543
+          ],
+          "mean_delta_vs_staged": 335546.6666666667
+        }
+      }
+    },
+    {
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0,
+      "runs": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 490.684,
+          "min": 444.885,
+          "max": 521.725,
+          "paired_delta_vs_staged": [
+            2.5930000000000177,
+            16.91300000000001,
+            -18.915999999999997
+          ],
+          "mean_delta_vs_staged": 0.1966666666666773
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3349018,
+          "min": 3201160,
+          "max": 3516826,
+          "paired_delta_vs_staged": [
+            519212,
+            358031,
+            -38714
+          ],
+          "mean_delta_vs_staged": 279509.6666666667
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3344849.6666666665,
+          "min": 3190747,
+          "max": 3529389,
+          "paired_delta_vs_staged": [
+            525037,
+            351430,
+            -34778
+          ],
+          "mean_delta_vs_staged": 280563
+        },
+        "startup_ms": {
+          "mean": 41596.18181200009,
+          "min": 32362.20030699951,
+          "max": 50401.18486300071,
+          "paired_delta_vs_staged": [
+            8697.943209000186,
+            9928.275551000297,
+            -9165.449488000377
+          ],
+          "mean_delta_vs_staged": 3153.589757333369
+        },
+        "cleanup_ms": {
+          "mean": 10694.452702000186,
+          "min": 10634.12075999986,
+          "max": 10781.51072000037,
+          "paired_delta_vs_staged": [
+            117.15471200022876,
+            98.74852900065889,
+            121.80366600023262
+          ],
+          "mean_delta_vs_staged": 112.56896900037343
+        },
+        "lifecycle_ms": {
+          "mean": 102014.85176433349,
+          "min": 92480.09728599936,
+          "max": 111534.59014000054,
+          "paired_delta_vs_staged": [
+            11561.194411000528,
+            9026.919303000788,
+            -9650.12337600092
+          ],
+          "mean_delta_vs_staged": 3645.9967793334654
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 535611.3333333334,
+          "min": 535608,
+          "max": 535615,
+          "paired_delta_vs_staged": [
+            98802,
+            98793,
+            98793
+          ],
+          "mean_delta_vs_staged": 98796
+        },
+        "cross_site_actor_bytes": {
+          "mean": 330738,
+          "min": 330735,
+          "max": 330741,
+          "paired_delta_vs_staged": [
+            62300,
+            62293,
+            62295
+          ],
+          "mean_delta_vs_staged": 62296
+        },
+        "estimated_private_application_bytes": {
+          "mean": 1864859,
+          "min": 1864845,
+          "max": 1864878,
+          "paired_delta_vs_staged": [
+            735,
+            690,
+            689
+          ],
+          "mean_delta_vs_staged": 704.6666666666666
+        },
+        "estimated_cross_site_application_bytes": {
+          "mean": 544304.6666666666,
+          "min": 544301,
+          "max": 544311,
+          "paired_delta_vs_staged": [
+            267036,
+            267023,
+            267021
+          ],
+          "mean_delta_vs_staged": 267026.6666666667
+        }
+      }
+    },
+    {
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50,
+      "runs": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 3365.483,
+          "min": 2997.161,
+          "max": 3583.956,
+          "paired_delta_vs_staged": [
+            106.94799999999987,
+            892.2560000000003,
+            435.82199999999966
+          ],
+          "mean_delta_vs_staged": 478.3419999999999
+        },
+        "private_nic_tx_bytes": {
+          "mean": 4134327.6666666665,
+          "min": 3502640,
+          "max": 4759163,
+          "paired_delta_vs_staged": [
+            6638,
+            66142,
+            818387
+          ],
+          "mean_delta_vs_staged": 297055.6666666667
+        },
+        "private_nic_rx_bytes": {
+          "mean": 4130181.3333333335,
+          "min": 3499022,
+          "max": 4753606,
+          "paired_delta_vs_staged": [
+            -12985,
+            67718,
+            812202
+          ],
+          "mean_delta_vs_staged": 288978.3333333333
+        },
+        "startup_ms": {
+          "mean": 42985.56731999997,
+          "min": 42086.72143700005,
+          "max": 44122.20026799969,
+          "paired_delta_vs_staged": [
+            44.09503900023992,
+            10792.012515000351,
+            -4486.079324000457
+          ],
+          "mean_delta_vs_staged": 2116.6760766667117
+        },
+        "cleanup_ms": {
+          "mean": 53986.573532333445,
+          "min": 50285.280029000205,
+          "max": 56012.130336000155,
+          "paired_delta_vs_staged": [
+            1066.610449000109,
+            -1006.692701999782,
+            -2298.1415499998548
+          ],
+          "mean_delta_vs_staged": -746.0746009998426
+        },
+        "lifecycle_ms": {
+          "mean": 155381.56332299998,
+          "min": 153199.86134699956,
+          "max": 158685.2393500003,
+          "paired_delta_vs_staged": [
+            1655.4782370003522,
+            14737.638608000445,
+            -8344.201113000076
+          ],
+          "mean_delta_vs_staged": 2682.971910666907
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 535613.3333333334,
+          "min": 535612,
+          "max": 535616,
+          "paired_delta_vs_staged": [
+            98801,
+            98793,
+            98793
+          ],
+          "mean_delta_vs_staged": 98795.66666666667
+        },
+        "cross_site_actor_bytes": {
+          "mean": 330740,
+          "min": 330739,
+          "max": 330742,
+          "paired_delta_vs_staged": [
+            62301,
+            62295,
+            62295
+          ],
+          "mean_delta_vs_staged": 62297
+        },
+        "estimated_private_application_bytes": {
+          "mean": 1864873.3333333333,
+          "min": 1864866,
+          "max": 1864886,
+          "paired_delta_vs_staged": [
+            741,
+            699,
+            697
+          ],
+          "mean_delta_vs_staged": 712.3333333333334
+        },
+        "estimated_cross_site_application_bytes": {
+          "mean": 544309.3333333334,
+          "min": 544307,
+          "max": 544314,
+          "paired_delta_vs_staged": [
+            267037,
+            267027,
+            267025
+          ],
+          "mean_delta_vs_staged": 267029.6666666667
+        }
+      }
+    },
+    {
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0,
+      "runs": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 455.80833333333334,
+          "min": 439.191,
+          "max": 472.762,
+          "paired_delta_vs_staged": [
+            -30.08699999999999,
+            -65.62100000000004,
+            -8.329000000000008
+          ],
+          "mean_delta_vs_staged": -34.67900000000001
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3336589.3333333335,
+          "min": 3030303,
+          "max": 3561861,
+          "paired_delta_vs_staged": [
+            564247,
+            446567,
+            -209571
+          ],
+          "mean_delta_vs_staged": 267081
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3330366.6666666665,
+          "min": 3018186,
+          "max": 3552171,
+          "paired_delta_vs_staged": [
+            547819,
+            457760,
+            -207339
+          ],
+          "mean_delta_vs_staged": 266080
+        },
+        "startup_ms": {
+          "mean": 35725.850331000096,
+          "min": 32476.251642000534,
+          "max": 41802.87511899951,
+          "paired_delta_vs_staged": [
+            -9226.990011999987,
+            801.5395170004922,
+            275.22532399962074
+          ],
+          "mean_delta_vs_staged": -2716.7417236666247
+        },
+        "cleanup_ms": {
+          "mean": 10186.115360666614,
+          "min": 9537.081085999489,
+          "max": 10539.10741999971,
+          "paired_delta_vs_staged": [
+            -182.19843199949537,
+            -29.870676999962598,
+            -975.2360080001381
+          ],
+          "mean_delta_vs_staged": -395.76837233319867
+        },
+        "lifecycle_ms": {
+          "mean": 94807.52721166663,
+          "min": 90616.81382299957,
+          "max": 102082.01639900016,
+          "paired_delta_vs_staged": [
+            -8249.644315999845,
+            -2386.13474100022,
+            -48.20426300012332
+          ],
+          "mean_delta_vs_staged": -3561.327773333396
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 275369,
+          "min": 275368,
+          "max": 275370,
+          "paired_delta_vs_staged": [
+            -161445,
+            -161445,
+            -161449
+          ],
+          "mean_delta_vs_staged": -161446.33333333334
+        },
+        "cross_site_actor_bytes": {
+          "mean": 158876,
+          "min": 158876,
+          "max": 158876,
+          "paired_delta_vs_staged": [
+            -109565,
+            -109566,
+            -109567
+          ],
+          "mean_delta_vs_staged": -109566
+        },
+        "estimated_private_application_bytes": {
+          "mean": 1885466,
+          "min": 1885461,
+          "max": 1885471,
+          "paired_delta_vs_staged": [
+            21318,
+            21316,
+            21301
+          ],
+          "mean_delta_vs_staged": 21311.666666666668
+        },
+        "estimated_cross_site_application_bytes": {
+          "mean": 469156,
+          "min": 469156,
+          "max": 469156,
+          "paired_delta_vs_staged": [
+            191881,
+            191878,
+            191875
+          ],
+          "mean_delta_vs_staged": 191878
+        }
+      }
+    },
+    {
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50,
+      "runs": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 3085.7283333333335,
+          "min": 2840.805,
+          "max": 3307.658,
+          "paired_delta_vs_staged": [
+            417.4449999999997,
+            149.10500000000002,
+            29.21199999999999
+          ],
+          "mean_delta_vs_staged": 198.58733333333325
+        },
+        "private_nic_tx_bytes": {
+          "mean": 4234299.333333333,
+          "min": 3808626,
+          "max": 4723337,
+          "paired_delta_vs_staged": [
+            312624,
+            95897,
+            782561
+          ],
+          "mean_delta_vs_staged": 397027.3333333333
+        },
+        "private_nic_rx_bytes": {
+          "mean": 4257041.333333333,
+          "min": 3804666,
+          "max": 4800309,
+          "paired_delta_vs_staged": [
+            292659,
+            95951,
+            858905
+          ],
+          "mean_delta_vs_staged": 415838.3333333333
+        },
+        "startup_ms": {
+          "mean": 41644.41066700025,
+          "min": 32893.846723000024,
+          "max": 50792.361300000266,
+          "paired_delta_vs_staged": [
+            8749.734902000455,
+            938.0789830001959,
+            -7361.255613999674
+          ],
+          "mean_delta_vs_staged": 775.5194236669922
+        },
+        "cleanup_ms": {
+          "mean": 54716.87821233354,
+          "min": 53385.228406999886,
+          "max": 55566.454779000196,
+          "paired_delta_vs_staged": [
+            970.7549960003234,
+            -1819.8715869993976,
+            801.806827999826
+          ],
+          "mean_delta_vs_staged": -15.76992099974935
+        },
+        "lifecycle_ms": {
+          "mean": 153413.99314866672,
+          "min": 144190.42429599995,
+          "max": 163236.74945899984,
+          "paired_delta_vs_staged": [
+            10632.63842400012,
+            242.82355400008964,
+            -8729.256768999243
+          ],
+          "mean_delta_vs_staged": 715.4017363336558
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 275367.6666666667,
+          "min": 275361,
+          "max": 275371,
+          "paired_delta_vs_staged": [
+            -161454,
+            -161448,
+            -161448
+          ],
+          "mean_delta_vs_staged": -161450
+        },
+        "cross_site_actor_bytes": {
+          "mean": 158876.33333333334,
+          "min": 158874,
+          "max": 158878,
+          "paired_delta_vs_staged": [
+            -109567,
+            -109567,
+            -109566
+          ],
+          "mean_delta_vs_staged": -109566.66666666667
+        },
+        "estimated_private_application_bytes": {
+          "mean": 1885462,
+          "min": 1885430,
+          "max": 1885478,
+          "paired_delta_vs_staged": [
+            21285,
+            21309,
+            21309
+          ],
+          "mean_delta_vs_staged": 21301
+        },
+        "estimated_cross_site_application_bytes": {
+          "mean": 469157,
+          "min": 469152,
+          "max": 469160,
+          "paired_delta_vs_staged": [
+            191875,
+            191879,
+            191878
+          ],
+          "mean_delta_vs_staged": 191877.33333333334
+        }
+      }
+    },
+    {
+      "strategy": "staged",
+      "extra_rtt_ms": 0,
+      "runs": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 490.4873333333333,
+          "min": 463.801,
+          "max": 504.812,
+          "paired_delta_vs_staged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_delta_vs_staged": 0.0
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3069508.3333333335,
+          "min": 2971037,
+          "max": 3239874,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3064286.6666666665,
+          "min": 2962983,
+          "max": 3225525,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        },
+        "startup_ms": {
+          "mean": 38442.592054666726,
+          "min": 32096.88471499976,
+          "max": 41703.24165400052,
+          "paired_delta_vs_staged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_delta_vs_staged": 0.0
+        },
+        "cleanup_ms": {
+          "mean": 10581.883732999813,
+          "min": 10512.317093999627,
+          "max": 10664.35600800014,
+          "paired_delta_vs_staged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_delta_vs_staged": 0.0
+        },
+        "lifecycle_ms": {
+          "mean": 98368.85498500003,
+          "min": 93002.94856399979,
+          "max": 102130.22066200028,
+          "paired_delta_vs_staged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_delta_vs_staged": 0.0
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 436815.3333333333,
+          "min": 436813,
+          "max": 436818,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        },
+        "cross_site_actor_bytes": {
+          "mean": 268442,
+          "min": 268441,
+          "max": 268443,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        },
+        "estimated_private_application_bytes": {
+          "mean": 1864154.3333333333,
+          "min": 1864143,
+          "max": 1864165,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        },
+        "estimated_cross_site_application_bytes": {
+          "mean": 277278,
+          "min": 277275,
+          "max": 277281,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        }
+      }
+    },
+    {
+      "strategy": "staged",
+      "extra_rtt_ms": 50,
+      "runs": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 2887.141,
+          "min": 2691.7,
+          "max": 3079.51,
+          "paired_delta_vs_staged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_delta_vs_staged": 0.0
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3837272,
+          "min": 3496002,
+          "max": 4075038,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3841203,
+          "min": 3512007,
+          "max": 4070198,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        },
+        "startup_ms": {
+          "mean": 40868.89124333326,
+          "min": 31955.76773999983,
+          "max": 48608.279592000144,
+          "paired_delta_vs_staged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_delta_vs_staged": 0.0
+        },
+        "cleanup_ms": {
+          "mean": 54732.64813333329,
+          "min": 52583.42157900006,
+          "max": 57018.82303799994,
+          "paired_delta_vs_staged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_delta_vs_staged": 0.0
+        },
+        "lifecycle_ms": {
+          "mean": 152698.59141233307,
+          "min": 143947.60074199986,
+          "max": 161544.06245999964,
+          "paired_delta_vs_staged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_delta_vs_staged": 0.0
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 436817.6666666667,
+          "min": 436815,
+          "max": 436819,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        },
+        "cross_site_actor_bytes": {
+          "mean": 268443,
+          "min": 268441,
+          "max": 268444,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        },
+        "estimated_private_application_bytes": {
+          "mean": 1864161,
+          "min": 1864145,
+          "max": 1864169,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        },
+        "estimated_cross_site_application_bytes": {
+          "mean": 277279.6666666667,
+          "min": 277277,
+          "max": 277282,
+          "paired_delta_vs_staged": [
+            0,
+            0,
+            0
+          ],
+          "mean_delta_vs_staged": 0
+        }
+      }
+    }
+  ],
+  "same_layout_rtt_effect": [
+    {
+      "strategy": "staged",
+      "paired_50_minus_0_ms": [
+        2387.364,
+        2186.888,
+        2615.7090000000003
+      ],
+      "mean_ms": 2396.6536666666666
+    },
+    {
+      "strategy": "balanced_random",
+      "paired_50_minus_0_ms": [
+        2491.719,
+        3062.231,
+        3070.447
+      ],
+      "mean_ms": 2874.799
+    },
+    {
+      "strategy": "actor_cut",
+      "paired_50_minus_0_ms": [
+        2569.9619999999995,
+        2734.282,
+        2873.9689999999996
+      ],
+      "mean_ms": 2726.071
+    },
+    {
+      "strategy": "network_aware",
+      "paired_50_minus_0_ms": [
+        2834.8959999999997,
+        2401.614,
+        2653.25
+      ],
+      "mean_ms": 2629.92
+    }
+  ],
+  "journal_sha256": "d897782ec1aac001f11eca3a7dbfcd29e0e815dafba00a4e9234e6a97ef3b30e",
+  "events": {
+    "run_started": 24,
+    "run_completed": 24,
+    "batch_finished": 1
+  },
+  "scope": "Six-node E1 descriptive pilot; n<=3 per cell; physical TX includes control/background; no significance or general speedup claim",
+  "clock_warning": "Report-ready cross-host offsets are intermediate milestones; receive wait is not link latency",
+  "excluded_partial_runs": []
+}
