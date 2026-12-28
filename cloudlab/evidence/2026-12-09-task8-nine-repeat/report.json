@@ -1,0 +1,699 @@
+{
+  "journal_sha256": "b7c8ee4a1b1c19fdf5e2a8d335971db7583e5863ee9d1e406bb92fa4c2dec283",
+  "events": {
+    "cancellation_passed": 1,
+    "smoke_started": 4,
+    "smoke_completed": 4,
+    "formal_started": 40,
+    "formal_completed": 40,
+    "block_completed": 10,
+    "budget_stop": 1,
+    "campaign_finished": 1
+  },
+  "terminal_event": "campaign_finished",
+  "complete_blocks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "primary_runs": 40,
+  "completed_formal_runs": 40,
+  "completed_smoke_runs": 4,
+  "model_calls_in_completed_formal_runs": 0,
+  "final_state": {
+    "verified_at_utc": "2026-12-09T19:26:32.670741+00:00",
+    "task": "Task8 nine-agent extension",
+    "original_addresses_and_default_routes_unchanged": true,
+    "baseline_sha256": "f5b85cbbda33e0993c3ab008d9f2c6cbd1c46898143b74ce309cd78215e8b334",
+    "current_sha256": "f5b85cbbda33e0993c3ab008d9f2c6cbd1c46898143b74ce309cd78215e8b334",
+    "private_qdisc_roots": {
+      "node1": [
+        "mq"
+      ],
+      "node2": [
+        "mq"
+      ]
+    },
+    "private_interfaces": {
+      "node1": "enp94s0f1np1",
+      "node2": "enp94s0f1np1"
+    },
+    "final_state": {
+      "active_or_suspended_ax_tasks": 0,
+      "remaining_gateways": 0,
+      "worker_replicas": {
+        "ax-workers": 1,
+        "cloudlab-node2": 1
+      },
+      "experiment_lock_present": false,
+      "controller_credential_present": false,
+      "credential_directory_mode": "0o700",
+      "credential_directory_empty": true,
+      "native_pool_labels_absent": true,
+      "owned_helper_jobs_remaining": 0
+    }
+  },
+  "failures": [],
+  "strategies": {
+    "staged": {
+      "private_nic_tx_bytes": {
+        "mean": 1613189.7,
+        "median": 1549359.5,
+        "range": [
+          1363957,
+          2169215
+        ],
+        "paired_differences_vs_staged": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "difference_mean": 0,
+        "difference_sd": 0.0,
+        "exploratory_bootstrap_95ci": [
+          0,
+          0
+        ]
+      },
+      "private_nic_rx_bytes": {
+        "mean": 1627153,
+        "median": 1544783.0,
+        "range": [
+          1363956,
+          2208112
+        ],
+        "paired_differences_vs_staged": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "difference_mean": 0,
+        "difference_sd": 0.0,
+        "exploratory_bootstrap_95ci": [
+          0,
+          0
+        ]
+      },
+      "workflow_ms": {
+        "mean": 894.1368,
+        "median": 883.593,
+        "range": [
+          786.966,
+          960.225
+        ],
+        "paired_differences_vs_staged": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "difference_mean": 0.0,
+        "difference_sd": 0.0,
+        "exploratory_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "controller_wall_ms": {
+        "mean": 4704.6486,
+        "median": 4624.4795,
+        "range": [
+          4524.051,
+          5326.37
+        ],
+        "paired_differences_vs_staged": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "difference_mean": 0.0,
+        "difference_sd": 0.0,
+        "exploratory_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cross_actor_envelope_bytes": {
+        "mean": 268444.6,
+        "median": 268445.5,
+        "range": [
+          268442,
+          268447
+        ],
+        "paired_differences_vs_staged": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "difference_mean": 0,
+        "difference_sd": 0.0,
+        "exploratory_bootstrap_95ci": [
+          0,
+          0
+        ]
+      },
+      "estimated_private_application_bytes": {
+        "mean": 277283,
+        "median": 277284.5,
+        "range": [
+          277278,
+          277288
+        ],
+        "paired_differences_vs_staged": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "difference_mean": 0,
+        "difference_sd": 0.0,
+        "exploratory_bootstrap_95ci": [
+          0,
+          0
+        ]
+      }
+    },
+    "balanced_random": {
+      "private_nic_tx_bytes": {
+        "mean": 1917940.7,
+        "median": 1778559.0,
+        "range": [
+          1652774,
+          2587485
+        ],
+        "paired_differences_vs_staged": [
+          315344,
+          288817,
+          307289,
+          132297,
+          -24038,
+          283681,
+          277984,
+          370958,
+          676908,
+          418270
+        ],
+        "difference_mean": 304751,
+        "difference_sd": 181091.2336469598,
+        "exploratory_bootstrap_95ci": [
+          198909.8,
+          414996.1
+        ]
+      },
+      "private_nic_rx_bytes": {
+        "mean": 1922161,
+        "median": 1798063.5,
+        "range": [
+          1652167,
+          2581073
+        ],
+        "paired_differences_vs_staged": [
+          269255,
+          288211,
+          335120,
+          130246,
+          -22678,
+          281548,
+          277839,
+          333713,
+          683865,
+          372961
+        ],
+        "difference_mean": 295008,
+        "difference_sd": 179397.06421665757,
+        "exploratory_bootstrap_95ci": [
+          192458.5,
+          404716.1
+        ]
+      },
+      "workflow_ms": {
+        "mean": 904.678,
+        "median": 912.46,
+        "range": [
+          830.131,
+          961.729
+        ],
+        "paired_differences_vs_staged": [
+          -12.902000000000044,
+          -54.75999999999999,
+          77.87600000000009,
+          -9.368999999999915,
+          -23.350000000000023,
+          -84.27200000000005,
+          -25.774,
+          99.80200000000002,
+          61.80899999999997,
+          76.35199999999998
+        ],
+        "difference_mean": 10.541200000000003,
+        "difference_sd": 63.357987232690554,
+        "exploratory_bootstrap_95ci": [
+          -25.94470000000001,
+          48.26280000000001
+        ]
+      },
+      "controller_wall_ms": {
+        "mean": 4669.5142,
+        "median": 4674.4395,
+        "range": [
+          4474.329,
+          4825.138
+        ],
+        "paired_differences_vs_staged": [
+          200.57899999999972,
+          -100.27300000000014,
+          -551.5199999999995,
+          -100.44400000000041,
+          200.3050000000003,
+          -350.64599999999973,
+          50.61400000000049,
+          99.70600000000013,
+          100.5649999999996,
+          99.76999999999953
+        ],
+        "difference_mean": -35.13440000000001,
+        "difference_sd": 246.723147265738,
+        "exploratory_bootstrap_95ci": [
+          -190.57549999999992,
+          95.17699999999986
+        ]
+      },
+      "cross_actor_envelope_bytes": {
+        "mean": 530406.1,
+        "median": 530406.0,
+        "range": [
+          530403,
+          530409
+        ],
+        "paired_differences_vs_staged": [
+          261961,
+          261960,
+          261959,
+          261957,
+          261962,
+          261959,
+          261966,
+          261967,
+          261962,
+          261962
+        ],
+        "difference_mean": 261961.5,
+        "difference_sd": 3.100179206289712,
+        "exploratory_bootstrap_95ci": [
+          261959.7,
+          261963.4
+        ]
+      },
+      "estimated_private_application_bytes": {
+        "mean": 532788.1,
+        "median": 532788.0,
+        "range": [
+          532785,
+          532791
+        ],
+        "paired_differences_vs_staged": [
+          255503,
+          255506,
+          255499,
+          255499,
+          255508,
+          255501,
+          255512,
+          255513,
+          255506,
+          255504
+        ],
+        "difference_mean": 255505.1,
+        "difference_sd": 4.909175083453431,
+        "exploratory_bootstrap_95ci": [
+          255502.2,
+          255508.1
+        ]
+      }
+    },
+    "actor_cut": {
+      "private_nic_tx_bytes": {
+        "mean": 1414297.9,
+        "median": 1391359.0,
+        "range": [
+          1189841,
+          1615692
+        ],
+        "paired_differences_vs_staged": [
+          -44525,
+          -126110,
+          -223666,
+          -298939,
+          -309517,
+          142453,
+          -55362,
+          -318294,
+          -151560,
+          -603398
+        ],
+        "difference_mean": -198891.8,
+        "difference_sd": 202546.8296774847,
+        "exploratory_bootstrap_95ci": [
+          -320753.2,
+          -86226.3
+        ]
+      },
+      "private_nic_rx_bytes": {
+        "mean": 1430738.8,
+        "median": 1420108.5,
+        "range": [
+          1179497,
+          1656666
+        ],
+        "paired_differences_vs_staged": [
+          -87314,
+          -83429,
+          -237599,
+          -255285,
+          -311142,
+          93545,
+          -10693,
+          -320406,
+          -106385,
+          -645434
+        ],
+        "difference_mean": -196414.2,
+        "difference_sd": 207273.2072254181,
+        "exploratory_bootstrap_95ci": [
+          -325904.9,
+          -85126
+        ]
+      },
+      "workflow_ms": {
+        "mean": 928.2742000000001,
+        "median": 915.8475000000001,
+        "range": [
+          866.094,
+          1006.265
+        ],
+        "paired_differences_vs_staged": [
+          -39.980999999999995,
+          14.608000000000061,
+          53.954000000000065,
+          50.93100000000004,
+          20.951999999999998,
+          27.86099999999999,
+          51.91300000000001,
+          4.16700000000003,
+          50.964000000000055,
+          106.005
+        ],
+        "difference_mean": 34.13740000000003,
+        "difference_sd": 38.62237192555055,
+        "exploratory_bootstrap_95ci": [
+          11.28470000000002,
+          56.604800000000026
+        ]
+      },
+      "controller_wall_ms": {
+        "mean": 4734.7057,
+        "median": 4749.709,
+        "range": [
+          4574.488,
+          4874.279
+        ],
+        "paired_differences_vs_staged": [
+          251.0630000000001,
+          0.11599999999998545,
+          -751.8819999999996,
+          50.25699999999961,
+          249.44600000000082,
+          -250.17500000000018,
+          251.39400000000023,
+          99.30299999999988,
+          250.92099999999937,
+          150.1279999999997
+        ],
+        "difference_mean": 30.05709999999999,
+        "difference_sd": 317.143726619143,
+        "exploratory_bootstrap_95ci": [
+          -185.24769999999998,
+          185.50970000000015
+        ]
+      },
+      "cross_actor_envelope_bytes": {
+        "mean": 78284.4,
+        "median": 78284.5,
+        "range": [
+          78276,
+          78292
+        ],
+        "paired_differences_vs_staged": [
+          -190162,
+          -190158,
+          -190161,
+          -190160,
+          -190151,
+          -190163,
+          -190152,
+          -190159,
+          -190169,
+          -190167
+        ],
+        "difference_mean": -190160.2,
+        "difference_sd": 5.711586664161039,
+        "exploratory_bootstrap_95ci": [
+          -190163.5,
+          -190156.7
+        ]
+      },
+      "estimated_private_application_bytes": {
+        "mean": 197243.2,
+        "median": 197242.5,
+        "range": [
+          197235,
+          197254
+        ],
+        "paired_differences_vs_staged": [
+          -80044,
+          -80034,
+          -80049,
+          -80040,
+          -80025,
+          -80045,
+          -80028,
+          -80035,
+          -80047,
+          -80051
+        ],
+        "difference_mean": -80039.8,
+        "difference_sd": 8.954204474869767,
+        "exploratory_bootstrap_95ci": [
+          -80044.9,
+          -80034.3
+        ]
+      }
+    },
+    "transport_aware": {
+      "private_nic_tx_bytes": {
+        "mean": 1467079.8,
+        "median": 1318519.5,
+        "range": [
+          1191707,
+          2099179
+        ],
+        "paired_differences_vs_staged": [
+          -218218,
+          -172250,
+          -140925,
+          -243068,
+          -492459,
+          271338,
+          -376804,
+          408413,
+          -21961,
+          -475165
+        ],
+        "difference_mean": -146109.9,
+        "difference_sd": 297010.42072045966,
+        "exploratory_bootstrap_95ci": [
+          -310130.8,
+          34493.1
+        ]
+      },
+      "private_nic_rx_bytes": {
+        "mean": 1480638.6,
+        "median": 1331899.0,
+        "range": [
+          1210743,
+          2094197
+        ],
+        "paired_differences_vs_staged": [
+          -254634,
+          -152928,
+          -148598,
+          -238510,
+          -494587,
+          225450,
+          -331323,
+          371390,
+          27035,
+          -468439
+        ],
+        "difference_mean": -146514.4,
+        "difference_sd": 282025.3322377659,
+        "exploratory_bootstrap_95ci": [
+          -303823.3,
+          23590.9
+        ]
+      },
+      "workflow_ms": {
+        "mean": 907.8799,
+        "median": 904.4010000000001,
+        "range": [
+          794.732,
+          1012.834
+        ],
+        "paired_differences_vs_staged": [
+          -21.22300000000007,
+          -4.362999999999943,
+          -81.52999999999997,
+          83.731,
+          -55.69799999999998,
+          -62.76800000000003,
+          -26.958999999999946,
+          -11.779999999999973,
+          162.31899999999996,
+          155.702
+        ],
+        "difference_mean": 13.743100000000004,
+        "difference_sd": 88.65473632575355,
+        "exploratory_bootstrap_95ci": [
+          -34.965999999999966,
+          68.90039999999999
+        ]
+      },
+      "controller_wall_ms": {
+        "mean": 4729.8221,
+        "median": 4724.9285,
+        "range": [
+          4573.808,
+          4876.05
+        ],
+        "paired_differences_vs_staged": [
+          250.91499999999996,
+          300.5540000000001,
+          -752.5619999999999,
+          250.5039999999999,
+          -50.38499999999931,
+          -300.0,
+          50.85400000000027,
+          149.9920000000002,
+          351.9989999999998,
+          -0.136000000000422
+        ],
+        "difference_mean": 25.173500000000057,
+        "difference_sd": 336.25081628657625,
+        "exploratory_bootstrap_95ci": [
+          -190.5857,
+          195.7048999999999
+        ]
+      },
+      "cross_actor_envelope_bytes": {
+        "mean": 174736.8,
+        "median": 174738.0,
+        "range": [
+          174730,
+          174740
+        ],
+        "paired_differences_vs_staged": [
+          -93716,
+          -93707,
+          -93706,
+          -93709,
+          -93704,
+          -93711,
+          -93704,
+          -93702,
+          -93713,
+          -93706
+        ],
+        "difference_mean": -93707.8,
+        "difference_sd": 4.417138339593985,
+        "exploratory_bootstrap_95ci": [
+          -93710.4,
+          -93705.3
+        ]
+      },
+      "estimated_private_application_bytes": {
+        "mean": 180593.4,
+        "median": 180594.0,
+        "range": [
+          180586,
+          180598
+        ],
+        "paired_differences_vs_staged": [
+          -96700,
+          -96687,
+          -96692,
+          -96693,
+          -96682,
+          -96695,
+          -96684,
+          -96680,
+          -96695,
+          -96688
+        ],
+        "difference_mean": -96689.6,
+        "difference_sd": 6.449806198638839,
+        "exploratory_bootstrap_95ci": [
+          -96693.3,
+          -96685.8
+        ]
+      }
+    }
+  },
+  "scope": "Complete blocks from campaign-v5-r3 only; past campaigns and smoke excluded. Bootstrap intervals are descriptive."
+}

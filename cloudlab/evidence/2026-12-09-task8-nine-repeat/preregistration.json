@@ -1,0 +1,113 @@
+{
+  "seed": 81209,
+  "orders": [
+    [
+      "balanced_random",
+      "actor_cut",
+      "transport_aware",
+      "staged"
+    ],
+    [
+      "staged",
+      "transport_aware",
+      "actor_cut",
+      "balanced_random"
+    ],
+    [
+      "transport_aware",
+      "balanced_random",
+      "staged",
+      "actor_cut"
+    ],
+    [
+      "actor_cut",
+      "staged",
+      "balanced_random",
+      "transport_aware"
+    ],
+    [
+      "balanced_random",
+      "staged",
+      "transport_aware",
+      "actor_cut"
+    ],
+    [
+      "transport_aware",
+      "balanced_random",
+      "actor_cut",
+      "staged"
+    ],
+    [
+      "actor_cut",
+      "transport_aware",
+      "staged",
+      "balanced_random"
+    ],
+    [
+      "staged",
+      "actor_cut",
+      "balanced_random",
+      "transport_aware"
+    ],
+    [
+      "transport_aware",
+      "staged",
+      "actor_cut",
+      "balanced_random"
+    ],
+    [
+      "staged",
+      "balanced_random",
+      "transport_aware",
+      "actor_cut"
+    ],
+    [
+      "actor_cut",
+      "transport_aware",
+      "balanced_random",
+      "staged"
+    ],
+    [
+      "balanced_random",
+      "actor_cut",
+      "staged",
+      "transport_aware"
+    ]
+  ],
+  "max_blocks": 12,
+  "max_runs": 48,
+  "api_budget": 0,
+  "fixture_copies": 100,
+  "lease_expiry": "2026-12-10T06:05:00+08:00",
+  "source_git": "7f6dc457146bfcb4c0d56a18bec27c38db84595b",
+  "sha256": {
+    "task8_native.py": "8508240354c2e513ee1a784c5bc0cde8419d31637891824264bfaa952520072e",
+    "task8_batch.py": "f8ca8644ada372991a9a71206ed203811c86dfdec17e118616bf301c65042e33",
+    "placement.py": "e8b72cf5e386c96e3154be296ea0d88472fba7de9b1a4f4abc6200c04aea7667",
+    "task8_scale_archive.py": "672697583a9f0714d74452228330db25f5c6a0de11ac54996f0c9deee70c4627",
+    "task8_scale_analyze.py": "dd72dd94e55e4f353c3662b9756454026ebcad1729e83d1ae01999025436920a",
+    "task7_tools.py": "a2b00cfb364c4bc8c504dbabfb20bd09b29ad4b413d7ceaedd6029c49c83b3ab",
+    "task8_scale_control.py": "8af50f4e6680e5745d2bdf93233ec4b9b2f95257e7828700d039851b8ae153eb",
+    "task8_export.py": "05dae79b8800841949034b8b8bee014b6f0eb488b2496f0d19703973f50f7ff6",
+    "task8_analyze.py": "c40d34ad5ac2ad748922dd40b075965472ba6e0f73af3793320b9680b55105f0",
+    "task8_scale_repeat.py": "cf67e63a861dfae08eeacbc17e9fedd80a7ff93c1865d0cf57db09d864cf985e",
+    "relay.py": "80440787d58f3460275eee17c2e7ee42c79a13a134308823b08605818e32b1ea",
+    "ax_runtime.py": "4473baf7338ff2348700ea428f0c7659853b9d3947df3940030e4e7971b8189a",
+    "task8_scale_reference.py": "25ca8aea6ad31c395ed14bc10132bc4b3032054f5e4f24e7099f0f06d4a476fb",
+    "task8_measure.py": "f3c878fadc703517fc90d3a395856414cff2730b8f4d5c0c72a35ebe1c613d9a",
+    "task8_plan.py": "b40635b6ca7f94b8c2f782246c8da2bf1be41c6cd2e2f8a54583e5d886fd9f90",
+    "task7_agent.py": "a1a23d3c31844e78ff571ef9c7ba935ed2c540c260af085db8ec7039acc581d0",
+    "task7_data.py": "ebf792c1761fb67bbdf93a63acc4ba9d992a2c080d049d385b6512de2fce257d",
+    "task8_scale_agent.py": "f5a1cc39b9f9d23a70caadb8dc115c2aca50419f7d36b496b7c4f41cea7afe23",
+    "task8_scale.py": "f0fd18984196eba6c9db89a5152de6942b5fc6eb6bfc7a3633272c9eb176a5e2",
+    "task7_run.py": "e78f57fab97285f4cc3f534257e38b61fd3747b0a0f0d98e2c8c3736fc748cd9",
+    "task8_scale_run.py": "02cc5a0efbc3376363c940a7cac38c96a9178ce9611359bffadd6752577965b8",
+    "task8_verify.py": "cbed2bd877d5c8e94df6c794b3a20e69e80a9018f086459c5327b03bd741f55c",
+    "final_state_snapshot.py": "f0157af182a1639624924cc03981899b7189e14e0ef250084df601d12a60222b",
+    "nodes.env": "f6d899b0da3fc18370666314bed673de90232dbaec8fb39e2944ee20ae8c84fb",
+    "network-before.json": "ff54812d85777f5fa1022e56d9134ce329bc846d2886f6ccd511c0a63776b6d1",
+    "plan.json": "e253507be1101d62052e4d9b0ec7775ec6a310e57a0f61df8d30bb3e19dcaa1f"
+  },
+  "cleanup_margin_seconds": 3600,
+  "analysis": "Only complete blocks; within-block differences versus staged; retained partials and failures."
+}

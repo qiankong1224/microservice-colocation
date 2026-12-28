@@ -24,6 +24,8 @@
 
 ## 2026-12-09 新租约 `qiankong-331083`：campaign-v5
 
+最终 `campaign-v5-r3` 已完成 40 轮 / 10 个完整区组，120 项题目检查全部通过，0 API 调用，并在完整区组边界达到时间预算后结束。[独立归档与原始记录](../evidence/2026-12-09-task8-nine-repeat/README.md)已补齐；不与 v3、v4 或六节点 E1 合并统计。下文的早期失败记录保留作诊断历史。
+
 - 全新部署（非复用旧节点）：`cluster.py deploy`（K8s 1.37.1/containerd 2.2.6/Flannel host-gw）→ `deploy-agent.sh`（AX v0.4.0-rc.1 + Substrate v1.0.0）→ `task8_measure.py prepare`（helper + 基础代码）→ `task8_scale_repeat.py`。
 - 本租约私网网卡是 `enp94s0f1np1`（旧租约是 `enp94s0f0np0`），确认 `guard()`/终态快照的动态网卡发现为必需。
 - 新租约启动 campaign 前有两个一次性前置（旧租约由历史 LLM 轮/验证轮遗留，新租约需手动补齐）：

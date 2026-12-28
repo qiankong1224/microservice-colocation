@@ -81,7 +81,7 @@ def analyze(root, output):
                'model_calls_in_completed_formal_runs': sum(r['api_calls'] for r in rows),
                'final_state': json.loads((root/'final-state.json').read_text()) if (root/'final-state.json').exists() else None,
                'failures': failures, 'strategies': distributions,
-               'scope': 'Complete v4 blocks only; past campaigns and smoke excluded. Bootstrap intervals are descriptive.'}
+               'scope': f'Complete blocks from {root.name} only; past campaigns and smoke excluded. Bootstrap intervals are descriptive.'}
     output.mkdir(parents=True, exist_ok=False)
     for name, values in [('runs.csv', rows), ('edges.csv', edge_rows)]:
         if values:
