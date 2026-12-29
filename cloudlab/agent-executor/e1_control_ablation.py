@@ -12,6 +12,7 @@ from pathlib import Path
 import random
 import signal
 import subprocess
+import time
 
 import e1_campaign as campaign
 import e1_netem
@@ -79,10 +80,15 @@ def pin_component(c,namespace,name,node):
         m.cl.kube(c,['patch','deploy',name,'-n',namespace,'--type=json','-p',json.dumps(patch)])
     m.cl.kube(c,['rollout','status','deploy/'+name,'-n',namespace,'--timeout=240s'])
     labels=','.join(k+'='+v for k,v in before['spec']['selector']['matchLabels'].items())
-    pods=json.loads(m.cl.kube(c,['get','pods','-n',namespace,'-l',labels,'-o','json']))['items']
-    ready=[p for p in pods if not p['metadata'].get('deletionTimestamp') and p['status'].get('phase')=='Running'
-           and p['status'].get('containerStatuses') and all(x.get('ready') for x in p['status']['containerStatuses'])]
-    if len(ready)!=1 or ready[0]['spec']['nodeName']!=node:raise ValueError('Component physical placement not verified')
+    for _ in range(45):
+        pods=json.loads(m.cl.kube(c,['get','pods','-n',namespace,'-l',labels,'-o','json']))['items']
+        ready=[p for p in pods if not p['metadata'].get('deletionTimestamp') and p['status'].get('phase')=='Running'
+               and p['status'].get('containerStatuses') and all(x.get('ready') for x in p['status']['containerStatuses'])]
+        # rollout status can return while an old Pod is still terminating.
+        # Do not freeze a baseline containing a transient extra proxy/API UID.
+        if len(pods)==len(ready)==1 and ready[0]['spec']['nodeName']==node:break
+        time.sleep(1)
+    else:raise ValueError('Component physical placement/old-pod retirement not verified')
     return {'namespace':namespace,'deployment':name,'deployment_uid':before['metadata']['uid'],'selector_before':original,'selector_after':selector,
             'pod':ready[0]['metadata']['name'],'pod_uid':ready[0]['metadata']['uid'],'node':node,'quiescent_before_move':True}
 

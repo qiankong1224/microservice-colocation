@@ -5,10 +5,13 @@ from pathlib import Path
 import sys
 import unittest
 from unittest.mock import patch
+import tempfile
+import hashlib
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'agent-executor'))
 import e4_schedule as s
 import e4_campaign as campaign
+import e4_analyze
 
 
 class E4ScheduleTests(unittest.TestCase):
@@ -49,6 +52,19 @@ class E4ScheduleTests(unittest.TestCase):
                 campaign.prepare({'EXPIRES_AT':'2099-01-01T00:00:00+00:00'},root,artifact,kind='repeat',repeat_plan=plan,
                     validated_pilot=repo/'evidence/2026-12-29-e4-tool-db')
             remote.assert_not_called()
+
+    def test_repeated_actor_identity_cannot_count_as_independent_repetitions(self):
+        plan=Path(__file__).resolve().parents[1]/'evidence/2026-12-29-p2-offline/e4-future-repeat-plan.json'
+        setups=[]
+        for group in s.groups(self.plan):
+            identities=[{'task_uid':'duplicate','actor_uid':'duplicate'} for _ in range(1 if group['scheme']=='Direct' else 2)]
+            setups.append({'setup_group':group['setup_group'],'identities':identities})
+        result={'status':'completed','paid_model_calls':0,'samples':[{'cell':c['cell']} for c in s.cells(self.plan)],'setup':setups,
+                'repeat_plan_sha256':hashlib.sha256(plan.read_bytes()).hexdigest()}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'raw/results').mkdir(parents=True)
+            (root/'raw/results/results.json').write_text(json.dumps(result));(root/'supervisor.json').write_text(json.dumps({'status':'completed'}))
+            with self.assertRaisesRegex(ValueError,'independent Task/actor'):e4_analyze.analyze(root,plan)
 
 
 if __name__=='__main__':unittest.main()

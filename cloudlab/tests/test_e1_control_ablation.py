@@ -32,5 +32,13 @@ class ControlAblationTests(unittest.TestCase):
         self.assertEqual(a.other_infrastructure(one),a.other_infrastructure(two))
         two[1]['node']='node4';self.assertNotEqual(a.other_infrastructure(one),a.other_infrastructure(two))
 
+    def test_api_rollout_waits_for_retired_pod_before_freezing_identity(self):
+        deployment={'metadata':{'uid':'deployment-1'},'spec':{'replicas':1,'selector':{'matchLabels':{'app':'ate-api-server'}},'template':{'spec':{'nodeSelector':{'cloudlab-node':'node3'}}}}}
+        new={'metadata':{'name':'api-new','uid':'new'},'spec':{'nodeName':'node3'},'status':{'phase':'Running','containerStatuses':[{'ready':True}]}}
+        old={'metadata':{'name':'api-old','uid':'old','deletionTimestamp':'now'},'spec':{'nodeName':'node5'},'status':{'phase':'Running','containerStatuses':[{'ready':True}]}}
+        values=[json.dumps({'metadata':{'labels':{'cloudlab-owner':'colocation'}}}),json.dumps(deployment),'',json.dumps({'items':[old,new]}),json.dumps({'items':[new]})]
+        with patch.object(a,'idle'),patch.object(a.m.cl,'kube',side_effect=values),patch.object(a.time,'sleep') as sleep:
+            observed=a.api_move({},'node3');self.assertEqual(observed['pod_uid'],'new');sleep.assert_called_once_with(1)
+
 
 if __name__=='__main__':unittest.main()

@@ -25,6 +25,8 @@ def analyze(root,repeat_plan=None):
         digest=hashlib.sha256(repeat_plan.read_bytes()).hexdigest()
         if result.get('repeat_plan_sha256')!=digest:raise ValueError('Runtime used a different repeat plan')
         if len(result['setup'])!=12 or {s.get('setup_group') for s in result['setup']}!={x['setup_group'] for x in expected}:raise ValueError('Missing independent setup groups')
+        identities=[identity for setup in result['setup'] for identity in setup['identities']]
+        if len(identities)!=21 or any(len({i[key] for i in identities})!=21 for key in ('task_uid','actor_uid')):raise ValueError('Repetition blocks must create twenty-one independent Task/actor identities')
     if result['database']['node']!='node1' or result['database_private_files_removed'] is not True or result['unauthorized_network_probe']['unauthorized_tcp_allowed'] is not False:raise ValueError('Database placement/cleanup/private access failed')
     for setup in result['setup']:
         if not setup['invalid_query_selector_denied'] or not setup['safety']['statement_timeout_enforced'] or not all(setup['safety']['write_and_create_denied'].values()) or setup['safety']['tls']['ssl'] is not True:raise ValueError('Database security check failed')
