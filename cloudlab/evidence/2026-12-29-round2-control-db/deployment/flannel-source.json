@@ -1,0 +1,5 @@
+{
+  "url": "https://github.com/flannel-io/flannel/releases/download/v0.28.10/kube-flannel.yml",
+  "delivery": "controller",
+  "upstream_sha256": "393bdbce53eb50c8eb97dd513b218518b7d6e7985dc7b889be956e112a711084"
+}

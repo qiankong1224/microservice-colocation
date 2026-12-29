@@ -1,0 +1,5 @@
+{
+  "source_git": "86a830ab331efaca6a04e77e009f2edc5c0dceec",
+  "sha256": "342019636cd58c836ecceaf8500aa76a4e965f4768d2eb526df5bb5592aeaf0b",
+  "scope": "Local venv interpreter preservation and guarded continuation; completed E1 runs not replayed; E4 frozen runtime sources unchanged"
+}

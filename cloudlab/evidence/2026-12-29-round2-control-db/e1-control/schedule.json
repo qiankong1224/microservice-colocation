@@ -1,0 +1,392 @@
+{
+  "seed": 332470,
+  "runs": [
+    {
+      "order": 1,
+      "block": 1,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 2,
+      "block": 1,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 3,
+      "block": 1,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "staged",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 4,
+      "block": 1,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "staged",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 5,
+      "block": 1,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 6,
+      "block": 1,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 7,
+      "block": 1,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 8,
+      "block": 1,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 9,
+      "block": 1,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 10,
+      "block": 1,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 11,
+      "block": 1,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "staged",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 12,
+      "block": 1,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "staged",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 13,
+      "block": 1,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 14,
+      "block": 1,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 15,
+      "block": 1,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 16,
+      "block": 1,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 17,
+      "block": 2,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 18,
+      "block": 2,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 19,
+      "block": 2,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 20,
+      "block": 2,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 21,
+      "block": 2,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "staged",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 22,
+      "block": 2,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "staged",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 23,
+      "block": 2,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 24,
+      "block": 2,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 25,
+      "block": 2,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 26,
+      "block": 2,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 27,
+      "block": 2,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "staged",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 28,
+      "block": 2,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "staged",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 29,
+      "block": 2,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 30,
+      "block": 2,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 31,
+      "block": 2,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 32,
+      "block": 2,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 33,
+      "block": 3,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 34,
+      "block": 3,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 35,
+      "block": 3,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "staged",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 36,
+      "block": 3,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "staged",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 37,
+      "block": 3,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 38,
+      "block": 3,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 39,
+      "block": 3,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 40,
+      "block": 3,
+      "api_profile": "api_cross_site",
+      "api_node": "node5",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 41,
+      "block": 3,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 42,
+      "block": 3,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 43,
+      "block": 3,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 44,
+      "block": 3,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 45,
+      "block": 3,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0
+    },
+    {
+      "order": 46,
+      "block": 3,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 47,
+      "block": 3,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "staged",
+      "extra_rtt_ms": 50
+    },
+    {
+      "order": 48,
+      "block": 3,
+      "api_profile": "api_same_site",
+      "api_node": "node3",
+      "strategy": "staged",
+      "extra_rtt_ms": 0
+    }
+  ],
+  "primary_unit": "complete sixteen-condition block",
+  "model_calls": 0,
+  "exclusions": "No latency exclusions or selective business retries; stop on failed correctness, placement, infrastructure or cleanup"
+}

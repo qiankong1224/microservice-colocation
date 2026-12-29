@@ -1,0 +1,1 @@
+5 Ready physical worker nodes verified; 5 runtime tasks executed. Task physical-node correlation: ['node1', 'node2', 'node3', 'node4', 'node5']; only this recorded mapping is evidence, no unobserved migration claim.

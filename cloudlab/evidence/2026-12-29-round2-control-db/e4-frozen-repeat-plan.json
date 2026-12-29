@@ -1,0 +1,368 @@
+{
+  "status": "future_protocol_frozen_not_executed",
+  "pilot_checks_sha256": "7c2e8f154f0428d57ef6edb0bd6064e45cc46411279b6e7ec9b26c267f471679",
+  "seed": 33241804,
+  "formal_cells": 48,
+  "blocks": 3,
+  "observations_per_cell": 3,
+  "schedule": [
+    {
+      "order": 1,
+      "block": 1,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 2,
+      "block": 1,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 3,
+      "block": 1,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 4,
+      "block": 1,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 5,
+      "block": 1,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 6,
+      "block": 1,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 7,
+      "block": 1,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 8,
+      "block": 1,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 9,
+      "block": 1,
+      "scheme": "Direct",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 10,
+      "block": 1,
+      "scheme": "Direct",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 11,
+      "block": 1,
+      "scheme": "Direct",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 12,
+      "block": 1,
+      "scheme": "Direct",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 13,
+      "block": 1,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 14,
+      "block": 1,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 15,
+      "block": 1,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 16,
+      "block": 1,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 17,
+      "block": 2,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 18,
+      "block": 2,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 19,
+      "block": 2,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 20,
+      "block": 2,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 21,
+      "block": 2,
+      "scheme": "Direct",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 22,
+      "block": 2,
+      "scheme": "Direct",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 23,
+      "block": 2,
+      "scheme": "Direct",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 24,
+      "block": 2,
+      "scheme": "Direct",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 25,
+      "block": 2,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 26,
+      "block": 2,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 27,
+      "block": 2,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 28,
+      "block": 2,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 29,
+      "block": 2,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 30,
+      "block": 2,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 31,
+      "block": 2,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 32,
+      "block": 2,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 33,
+      "block": 3,
+      "scheme": "Direct",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 34,
+      "block": 3,
+      "scheme": "Direct",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 35,
+      "block": 3,
+      "scheme": "Direct",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 36,
+      "block": 3,
+      "scheme": "Direct",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 37,
+      "block": 3,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 38,
+      "block": 3,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 39,
+      "block": 3,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 40,
+      "block": 3,
+      "scheme": "Tool-near-agent",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 41,
+      "block": 3,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    },
+    {
+      "order": 42,
+      "block": 3,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 43,
+      "block": 3,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 44,
+      "block": 3,
+      "scheme": "Tool-near-db",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 45,
+      "block": 3,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 50,
+      "load": "aggregate"
+    },
+    {
+      "order": 46,
+      "block": 3,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 50,
+      "load": "row_analysis"
+    },
+    {
+      "order": 47,
+      "block": 3,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 0,
+      "load": "row_analysis"
+    },
+    {
+      "order": 48,
+      "block": 3,
+      "scheme": "Tool-remote",
+      "extra_rtt_ms": 0,
+      "load": "aggregate"
+    }
+  ],
+  "execution_allowed": false,
+  "executor_supports_this_schedule": false,
+  "required_before_execution": [
+    "new confirmed lease and read-only deployment/network inventory",
+    "implement order-aware executor, smoke all layouts and freeze runtime hash before formal sampling",
+    "reserve cleanup time, validate actual private interfaces and node capacity",
+    "keep workload, final answer, dependency versions and fresh-connection policy constant",
+    "publish all block failures; no selective retry of business results"
+  ],
+  "primary_metric": "ready Agent end-to-end business latency, paired within complete blocks",
+  "secondary_metrics": [
+    "five-worker NIC TX/RX with background windows",
+    "fresh connection/TLS and query+transfer time",
+    "startup/setup/cleanup separately",
+    "correctness and resource snapshots"
+  ],
+  "stop_rules": [
+    "lease remaining below cleanup reserve: finish safe boundary and cleanup",
+    "wrong result/placement/network drift: stop, save evidence, no substitution",
+    "permission or credential cleanup failure: retain recovery lock"
+  ],
+  "interpretation": "n=3 remains descriptive pilot-scale; no automatic significance or general speedup claim"
+}

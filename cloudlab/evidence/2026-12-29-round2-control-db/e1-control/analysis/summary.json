@@ -1,0 +1,790 @@
+{
+  "verified_runs": 48,
+  "complete_blocks": [
+    1,
+    2,
+    3
+  ],
+  "primary_runs": 48,
+  "questions_passed": 144,
+  "api_calls": 0,
+  "cells": [
+    {
+      "api_profile": "api_cross_site",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 431.8193333333333,
+          "min": 409.815,
+          "max": 474.71
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3686239.3333333335,
+          "min": 3344222,
+          "max": 3925761
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3705004.6666666665,
+          "min": 3414546,
+          "max": 3912622
+        },
+        "startup_ms": {
+          "mean": 38584.769282333276,
+          "min": 32292.02118000012,
+          "max": 42039.61023600095
+        },
+        "cleanup_ms": {
+          "mean": 10964.396771333062,
+          "min": 10602.630371000487,
+          "max": 11672.279553999942
+        },
+        "lifecycle_ms": {
+          "mean": 99715.63213866678,
+          "min": 91581.87970400014,
+          "max": 105709.41306299937
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 274057.6666666667,
+          "min": 274055,
+          "max": 274061
+        },
+        "cross_site_actor_bytes": {
+          "mean": 206778,
+          "min": 206777,
+          "max": 206779
+        }
+      }
+    },
+    {
+      "api_profile": "api_cross_site",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 2946.843,
+          "min": 2793.468,
+          "max": 3211.136
+        },
+        "private_nic_tx_bytes": {
+          "mean": 4036834,
+          "min": 3693826,
+          "max": 4404521
+        },
+        "private_nic_rx_bytes": {
+          "mean": 4028771.6666666665,
+          "min": 3786423,
+          "max": 4404268
+        },
+        "startup_ms": {
+          "mean": 41644.528171000275,
+          "min": 41490.16114400001,
+          "max": 41855.54719100037
+        },
+        "cleanup_ms": {
+          "mean": 56035.3715463331,
+          "min": 53676.529698000195,
+          "max": 57962.345798998285
+        },
+        "lifecycle_ms": {
+          "mean": 154759.84612733373,
+          "min": 152361.5939249994,
+          "max": 156056.2454230003
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 274062.3333333333,
+          "min": 274061,
+          "max": 274063
+        },
+        "cross_site_actor_bytes": {
+          "mean": 206781,
+          "min": 206781,
+          "max": 206781
+        }
+      }
+    },
+    {
+      "api_profile": "api_cross_site",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 492.0876666666667,
+          "min": 445.9,
+          "max": 526.48
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3579373,
+          "min": 3240511,
+          "max": 4091920
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3567866.6666666665,
+          "min": 3227354,
+          "max": 4077850
+        },
+        "startup_ms": {
+          "mean": 41728.36058733325,
+          "min": 41609.41786500007,
+          "max": 41803.54993000037
+        },
+        "cleanup_ms": {
+          "mean": 10641.525649000263,
+          "min": 10601.799639000092,
+          "max": 10697.653684000215
+        },
+        "lifecycle_ms": {
+          "mean": 101402.23342300003,
+          "min": 100094.59567500016,
+          "max": 102665.08707700086
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 535612,
+          "min": 535609,
+          "max": 535615
+        },
+        "cross_site_actor_bytes": {
+          "mean": 330738.6666666667,
+          "min": 330736,
+          "max": 330741
+        }
+      }
+    },
+    {
+      "api_profile": "api_cross_site",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 3251.792,
+          "min": 2853.953,
+          "max": 3535.077
+        },
+        "private_nic_tx_bytes": {
+          "mean": 4129609.6666666665,
+          "min": 3683958,
+          "max": 4406605
+        },
+        "private_nic_rx_bytes": {
+          "mean": 4165801.6666666665,
+          "min": 3687062,
+          "max": 4497806
+        },
+        "startup_ms": {
+          "mean": 38478.62558000028,
+          "min": 32067.92873700033,
+          "max": 41771.77404000031
+        },
+        "cleanup_ms": {
+          "mean": 55237.74559033336,
+          "min": 51690.81395499961,
+          "max": 61558.76489000002
+        },
+        "lifecycle_ms": {
+          "mean": 152064.3805923331,
+          "min": 143309.40550299967,
+          "max": 164539.2511099999
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 535612,
+          "min": 535609,
+          "max": 535616
+        },
+        "cross_site_actor_bytes": {
+          "mean": 330738.6666666667,
+          "min": 330736,
+          "max": 330742
+        }
+      }
+    },
+    {
+      "api_profile": "api_cross_site",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 459.05533333333335,
+          "min": 446.433,
+          "max": 479.783
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3542881,
+          "min": 3257716,
+          "max": 3834400
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3533368.3333333335,
+          "min": 3249448,
+          "max": 3823189
+        },
+        "startup_ms": {
+          "mean": 35783.974901333444,
+          "min": 33263.155168000594,
+          "max": 40517.96584499971
+        },
+        "cleanup_ms": {
+          "mean": 10190.344852333814,
+          "min": 9428.14980500043,
+          "max": 10602.592782001011
+        },
+        "lifecycle_ms": {
+          "mean": 96067.04376133348,
+          "min": 91340.75927000049,
+          "max": 102886.3605509996
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 275368,
+          "min": 275366,
+          "max": 275371
+        },
+        "cross_site_actor_bytes": {
+          "mean": 158876.66666666666,
+          "min": 158876,
+          "max": 158877
+        }
+      }
+    },
+    {
+      "api_profile": "api_cross_site",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 2905.8236666666667,
+          "min": 2830.243,
+          "max": 3022.493
+        },
+        "private_nic_tx_bytes": {
+          "mean": 4042679.6666666665,
+          "min": 3656310,
+          "max": 4420651
+        },
+        "private_nic_rx_bytes": {
+          "mean": 4042375,
+          "min": 3669250,
+          "max": 4413597
+        },
+        "startup_ms": {
+          "mean": 38386.19535566704,
+          "min": 32329.676065999593,
+          "max": 50063.539661000505
+        },
+        "cleanup_ms": {
+          "mean": 53721.19955033395,
+          "min": 51010.571076000815,
+          "max": 56227.68359700058
+        },
+        "lifecycle_ms": {
+          "mean": 149507.60747800025,
+          "min": 144722.79404800065,
+          "max": 157941.99066900002
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 275368,
+          "min": 275364,
+          "max": 275371
+        },
+        "cross_site_actor_bytes": {
+          "mean": 158876.33333333334,
+          "min": 158873,
+          "max": 158878
+        }
+      }
+    },
+    {
+      "api_profile": "api_cross_site",
+      "strategy": "staged",
+      "extra_rtt_ms": 0,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 447.697,
+          "min": 404.945,
+          "max": 472.443
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3346665.6666666665,
+          "min": 3134809,
+          "max": 3581665
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3334911.6666666665,
+          "min": 3121640,
+          "max": 3575194
+        },
+        "startup_ms": {
+          "mean": 41715.06921366623,
+          "min": 32527.629049000097,
+          "max": 51696.570187999896
+        },
+        "cleanup_ms": {
+          "mean": 10657.295564667342,
+          "min": 10574.896988000546,
+          "max": 10724.460356001146
+        },
+        "lifecycle_ms": {
+          "mean": 101300.00648499996,
+          "min": 92868.61649999992,
+          "max": 109361.50315800024
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 436816.6666666667,
+          "min": 436814,
+          "max": 436820
+        },
+        "cross_site_actor_bytes": {
+          "mean": 268443,
+          "min": 268442,
+          "max": 268444
+        }
+      }
+    },
+    {
+      "api_profile": "api_cross_site",
+      "strategy": "staged",
+      "extra_rtt_ms": 50,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 2751.0480000000002,
+          "min": 2362.747,
+          "max": 2986.954
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3752946.6666666665,
+          "min": 3178259,
+          "max": 4180062
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3747591,
+          "min": 3174046,
+          "max": 4173434
+        },
+        "startup_ms": {
+          "mean": 41126.119545333495,
+          "min": 39294.09192000094,
+          "max": 42276.06419899894
+        },
+        "cleanup_ms": {
+          "mean": 55751.73935133353,
+          "min": 52034.75527000046,
+          "max": 58721.37049400044
+        },
+        "lifecycle_ms": {
+          "mean": 153884.62709500012,
+          "min": 152472.94185200008,
+          "max": 155229.3556630002
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 436810.3333333333,
+          "min": 436807,
+          "max": 436812
+        },
+        "cross_site_actor_bytes": {
+          "mean": 268439.6666666667,
+          "min": 268438,
+          "max": 268441
+        }
+      }
+    },
+    {
+      "api_profile": "api_same_site",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 0,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 459.22633333333334,
+          "min": 413.186,
+          "max": 510.427
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3442811,
+          "min": 3146331,
+          "max": 3821152
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3444294,
+          "min": 3154223,
+          "max": 3809747
+        },
+        "startup_ms": {
+          "mean": 32097.047710333754,
+          "min": 31434.63101100133,
+          "max": 32593.314961000033
+        },
+        "cleanup_ms": {
+          "mean": 10538.471425000353,
+          "min": 10430.635176000578,
+          "max": 10710.511700000097
+        },
+        "lifecycle_ms": {
+          "mean": 93490.34958400049,
+          "min": 90484.78854000042,
+          "max": 96431.16233600085
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 274062,
+          "min": 274061,
+          "max": 274064
+        },
+        "cross_site_actor_bytes": {
+          "mean": 206780.33333333334,
+          "min": 206779,
+          "max": 206781
+        }
+      }
+    },
+    {
+      "api_profile": "api_same_site",
+      "strategy": "actor_cut",
+      "extra_rtt_ms": 50,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 1054.691,
+          "min": 960.92,
+          "max": 1197.687
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3374140.6666666665,
+          "min": 2894458,
+          "max": 4040770
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3371145,
+          "min": 2884182,
+          "max": 4035139
+        },
+        "startup_ms": {
+          "mean": 35328.92445266649,
+          "min": 32087.616986000285,
+          "max": 41254.60162099989
+        },
+        "cleanup_ms": {
+          "mean": 11017.81259966659,
+          "min": 10973.50929499953,
+          "max": 11095.440969000265
+        },
+        "lifecycle_ms": {
+          "mean": 99648.83617466663,
+          "min": 96489.46904100012,
+          "max": 103123.23391500014
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 274059,
+          "min": 274056,
+          "max": 274061
+        },
+        "cross_site_actor_bytes": {
+          "mean": 206778.66666666666,
+          "min": 206777,
+          "max": 206781
+        }
+      }
+    },
+    {
+      "api_profile": "api_same_site",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 0,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 487.12966666666665,
+          "min": 412.887,
+          "max": 558.552
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3602256.6666666665,
+          "min": 3427021,
+          "max": 3870488
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3593257.3333333335,
+          "min": 3416774,
+          "max": 3861017
+        },
+        "startup_ms": {
+          "mean": 39483.320431666776,
+          "min": 33169.113900999946,
+          "max": 43689.44851000015
+        },
+        "cleanup_ms": {
+          "mean": 10584.757240667082,
+          "min": 10521.021952999945,
+          "max": 10633.243279999988
+        },
+        "lifecycle_ms": {
+          "mean": 99189.18201000027,
+          "min": 92408.93581599994,
+          "max": 103343.38728700095
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 535610,
+          "min": 535603,
+          "max": 535614
+        },
+        "cross_site_actor_bytes": {
+          "mean": 330737,
+          "min": 330732,
+          "max": 330740
+        }
+      }
+    },
+    {
+      "api_profile": "api_same_site",
+      "strategy": "balanced_random",
+      "extra_rtt_ms": 50,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 1246.9853333333333,
+          "min": 1153.454,
+          "max": 1381.194
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3960918,
+          "min": 3072544,
+          "max": 4461671
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3956697.3333333335,
+          "min": 3065104,
+          "max": 4462510
+        },
+        "startup_ms": {
+          "mean": 37718.77875300015,
+          "min": 32781.67528599988,
+          "max": 40873.88079599987
+        },
+        "cleanup_ms": {
+          "mean": 10969.489570333584,
+          "min": 10865.19253500046,
+          "max": 11052.537747000315
+        },
+        "lifecycle_ms": {
+          "mean": 102078.11579300021,
+          "min": 95894.07020699946,
+          "max": 108460.74914600104
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 535606.6666666666,
+          "min": 535598,
+          "max": 535611
+        },
+        "cross_site_actor_bytes": {
+          "mean": 330734.3333333333,
+          "min": 330728,
+          "max": 330738
+        }
+      }
+    },
+    {
+      "api_profile": "api_same_site",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 0,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 459.07466666666664,
+          "min": 431.52,
+          "max": 482.781
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3528829,
+          "min": 3153668,
+          "max": 3831082
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3524273.6666666665,
+          "min": 3161997,
+          "max": 3819160
+        },
+        "startup_ms": {
+          "mean": 38209.04640599989,
+          "min": 31829.811259000053,
+          "max": 50440.59050099986
+        },
+        "cleanup_ms": {
+          "mean": 10574.294930000482,
+          "min": 10446.419477000745,
+          "max": 10699.6680809998
+        },
+        "lifecycle_ms": {
+          "mean": 97966.94748799989,
+          "min": 89941.3547059994,
+          "max": 109232.77422200044
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 275369.6666666667,
+          "min": 275368,
+          "max": 275371
+        },
+        "cross_site_actor_bytes": {
+          "mean": 158876.33333333334,
+          "min": 158875,
+          "max": 158878
+        }
+      }
+    },
+    {
+      "api_profile": "api_same_site",
+      "strategy": "network_aware",
+      "extra_rtt_ms": 50,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 924.5716666666667,
+          "min": 883.129,
+          "max": 956.775
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3014691,
+          "min": 2743308,
+          "max": 3288706
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3006854.6666666665,
+          "min": 2734911,
+          "max": 3280553
+        },
+        "startup_ms": {
+          "mean": 38609.53219299972,
+          "min": 32164.84067500005,
+          "max": 42271.35098500003
+        },
+        "cleanup_ms": {
+          "mean": 11367.398066333104,
+          "min": 9864.55264399956,
+          "max": 13167.76799499985
+        },
+        "lifecycle_ms": {
+          "mean": 101391.23960800013,
+          "min": 96272.94165200056,
+          "max": 104125.43333099983
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 275368,
+          "min": 275367,
+          "max": 275370
+        },
+        "cross_site_actor_bytes": {
+          "mean": 158876,
+          "min": 158876,
+          "max": 158876
+        }
+      }
+    },
+    {
+      "api_profile": "api_same_site",
+      "strategy": "staged",
+      "extra_rtt_ms": 0,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 498.23199999999997,
+          "min": 464.168,
+          "max": 539.01
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3399052,
+          "min": 2799654,
+          "max": 3865885
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3393623.6666666665,
+          "min": 2805585,
+          "max": 3854332
+        },
+        "startup_ms": {
+          "mean": 38408.033722666005,
+          "min": 32362.79325399846,
+          "max": 42166.92874399996
+        },
+        "cleanup_ms": {
+          "mean": 10551.230924333444,
+          "min": 10491.87779300064,
+          "max": 10631.51518000086
+        },
+        "lifecycle_ms": {
+          "mean": 99498.72286199934,
+          "min": 92264.01915599854,
+          "max": 103296.3536490006
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 436816.6666666667,
+          "min": 436812,
+          "max": 436819
+        },
+        "cross_site_actor_bytes": {
+          "mean": 268442.3333333333,
+          "min": 268440,
+          "max": 268444
+        }
+      }
+    },
+    {
+      "api_profile": "api_same_site",
+      "strategy": "staged",
+      "extra_rtt_ms": 50,
+      "n": 3,
+      "metrics": {
+        "workflow_ms": {
+          "mean": 1043.6543333333334,
+          "min": 1006.253,
+          "max": 1080.288
+        },
+        "private_nic_tx_bytes": {
+          "mean": 3326279.3333333335,
+          "min": 2984838,
+          "max": 3807878
+        },
+        "private_nic_rx_bytes": {
+          "mean": 3331951.3333333335,
+          "min": 2997280,
+          "max": 3803147
+        },
+        "startup_ms": {
+          "mean": 42206.033515999785,
+          "min": 41919.92699799994,
+          "max": 42698.61935199879
+        },
+        "cleanup_ms": {
+          "mean": 11143.151081666474,
+          "min": 10991.660088999197,
+          "max": 11292.451092999727
+        },
+        "lifecycle_ms": {
+          "mean": 106262.90322699939,
+          "min": 104952.58488499894,
+          "max": 107186.85344400001
+        },
+        "cross_actor_envelope_bytes": {
+          "mean": 436815.3333333333,
+          "min": 436814,
+          "max": 436817
+        },
+        "cross_site_actor_bytes": {
+          "mean": 268441.6666666667,
+          "min": 268441,
+          "max": 268442
+        }
+      }
+    }
+  ],
+  "excluded_partial_runs": [],
+  "journal_sha256": "77b37cfb6a0af4ab9f4eb7f0b0fb43d5ea8a6d904f46f323038eb393f8216e4f",
+  "scope": "New-lease API-site intervention; n<=3 per cell, descriptive pilot-scale",
+  "limitations": [
+    "API rollout changes pod identity and cache state; same-site does not mean same host",
+    "No per-RPC causal attribution",
+    "Node contention and sandbox throttling not fully isolated",
+    "Physical NIC totals include control/background; no historical runs pooled"
+  ]
+}

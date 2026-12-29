@@ -1,0 +1,489 @@
+[
+  {
+    "namespace": "ate-system",
+    "name": "ate-api-server-75876ccf99-h4m65",
+    "uid": "1074580e-55b7-450f-8d54-47655c6f8d3c",
+    "node": "node5",
+    "ip": "10.244.5.71",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "ate-api-server",
+        "image": "ghcr.io/agent-substrate/substrate/ateapi:v1.0.0@sha256:2f1ee444b126b6e3620045b61d2a87507fb0f889da0249656c474ab59dc2beaf",
+        "resources": {}
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/ateapi@sha256:2f1ee444b126b6e3620045b61d2a87507fb0f889da0249656c474ab59dc2beaf"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "ate-controller-5ff7d7c685-dxnsf",
+    "uid": "681ff961-6e35-4458-96d4-11e302d11715",
+    "node": "node4",
+    "ip": "10.244.4.3",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "ate-controller",
+        "image": "ghcr.io/agent-substrate/substrate/atecontroller:v1.0.0@sha256:44b3a127048e1da8c15dff35f65defe73f4e54ebb985bc020aa9bb0e6eb029b2",
+        "resources": {}
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/atecontroller@sha256:44b3a127048e1da8c15dff35f65defe73f4e54ebb985bc020aa9bb0e6eb029b2"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "ate-idp-server-5dc6b9d7c4-jsw27",
+    "uid": "877c6c42-e064-429f-9945-eb0885eb70a4",
+    "node": "node2",
+    "ip": "10.244.2.6",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "ate-idp-server",
+        "image": "ghcr.io/agent-substrate/substrate/ate-idp-server:v1.0.0@sha256:9553c0e60a8ad8bbb1c54c59e59cf0d33a338bf4f883b6f806610dc407f49f7c",
+        "resources": {}
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/ate-idp-server@sha256:9553c0e60a8ad8bbb1c54c59e59cf0d33a338bf4f883b6f806610dc407f49f7c"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "atelet-5dkdc",
+    "uid": "fee0923e-d93c-45be-ab42-d86c3fe282fd",
+    "node": "node5",
+    "ip": "10.244.5.5",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "atelet",
+        "image": "ghcr.io/agent-substrate/substrate/atelet:v1.0.0@sha256:79abc69f982392adbcbc3332cd8191cf74ac3cd1f4a43c44e9c8a3ce16488b6e",
+        "resources": {
+          "requests": {
+            "cpu": "50m",
+            "memory": "128Mi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/atelet@sha256:79abc69f982392adbcbc3332cd8191cf74ac3cd1f4a43c44e9c8a3ce16488b6e"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "atelet-7zg47",
+    "uid": "40cb5941-a2f7-442e-b3da-583e7a22a2f2",
+    "node": "node4",
+    "ip": "10.244.4.5",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "atelet",
+        "image": "ghcr.io/agent-substrate/substrate/atelet:v1.0.0@sha256:79abc69f982392adbcbc3332cd8191cf74ac3cd1f4a43c44e9c8a3ce16488b6e",
+        "resources": {
+          "requests": {
+            "cpu": "50m",
+            "memory": "128Mi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/atelet@sha256:79abc69f982392adbcbc3332cd8191cf74ac3cd1f4a43c44e9c8a3ce16488b6e"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "atelet-jc2kf",
+    "uid": "ce683f33-e9a3-452c-92b8-1334675b2337",
+    "node": "node1",
+    "ip": "10.244.1.6",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "atelet",
+        "image": "ghcr.io/agent-substrate/substrate/atelet:v1.0.0@sha256:79abc69f982392adbcbc3332cd8191cf74ac3cd1f4a43c44e9c8a3ce16488b6e",
+        "resources": {
+          "requests": {
+            "cpu": "50m",
+            "memory": "128Mi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/atelet@sha256:79abc69f982392adbcbc3332cd8191cf74ac3cd1f4a43c44e9c8a3ce16488b6e"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "atelet-vbw4v",
+    "uid": "f76355eb-d2a9-4655-824c-4ed510cee1c4",
+    "node": "node2",
+    "ip": "10.244.2.4",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "atelet",
+        "image": "ghcr.io/agent-substrate/substrate/atelet:v1.0.0@sha256:79abc69f982392adbcbc3332cd8191cf74ac3cd1f4a43c44e9c8a3ce16488b6e",
+        "resources": {
+          "requests": {
+            "cpu": "50m",
+            "memory": "128Mi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/atelet@sha256:79abc69f982392adbcbc3332cd8191cf74ac3cd1f4a43c44e9c8a3ce16488b6e"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "atelet-wspkj",
+    "uid": "690a0ed4-40f0-4ad6-8afd-3805a7b2d097",
+    "node": "node3",
+    "ip": "10.244.3.5",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "atelet",
+        "image": "ghcr.io/agent-substrate/substrate/atelet:v1.0.0@sha256:79abc69f982392adbcbc3332cd8191cf74ac3cd1f4a43c44e9c8a3ce16488b6e",
+        "resources": {
+          "requests": {
+            "cpu": "50m",
+            "memory": "128Mi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/atelet@sha256:79abc69f982392adbcbc3332cd8191cf74ac3cd1f4a43c44e9c8a3ce16488b6e"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "atenet-egress-9b4bd6c55-zvw95",
+    "uid": "a222608e-5956-4a6b-9c60-78ab36b91225",
+    "node": "node2",
+    "ip": "10.244.2.9",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "envoy",
+        "image": "ghcr.io/agent-substrate/substrate/envoy-dataplane:v1.0.0@sha256:fc8e4c3ee9060a01153e4d4af571f3db294e60d536422e8a8c2996fa4a72bf8b",
+        "resources": {}
+      },
+      {
+        "name": "ext-proc",
+        "image": "ghcr.io/agent-substrate/substrate/atenet:v1.0.0@sha256:04f7d93dc3fb3deda688137077226c12ce2da41cd4753adff708e3737dc59e20",
+        "resources": {}
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/envoy-dataplane@sha256:fc8e4c3ee9060a01153e4d4af571f3db294e60d536422e8a8c2996fa4a72bf8b",
+      "ghcr.io/agent-substrate/substrate/atenet@sha256:04f7d93dc3fb3deda688137077226c12ce2da41cd4753adff708e3737dc59e20"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "atenet-router-5b77db549c-kqkzz",
+    "uid": "a5ab8735-4cb6-4b1b-a540-0d454d4b5725",
+    "node": "node4",
+    "ip": "10.244.4.9",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "atenet-router",
+        "image": "ghcr.io/agent-substrate/substrate/atenet:v1.0.0@sha256:04f7d93dc3fb3deda688137077226c12ce2da41cd4753adff708e3737dc59e20",
+        "resources": {}
+      },
+      {
+        "name": "envoy",
+        "image": "ghcr.io/agent-substrate/substrate/envoy-dataplane:v1.0.0@sha256:fc8e4c3ee9060a01153e4d4af571f3db294e60d536422e8a8c2996fa4a72bf8b",
+        "resources": {}
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/atenet@sha256:04f7d93dc3fb3deda688137077226c12ce2da41cd4753adff708e3737dc59e20",
+      "ghcr.io/agent-substrate/substrate/envoy-dataplane@sha256:fc8e4c3ee9060a01153e4d4af571f3db294e60d536422e8a8c2996fa4a72bf8b"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "k8s-credential-provider-76967f66b6-6nxpf",
+    "uid": "6c95ada8-a7f5-4c39-8bbd-b418d9822991",
+    "node": "node3",
+    "ip": "10.244.3.6",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "k8s-credential-provider",
+        "image": "ghcr.io/agent-substrate/substrate/kubernetes-secrets:v1.0.0@sha256:21d494e2461d920bb03a66a0cdf574835c7d2e019b7941acef675ecff5702344",
+        "resources": {}
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/kubernetes-secrets@sha256:21d494e2461d920bb03a66a0cdf574835c7d2e019b7941acef675ecff5702344"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "postgres-0",
+    "uid": "37695d55-8852-4eab-8e17-784e373d69c5",
+    "node": "node1",
+    "ip": "10.244.1.4",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "postgres",
+        "image": "postgres:18-alpine@sha256:9a8afca54e7861fd90fab5fdf4c42477a6b1cb7d293595148e674e0a3181de15",
+        "resources": {
+          "limits": {
+            "cpu": "2",
+            "memory": "2Gi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "1Gi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "docker.io/library/postgres@sha256:9a8afca54e7861fd90fab5fdf4c42477a6b1cb7d293595148e674e0a3181de15"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "rustfs-56fcb6f968-jr4xg",
+    "uid": "9d82ee33-8606-4598-af5b-f5a360fbed0e",
+    "node": "node1",
+    "ip": "10.244.1.5",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "rustfs",
+        "image": "rustfs/rustfs:1.0.3@sha256:9ca9559533b537d10482fe923288b676ad08f92a7069d9a17327fbae3cab688b",
+        "resources": {}
+      }
+    ],
+    "image_ids": [
+      "docker.io/rustfs/rustfs@sha256:9ca9559533b537d10482fe923288b676ad08f92a7069d9a17327fbae3cab688b"
+    ]
+  },
+  {
+    "namespace": "ate-system",
+    "name": "rustfs-bucket-init-xjjvw",
+    "uid": "c3d38eaa-f1e5-45e1-99ce-10ef1a5bacf8",
+    "node": "node2",
+    "ip": "10.244.2.5",
+    "phase": "Succeeded",
+    "containers": [
+      {
+        "name": "create-bucket",
+        "image": "amazon/aws-cli:2.38.5@sha256:c8156a0e74e13929a42d7e60f0d4e14e7d28d980cd21822505d4bff80e5460c1",
+        "resources": {}
+      }
+    ],
+    "image_ids": [
+      "docker.io/amazon/aws-cli@sha256:c8156a0e74e13929a42d7e60f0d4e14e7d28d980cd21822505d4bff80e5460c1"
+    ]
+  },
+  {
+    "namespace": "ate-workers",
+    "name": "ax-workers-545ddc67b9-bjbmc",
+    "uid": "9eea0272-add0-4ea3-8b9f-47ff633825a0",
+    "node": "node1",
+    "ip": "10.244.1.7",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "worker",
+        "image": "ghcr.io/agent-substrate/substrate/ateworker-gvisor:v1.0.0@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17",
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "1Gi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+    ]
+  },
+  {
+    "namespace": "ate-workers",
+    "name": "cloudlab-node2-5d5564c44b-mfvxt",
+    "uid": "b77ab843-7220-435b-a292-4dea8092fc7c",
+    "node": "node2",
+    "ip": "10.244.2.8",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "worker",
+        "image": "ghcr.io/agent-substrate/substrate/ateworker-gvisor:v1.0.0@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17",
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "1Gi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+    ]
+  },
+  {
+    "namespace": "ate-workers",
+    "name": "cloudlab-node3-6b757bf8f8-lt9rs",
+    "uid": "84652d5e-3086-4d6c-9b9c-250cce5902d9",
+    "node": "node3",
+    "ip": "10.244.3.8",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "worker",
+        "image": "ghcr.io/agent-substrate/substrate/ateworker-gvisor:v1.0.0@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17",
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "1Gi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+    ]
+  },
+  {
+    "namespace": "ate-workers",
+    "name": "cloudlab-node4-797f7cd674-xjtlx",
+    "uid": "11d1a95a-d7ef-42fc-921a-a7e83d31373d",
+    "node": "node4",
+    "ip": "10.244.4.8",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "worker",
+        "image": "ghcr.io/agent-substrate/substrate/ateworker-gvisor:v1.0.0@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17",
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "1Gi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+    ]
+  },
+  {
+    "namespace": "ate-workers",
+    "name": "cloudlab-node5-859c65fdb6-nmsmr",
+    "uid": "6a52d430-9641-4df1-af77-661e05770b93",
+    "node": "node5",
+    "ip": "10.244.5.7",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "worker",
+        "image": "ghcr.io/agent-substrate/substrate/ateworker-gvisor:v1.0.0@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17",
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "1Gi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:f8987236c6256f58c4b2625e543b43f4ae4bdded6ee6821c03d966effb7c0f17"
+    ]
+  },
+  {
+    "namespace": "ax-system",
+    "name": "ax-postgres-0",
+    "uid": "f417cca0-3dfa-43dc-9c6d-d42507e9ca80",
+    "node": "node1",
+    "ip": "10.244.1.8",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "postgres",
+        "image": "postgres:17-alpine",
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "docker.io/library/postgres@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325"
+    ]
+  },
+  {
+    "namespace": "ax-system",
+    "name": "ax-server-c69dc8464-2lfgk",
+    "uid": "4478697d-8314-4834-8f69-283a799ccee5",
+    "node": "node3",
+    "ip": "10.244.3.9",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "ax-server",
+        "image": "ghcr.io/google/ax/ax-server@sha256:95737151ccc54fdb8d99a8a8674f11777d7b08b7108a7b80820a1c502bb71223",
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          }
+        }
+      }
+    ],
+    "image_ids": [
+      "ghcr.io/google/ax/ax-server@sha256:95737151ccc54fdb8d99a8a8674f11777d7b08b7108a7b80820a1c502bb71223"
+    ]
+  }
+]

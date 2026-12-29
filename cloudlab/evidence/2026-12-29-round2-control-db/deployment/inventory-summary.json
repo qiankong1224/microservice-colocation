@@ -1,0 +1,86 @@
+{
+  "node0": {
+    "status": "verified",
+    "nickname": "node0.qiankong-332470.UKY-CloudNetSys",
+    "private_ips": [
+      "10.10.1.1"
+    ],
+    "programs": {
+      "kubeadm": null,
+      "kubectl": null,
+      "containerd": null,
+      "docker": null
+    },
+    "owner": null
+  },
+  "node1": {
+    "status": "verified",
+    "nickname": "node1.qiankong-332470.UKY-CloudNetSys",
+    "private_ips": [
+      "10.10.1.2"
+    ],
+    "programs": {
+      "kubeadm": null,
+      "kubectl": null,
+      "containerd": null,
+      "docker": null
+    },
+    "owner": null
+  },
+  "node2": {
+    "status": "verified",
+    "nickname": "node2.qiankong-332470.UKY-CloudNetSys",
+    "private_ips": [
+      "10.10.1.3"
+    ],
+    "programs": {
+      "kubeadm": null,
+      "kubectl": null,
+      "containerd": null,
+      "docker": null
+    },
+    "owner": null
+  },
+  "node3": {
+    "status": "verified",
+    "nickname": "node3.qiankong-332470.UKY-CloudNetSys",
+    "private_ips": [
+      "10.10.1.4"
+    ],
+    "programs": {
+      "kubeadm": null,
+      "kubectl": null,
+      "containerd": null,
+      "docker": null
+    },
+    "owner": null
+  },
+  "node4": {
+    "status": "verified",
+    "nickname": "node4.qiankong-332470.UKY-CloudNetSys",
+    "private_ips": [
+      "10.10.1.5"
+    ],
+    "programs": {
+      "kubeadm": null,
+      "kubectl": null,
+      "containerd": null,
+      "docker": null
+    },
+    "owner": null
+  },
+  "node5": {
+    "status": "verified",
+    "nickname": "node5.qiankong-332470.UKY-CloudNetSys",
+    "private_ips": [
+      "10.10.1.6"
+    ],
+    "programs": {
+      "kubeadm": null,
+      "kubectl": null,
+      "containerd": null,
+      "docker": null
+    },
+    "owner": null
+  }
+}

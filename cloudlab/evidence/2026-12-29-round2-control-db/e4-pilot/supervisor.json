@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "completed_cells": [
+    "direct-0-aggregate",
+    "direct-0-row-analysis",
+    "direct-50-aggregate",
+    "direct-50-row-analysis",
+    "tool-near-agent-0-aggregate",
+    "tool-near-agent-0-row-analysis",
+    "tool-near-agent-50-aggregate",
+    "tool-near-agent-50-row-analysis",
+    "tool-near-db-0-aggregate",
+    "tool-near-db-0-row-analysis",
+    "tool-near-db-50-aggregate",
+    "tool-near-db-50-row-analysis",
+    "tool-remote-0-aggregate",
+    "tool-remote-0-row-analysis",
+    "tool-remote-50-aggregate",
+    "tool-remote-50-row-analysis"
+  ],
+  "paid_model_calls": 0
+}

@@ -1,0 +1,10 @@
+{
+  "namespace": "cl-policy-2d0c777e",
+  "uid": "6e8e5176-aaaf-4287-8285-f2ed7b8fbd68",
+  "pod_names": [
+    "client",
+    "server"
+  ],
+  "namespace_owner_checked": true,
+  "removed": true
+}

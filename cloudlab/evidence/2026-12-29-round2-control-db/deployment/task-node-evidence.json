@@ -1,0 +1,72 @@
+[
+  {
+    "task": "cloudlab-smoke-d245a965",
+    "worker_ip": "10.244.1.7",
+    "physical_node": "node1",
+    "event": {
+      "time": "2026-12-29T09:38:25.576606124Z",
+      "level": "INFO",
+      "msg": "task successfully resumed",
+      "name": "cloudlab-smoke-d245a965",
+      "actor": "cloudlab-smoke-d245a965",
+      "workerIP": "10.244.1.7",
+      "workspaceReady": true
+    }
+  },
+  {
+    "task": "cloudlab-smoke-b86419e6",
+    "worker_ip": "10.244.5.7",
+    "physical_node": "node5",
+    "event": {
+      "time": "2026-12-29T09:38:30.140451229Z",
+      "level": "INFO",
+      "msg": "task successfully resumed",
+      "name": "cloudlab-smoke-b86419e6",
+      "actor": "cloudlab-smoke-b86419e6",
+      "workerIP": "10.244.5.7",
+      "workspaceReady": true
+    }
+  },
+  {
+    "task": "cloudlab-smoke-6655ed35",
+    "worker_ip": "10.244.2.8",
+    "physical_node": "node2",
+    "event": {
+      "time": "2026-12-29T09:38:34.670359994Z",
+      "level": "INFO",
+      "msg": "task successfully resumed",
+      "name": "cloudlab-smoke-6655ed35",
+      "actor": "cloudlab-smoke-6655ed35",
+      "workerIP": "10.244.2.8",
+      "workspaceReady": true
+    }
+  },
+  {
+    "task": "cloudlab-smoke-81de95d6",
+    "worker_ip": "10.244.3.8",
+    "physical_node": "node3",
+    "event": {
+      "time": "2026-12-29T09:38:39.165482267Z",
+      "level": "INFO",
+      "msg": "task successfully resumed",
+      "name": "cloudlab-smoke-81de95d6",
+      "actor": "cloudlab-smoke-81de95d6",
+      "workerIP": "10.244.3.8",
+      "workspaceReady": true
+    }
+  },
+  {
+    "task": "cloudlab-smoke-d37d0e74",
+    "worker_ip": "10.244.4.8",
+    "physical_node": "node4",
+    "event": {
+      "time": "2026-12-29T09:38:39.416231998Z",
+      "level": "INFO",
+      "msg": "task successfully resumed",
+      "name": "cloudlab-smoke-d37d0e74",
+      "actor": "cloudlab-smoke-d37d0e74",
+      "workerIP": "10.244.4.8",
+      "workspaceReady": true
+    }
+  }
+]

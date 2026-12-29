@@ -4,6 +4,7 @@ No SSH, cluster changes, model credentials, dependency wheels or local configs.
 Read-only offline verification must finish before this publisher is invoked.
 """
 import argparse
+import csv
 import hashlib
 import io
 import json
@@ -81,7 +82,7 @@ def archive(root,output,deployment,state):
     evidence=output/'deployment';evidence.mkdir()
     for name in ('nodes.txt','pods.txt','pod-network.txt','flannel-source.json','probe-cleaned.txt'):
         if (deployment/name).is_file():copy(deployment/name,evidence/name)
-    for name in ('network-before.json','inventory-summary.json','deployment-probe-cleanup.json','round2-freeze-tests.log'):
+    for name in ('network-before.json','inventory-summary.json','deployment-probe-cleanup.json','round2-freeze-tests.log','round2-continuation-tests.log'):
         if (state/name).is_file():copy(state/name,evidence/name)
     runtime_path=Path((state/'ax-runtime-evidence-path').read_text().strip())
     for name in ('verification-task-identities.json','task-node-evidence.json','scope.txt','task-image.json','previous-verifier-compatibility.json','SUCCESS'):
@@ -125,8 +126,21 @@ API跨站点配置为node5/B，同站点配置为node3/A；同站点不等于同
 SQL Agent=node4，独立PostgreSQL=node1；Tool在node4/node1/node3或Direct。
 每次新建TLS连接；两负载分别是4行服务端聚合和10000行真实明细统计缩减。完整SQL结果hash与独立算术检查一致。
 48格顺序严格使用上一轮16格通过后冻结的计划；当前租约16格smoke和同版本校验通过后才放行。
-21个独立Task/actor UID、12个准备组，业务与准备/回收成本分开。对照见analysis/summary.csv、paired-direct.csv。
+21个独立Task/actor UID、12个准备组，准备与就绪后业务分开；最多同时2个实验Task。
+完整表见[e4-repeat/analysis/summary.csv](e4-repeat/analysis/summary.csv)、[逐区组与Direct的配对差](e4-repeat/analysis/paired-direct.csv)。
 
+每格三次的就绪后业务均值，单位ms：
+
+|方案|聚合0ms|聚合50ms|明细分析0ms|明细分析50ms|
+|---|---:|---:|---:|---:|
+'''
+    with (root/'e4-repeat/analysis/summary.csv').open() as file:
+        rows=list(csv.DictReader(file))
+    for scheme in ('Direct','Tool-near-agent','Tool-near-db','Tool-remote'):
+        values=[next(float(r['agent_end_to_end_ms_mean']) for r in rows if r['scheme']==scheme and r['load']==load and int(r['extra_rtt_ms'])==rtt)
+                for load in ('aggregate','row_analysis') for rtt in (0,50)]
+        text+='|'+scheme+'|'+'|'.join(f'{v:.2f}' for v in values)+'|\n'
+    text+='''
 ![E4三次重复](e4-repeat/figures/business.png)
 
 每格3次仍是描述性先导。API重启/缓存、实际共享代理、同机竞争和逐沙箱节流未完全隔离；没有逐RPC因果证明或普遍加速声明。
