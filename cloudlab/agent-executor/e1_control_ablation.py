@@ -63,26 +63,33 @@ def idle(c):
     return json.loads(m.remote(c,'node0',namespace['_final_state_script'](pools)))
 
 
-def api_move(c,node):
-    if node not in PROFILES.values():raise ValueError('Only the two preregistered API positions')
+def pin_component(c,namespace,name,node):
+    allowed={('ate-system','ate-api-server'):{'node3','node5'},('ate-system','atenet-egress'):{'node2'},
+             ('ate-system','atenet-router'):{'node4'},('ax-system','ax-server'):{'node3'}}
+    if node not in allowed.get((namespace,name),set()):raise ValueError('Only preregistered owned component positions')
     idle(c)
-    namespace=json.loads(m.cl.kube(c,['get','namespace','ate-system','-o','json']))
-    if namespace['metadata'].get('labels',{}).get('cloudlab-owner')!='colocation':raise ValueError('Unowned API namespace')
-    name='ate-api-server';before=json.loads(m.cl.kube(c,['get','deploy',name,'-n','ate-system','-o','json']))
-    if before['spec']['replicas']!=1:raise ValueError('One API replica required for controlled ablation')
+    metadata=json.loads(m.cl.kube(c,['get','namespace',namespace,'-o','json']))
+    if metadata['metadata'].get('labels',{}).get('cloudlab-owner')!='colocation':raise ValueError('Unowned component namespace')
+    before=json.loads(m.cl.kube(c,['get','deploy',name,'-n',namespace,'-o','json']))
+    if before['spec']['replicas']!=1:raise ValueError('One component replica required for controlled ablation')
     selector={'cloudlab-node':node};original=before['spec']['template']['spec'].get('nodeSelector')
     if original!=selector:
         patch=[{'op':'test','path':'/metadata/uid','value':before['metadata']['uid']},
                {'op':'add','path':'/spec/template/spec/nodeSelector','value':selector}]
-        m.cl.kube(c,['patch','deploy',name,'-n','ate-system','--type=json','-p',json.dumps(patch)])
-    m.cl.kube(c,['rollout','status','deploy/'+name,'-n','ate-system','--timeout=240s'])
+        m.cl.kube(c,['patch','deploy',name,'-n',namespace,'--type=json','-p',json.dumps(patch)])
+    m.cl.kube(c,['rollout','status','deploy/'+name,'-n',namespace,'--timeout=240s'])
     labels=','.join(k+'='+v for k,v in before['spec']['selector']['matchLabels'].items())
-    pods=json.loads(m.cl.kube(c,['get','pods','-n','ate-system','-l',labels,'-o','json']))['items']
+    pods=json.loads(m.cl.kube(c,['get','pods','-n',namespace,'-l',labels,'-o','json']))['items']
     ready=[p for p in pods if not p['metadata'].get('deletionTimestamp') and p['status'].get('phase')=='Running'
            and p['status'].get('containerStatuses') and all(x.get('ready') for x in p['status']['containerStatuses'])]
-    if len(ready)!=1 or ready[0]['spec']['nodeName']!=node:raise ValueError('API physical placement not verified')
-    return {'deployment':name,'deployment_uid':before['metadata']['uid'],'selector_before':original,'selector_after':selector,
+    if len(ready)!=1 or ready[0]['spec']['nodeName']!=node:raise ValueError('Component physical placement not verified')
+    return {'namespace':namespace,'deployment':name,'deployment_uid':before['metadata']['uid'],'selector_before':original,'selector_after':selector,
             'pod':ready[0]['metadata']['name'],'pod_uid':ready[0]['metadata']['uid'],'node':node,'quiescent_before_move':True}
+
+
+def api_move(c,node):
+    if node not in PROFILES.values():raise ValueError('Only the two preregistered API positions')
+    return pin_component(c,'ate-system','ate-api-server',node)
 
 
 def other_infrastructure(rows):
@@ -111,6 +118,10 @@ def prepare(c,root):
     baseline=json.loads(Path(c['NETWORK_BASELINE']).read_text());save(root/'initial-guard.json',guard(c,baseline))
     m.remote(c,'node0',f"from pathlib import Path;p=Path('{m.REMOTE}/credentials');p.mkdir(mode=0o700,exist_ok=True);p.chmod(0o700)")
     m.prepare(c,Path('/tmp/colocation-placement-helper'));save(root/'runtime-prepared.json',control.prepare(c))
+    pins=[]
+    for namespace,name,node in [('ate-system','atenet-egress','node2'),('ate-system','atenet-router','node4'),('ax-system','ax-server','node3')]:
+        pins.append(pin_component(c,namespace,name,node))
+    save(root/'initial-component-pins.json',pins)
     save(root/'api-initial-baseline.json',api_move(c,'node5'))
     save(root/'infrastructure-baseline.json',campaign.infrastructure(c))
     ns,ips=campaign.probes(c,root,create=True);save(root/'probes.json',{'namespace':ns,'ips':ips})
@@ -186,11 +197,33 @@ def run(c,root,validation=False):
         save(root/(('smoke' if validation else 'formal')+'-final-guard.json'),guard(c,baseline))
 
 
+def cleanup(c,root):
+    frozen=json.loads((root/'freeze.json').read_text())
+    if frozen['lease_expires_at']!=c['EXPIRES_AT']:raise ValueError('Cleanup lease differs from the recorded experiment')
+    baseline=json.loads(Path(c['NETWORK_BASELINE']).read_text());guard(c,baseline)
+    api=api_move(c,'node5');probe=json.loads((root/'probes.json').read_text());name=probe['namespace']
+    expected='e1-probes-'+hashlib.sha256(str(root).encode()).hexdigest()[:10]
+    if name!=expected:raise ValueError('Probe namespace identity differs')
+    text=m.cl.kube(c,['get','namespace',name,'--ignore-not-found','-o','json'])
+    if text.strip():
+        obj=json.loads(text);labels=obj['metadata'].get('labels',{})
+        if labels.get('cloudlab-owner')!='colocation' or labels.get('cloudlab-e1')!=root.name:raise ValueError('Probe namespace ownership differs')
+        pods=json.loads(m.cl.kube(c,['get','pods','-n',name,'-o','json']))['items']
+        if any(p['metadata']['name'] not in e1_netem.SITES or p['spec'].get('nodeName')!=p['metadata']['name'] for p in pods):raise ValueError('Unexpected resource in owned probe namespace')
+        m.cl.kube(c,['delete','namespace',name,'--wait=true','--timeout=90s'])
+    save(root/'probe-cleanup.json',{'namespace':name,'removed':True,'api_restored':api,'guard':guard(c,baseline),'idle':idle(c)})
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=('prepare','validate','run'));p.add_argument('--config',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=('prepare','validate','run','cleanup'));p.add_argument('--config',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     signal.signal(signal.SIGTERM,lambda *_:(_ for _ in ()).throw(SystemExit('SIGTERM: preserve cleanup')))
-    c=campaign.configure(a.config,a.output);root=Path(c['E1_ROOT'])
+    if a.action=='cleanup':
+        c=m.cl.config(a.config);root=a.output.resolve()
+        if dt.datetime.fromisoformat(c['EXPIRES_AT'])<=dt.datetime.now(dt.timezone.utc):raise ValueError('Lease expired; never contact reassigned nodes')
+        if not root.is_relative_to(REPO/'cloudlab/results'):raise ValueError('Owned local experiment directory required')
+    else:c=campaign.configure(a.config,a.output);root=Path(c['E1_ROOT'])
     with control.Connections(c) as rpc:
         c['_rpc']=rpc
         if a.action=='prepare':prepare(c,root)
+        elif a.action=='cleanup':cleanup(c,root)
         else:run(c,root,validation=a.action=='validate')

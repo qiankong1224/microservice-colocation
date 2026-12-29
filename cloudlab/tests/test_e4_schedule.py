@@ -4,9 +4,11 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'agent-executor'))
 import e4_schedule as s
+import e4_campaign as campaign
 
 
 class E4ScheduleTests(unittest.TestCase):
@@ -35,6 +37,18 @@ class E4ScheduleTests(unittest.TestCase):
         cells=s.cells();self.assertEqual(len(cells),16)
         self.assertEqual(cells[0]['cell'],'direct-0-aggregate');self.assertEqual(cells[-1]['cell'],'tool-remote-50-row-analysis')
         self.assertTrue(all(c['block']==0 for c in cells))
+
+    def test_repeat_requires_current_lease_physical_validation_before_remote_work(self):
+        root=Path('/must-not-create');artifact=Path('/must-not-read')
+        repo=Path(__file__).resolve().parents[1]
+        plan=repo/'evidence/2026-12-29-p2-offline/e4-future-repeat-plan.json'
+        with patch.object(campaign.m,'remote') as remote:
+            with self.assertRaisesRegex(ValueError,'physical validation required'):
+                campaign.prepare({},root,artifact,kind='repeat',repeat_plan=plan)
+            with self.assertRaisesRegex(ValueError,'different-lease'):
+                campaign.prepare({'EXPIRES_AT':'2099-01-01T00:00:00+00:00'},root,artifact,kind='repeat',repeat_plan=plan,
+                    validated_pilot=repo/'evidence/2026-12-29-e4-tool-db')
+            remote.assert_not_called()
 
 
 if __name__=='__main__':unittest.main()
