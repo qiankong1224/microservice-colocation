@@ -185,6 +185,8 @@ def verification_image(c):
 
 
 def verify(c,out):
+    expected=set(c.get('AX_WORKER_NODES','node1 node2').split())
+    if not expected or not expected<=set(cl.NODES[1:]):raise ValueError('Explicit physical worker nodes required')
     image=verification_image(c)
     (out/'task-image.json').write_text(json.dumps({
         'selected_image':image,'release_default_image':DEFAULT_VERIFY_IMAGE,
@@ -212,11 +214,11 @@ curl --fail --silent --show-error http://127.0.0.1:18080/healthz
     (out/'health.txt').write_text(shell(c,commands,True).stdout)
     pods=json.loads(cl.kube(c,['get','pods','-n','ate-workers','-o','json']))
     live=[p for p in pods['items'] if not p['metadata'].get('deletionTimestamp') and any(x['type']=='Ready' and x['status']=='True' for x in p['status'].get('conditions',[]))]
-    assert {p['spec']['nodeName'] for p in live}=={'node1','node2'}, 'Workers must be Ready on both physical nodes'
+    assert {p['spec']['nodeName'] for p in live}==expected and len(live)==len(expected), 'One Ready worker per declared physical node required'
     (out/'worker-pods.json').write_text(json.dumps(pods,indent=2))
     # Two concurrent bounded runtime tasks, no paid LLM API calls. With 512Mi per
     # actor plus sandbox overhead a 1Gi worker cannot host both at once.
-    names=['cloudlab-smoke-'+uuid.uuid4().hex[:8] for _ in range(2)]
+    names=['cloudlab-smoke-'+uuid.uuid4().hex[:8] for _ in expected]
     tasks=[]
     for name in names:
         tasks.append({'apiVersion':'ax.io/v1alpha1','kind':'Task','metadata':{'name':name,'atespace':'default'},'spec':{
@@ -224,14 +226,23 @@ curl --fail --silent --show-error http://127.0.0.1:18080/healthz
                        'resources':{'limits':{'cpu':'500m','memory':'512Mi'}}},
             'commands':['sh','-c','echo cloudlab-agent-smoke; sleep 300'],'debug':True}})
     payload=yaml.safe_dump_all(tasks)
-    script=f'''export KUBECONFIG=/etc/kubernetes/admin.conf
+    apply=f'''export KUBECONFIG=/etc/kubernetes/admin.conf
 {AX} apply -f - <<'CLOUDLAB_TASK'
 {payload}CLOUDLAB_TASK
 '''
+    (out/'tasks.yaml').write_text(payload)
+    shell(c,apply,True)
+    identities={}
+    for name in names:
+        raw=shell(c,f'export KUBECONFIG=/etc/kubernetes/admin.conf\n{AX} get task {name}\n',True).stdout
+        task=yaml.safe_load(raw)
+        if task['metadata']['name']!=name or not task['metadata'].get('uid'):raise ValueError('Created task identity missing')
+        identities[name]=task['metadata']['uid']
+    (out/'verification-task-identities.json').write_text(json.dumps(identities,indent=2)+'\n')
+    script='export KUBECONFIG=/etc/kubernetes/admin.conf\n'
     for name in names: script+=f'{AX} resume task {name}\n'
     for name in names:
         script+=f'{AX} describe task {name}\n{AX} ssh {name} -- sh -c '+shlex.quote('echo runtime-ok; uname -a; ls -la /workspace')+' </dev/null\n'
-    (out/'tasks.yaml').write_text(payload)
     try:
         output=shell(c,script,True).stdout
         (out/'tasks.txt').write_text(output)
@@ -248,8 +259,8 @@ curl --fail --silent --show-error http://127.0.0.1:18080/healthz
                 correlation.append({'task':event['name'],'worker_ip':ip,'physical_node':by_ip.get(ip),'event':event})
         (out/'task-node-evidence.json').write_text(json.dumps(correlation,indent=2))
         proven={e['physical_node'] for e in correlation if e['physical_node']}
-        assert proven=={'node1','node2'}, 'Two physical task placements must be proved by logs and Pod mapping'
-        (out/'scope.txt').write_text('Two Ready physical worker nodes verified; two runtime tasks executed. Task physical-node correlation: '+str(sorted(proven))+'; only this recorded mapping is evidence, no unobserved migration claim.\n')
+        assert proven==expected, 'All declared physical task placements must be proved by logs and Pod mapping'
+        (out/'scope.txt').write_text(str(len(expected))+' Ready physical worker nodes verified; '+str(len(names))+' runtime tasks executed. Task physical-node correlation: '+str(sorted(proven))+'; only this recorded mapping is evidence, no unobserved migration claim.\n')
     except subprocess.CalledProcessError as error:
         (out/'task-error.txt').write_text((error.stdout or '')+'\n'+(error.stderr or ''))
         raise
@@ -259,6 +270,10 @@ curl --fail --silent --show-error http://127.0.0.1:18080/healthz
             try:
                 text=shell(c,f'export KUBECONFIG=/etc/kubernetes/admin.conf\n{AX} suspend task {name}\n{AX} describe task {name}\n',True).stdout
                 (out/(name+'-suspended.txt')).write_text(text)
+                if c.get('AX_VERIFY_DELETE_TASKS')=='yes':
+                    raw=shell(c,f'export KUBECONFIG=/etc/kubernetes/admin.conf\n{AX} get task {name}\n',True).stdout
+                    if yaml.safe_load(raw)['metadata']['uid']!=identities[name]:raise ValueError('Task identity changed; never delete')
+                    shell(c,f'export KUBECONFIG=/etc/kubernetes/admin.conf\n{AX} delete task {name}\n',True)
             except subprocess.CalledProcessError as error:
                 (out/(name+'-cleanup-error.txt')).write_text(error.stderr or 'Suspend failed; inspect task before continuing')
                 cleanup_errors.append(name)

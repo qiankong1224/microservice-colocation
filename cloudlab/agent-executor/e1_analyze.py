@@ -16,9 +16,10 @@ from task8_scale_repeat import timeline
 from task8_measure import counter_delta
 
 
-def verify(root,event,plan):
+def verify(root,event,plan,*,ablation=False):
     measured=event['result'];run=measured['run_id'];folder=root/'formal'/run
-    if measured['plan_sha256']!=hashlib.sha256((root/'frozen/plan.json').read_bytes()).hexdigest():raise ValueError('Frozen plan digest mismatch')
+    plan_path=root/'plan.json' if ablation else root/'frozen/plan.json'
+    if measured['plan_sha256']!=hashlib.sha256(plan_path.read_bytes()).hexdigest():raise ValueError('Frozen plan digest mismatch')
     record=json.loads((folder/'scale-result.json').read_text());audit=json.loads((folder/'session.json').read_text())
     if measured!=json.loads((folder/'scale-measurement.json').read_text()):raise ValueError('Journal/measurement mismatch')
     if record['mode']!='scripted' or measured['status']!='ok' or not record['valid'] or not record['cleanup_ok']:
@@ -56,15 +57,20 @@ def verify(root,event,plan):
     if len(calibration)!=40 or any(abs(x['increase_ms']-x['expected_increase_ms'])>3 for x in calibration):raise ValueError('Host/Pod RTT validation failed')
     if len(record['messages'])!=14:raise ValueError('Changed DAG message count')
     graph={(x['source'],x['destination']):{'messages':1,'envelope_bytes':x['message_bytes']} for x in record['messages']}
-    score=e1_plan.score(expected,graph,plan['topology'],plan['compute_ms'],event['extra_rtt_ms'])
+    if ablation:
+        cross=lambda a,b:(a in ('node4','node5'))!=(b in ('node4','node5'))
+        score={'cross_actor_envelope_bytes':sum(v['envelope_bytes'] for (a,b),v in graph.items() if expected[a]!=expected[b]),
+               'cross_site_actor_bytes':sum(v['envelope_bytes'] for (a,b),v in graph.items() if cross(expected[a],expected[b]))}
+    else:score=e1_plan.score(expected,graph,plan['topology'],plan['compute_ms'],event['extra_rtt_ms'])
     trace=timeline(folder)
     row={'run_id':run,'block':event['block'],'strategy':event['strategy'],'extra_rtt_ms':event['extra_rtt_ms'],
          'questions_passed':checks['questions_passed'],'api_calls':0,'workflow_ms':record['workflow']['elapsed_ms'],
          'controller_wall_ms':record['controller_wall_ms'],'startup_ms':record['startup_to_peer_ready_ms'],
          'barrier_ms':record['pre_workflow_barrier_ms'],'lifecycle_ms':record['lifecycle_total_ms'],'cleanup_ms':audit['cleanup_ms'],
          'private_nic_tx_bytes':measured['private_nic_tx_bytes'],'private_nic_rx_bytes':measured['private_nic_rx_bytes'],
-         'predicted_workflow_ms':plan['strategies'][event['strategy']][str(event['extra_rtt_ms'])+'ms']['predicted_workflow_ms'],
+         **({} if ablation else {'predicted_workflow_ms':plan['strategies'][event['strategy']][str(event['extra_rtt_ms'])+'ms']['predicted_workflow_ms']}),
          **{k:v for k,v in score.items() if not k.startswith('predicted_')}}
+    if ablation:row.update(api_profile=event['api_profile'],api_node=event['api_node'])
     for n,v in deltas.items():
         row[n+'_cpu_busy_percent']=v['node_cpu_busy_percent'];row[n+'_tx_bytes']=v['tx_bytes']
         row[n+'_mem_available_before']=measured['counter_before'][n]['memory_bytes']['MemAvailable']

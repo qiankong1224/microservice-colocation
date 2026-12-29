@@ -16,8 +16,7 @@ from placement import task_nodes
 from e4_data import QUERIES,reference
 from e4_database import Database
 from e4_runtime import E4Session
-
-SCHEMES={'Direct':None,'Tool-near-agent':'node4','Tool-near-db':'node1','Tool-remote':'node3'}
+from e4_schedule import SCHEMES,groups
 
 
 class E4Connection(Connection):
@@ -79,12 +78,16 @@ print(json.dumps({'unauthorized_tcp_allowed':allowed}),flush=True)
 def main():
     p=argparse.ArgumentParser();p.add_argument('--context',required=True);p.add_argument('--outdir',type=Path,required=True)
     p.add_argument('--exclusive-pools',action='store_true');p.add_argument('--bundle',type=Path,required=True)
-    p.add_argument('--bundle-sha256',required=True);p.add_argument('--expires-at',required=True);a=p.parse_args();a.layout='split'
+    p.add_argument('--bundle-sha256',required=True);p.add_argument('--expires-at',required=True)
+    p.add_argument('--repeat-plan',type=Path);a=p.parse_args();a.layout='split'
+    schedule=json.loads(a.repeat_plan.read_text()) if a.repeat_plan else None
+    planned=groups(schedule)
     if dt.datetime.fromisoformat(a.expires_at)-dt.datetime.now(dt.timezone.utc)<dt.timedelta(hours=2):raise ValueError('E4 requires two hours including cleanup reserve')
     if hashlib.sha256(a.bundle.read_bytes()).hexdigest()!=a.bundle_sha256:raise ValueError('Dependency SHA mismatch')
     a.outdir.mkdir(parents=True,exist_ok=False);output=a.outdir/'results.json'
     report={'status':'starting','paid_model_calls':0,'samples':[],'setup':[],'started_at':dt.datetime.now(dt.timezone.utc).isoformat(),
-        'scope':'16-cell functionality/performance pilot; one repetition per cell; scripted SQL selection only',
+        'scope':'48-cell three-block repetition; scripted SQL selection only' if schedule else '16-cell functionality/performance pilot; one repetition per cell; scripted SQL selection only',
+        'repeat_plan_sha256':hashlib.sha256(a.repeat_plan.read_bytes()).hexdigest() if a.repeat_plan else None,
         'conditions':{'schemes':list(SCHEMES),'loads':list(QUERIES),'extra_cross_site_rtt_ms':[0,50],'copies':500}}
     save(output,report)
     try:
@@ -93,13 +96,14 @@ def main():
             with Database(session) as db:
                 report['database']=db.public;report['unauthorized_network_probe']=db_network_probe(session,db)
                 session.database_policy(db.host,relay);save(output,report)
-                for scheme,node in SCHEMES.items():
-                    agent=tool=None;agent_conn=tool_conn=None;setup={'scheme':scheme,'tasks':[]}
+                for group in planned:
+                    scheme=group['scheme'];node=SCHEMES[scheme];prefix=(f"b{group['block']}-" if group['block'] else '')
+                    agent=tool=None;agent_conn=tool_conn=None;setup={'scheme':scheme,'block':group['block'],'setup_group':group['setup_group'],'tasks':[]}
                     try:
-                        before=time.monotonic();agent,_=session.create_role(scheme.lower()+'-agent','node4',node is None)
+                        before=time.monotonic();agent,_=session.create_role(prefix+scheme.lower()+'-agent','node4',node is None)
                         session.resume_owned(agent);setup['tasks'].append({'name':agent,**prepare(session,agent,'Data',a.bundle,a.bundle_sha256)})
                         if node is not None:
-                            tool,_=session.create_role(scheme.lower()+'-tool',node,True);session.resume_owned(tool)
+                            tool,_=session.create_role(prefix+scheme.lower()+'-tool',node,True);session.resume_owned(tool)
                             setup['tasks'].append({'name':tool,**prepare(session,tool,'Data',a.bundle,a.bundle_sha256)})
                         for task,role in ((agent,'Direct' if node is None else 'Agent'),*([(tool,'Tool')] if tool else [])):
                             session.upload_text(task,'e4_tool.py',Path(__file__).with_name('e4_tool.py').read_text(),durable=True)
@@ -126,12 +130,14 @@ def main():
                         else:raise ValueError('SQL selector allowlist failed')
                         report['setup'].append(setup);save(output,report)
                         setup['database_resources_before']=db.resources()
-                        for rtt in (0,50):
-                            for load in QUERIES:
-                                cell=scheme.lower()+'-'+str(rtt)+'-'+load.replace('_','-')
+                        for network in group['rtt_groups']:
+                            rtt=network['rtt']
+                            for condition in network['cells']:
+                                load=condition['load'];cell=condition['cell']
                                 if tool_conn and tool_conn.call('health')[0]['background_error'] is not None:raise ValueError('SQL Tool relay worker failed')
                                 ready={'cell':cell,'scheme':scheme,'load':load,'extra_rtt_ms':rtt,'placement':places,
-                                       'group_first':load=='aggregate','group_last':load=='row_analysis'}
+                                       'group_first':condition['group_first'],'group_last':condition['group_last'],
+                                       'block':group['block'],'setup_group':group['setup_group'],'network_group':network['network_group']}
                                 save(a.outdir/('READY-'+cell+'.json'),ready)
                                 wait(a.outdir/('GO-'+cell),a)
                                 observed,rpc_ms=agent_conn.call('work',load=load,work_id='e4-'+cell)
@@ -140,7 +146,7 @@ def main():
                                 report['samples'].append(row);save(output,report);save(a.outdir/('DONE-'+cell+'.json'),row)
                                 wait(a.outdir/('COUNTERS-'+cell),a,120)
                                 print(json.dumps({'event':'cell','cell':cell,'correct':True}),flush=True)
-                            wait(a.outdir/('NETWORK-RESTORED-'+scheme.lower()+'-'+str(rtt)),a,120)
+                            wait(a.outdir/('NETWORK-RESTORED-'+network['network_group']),a,120)
                         setup['database_resources_after']=db.resources();save(output,report)
                     finally:
                         if agent_conn:agent_conn.close()

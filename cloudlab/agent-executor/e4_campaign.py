@@ -14,9 +14,10 @@ import task8_measure as m
 import task8_scale_control as control
 from e4_data import QUERIES,reference
 from e4_run import SCHEMES
+import e4_schedule
 
 HERE=Path(__file__).resolve().parent
-FILES=['ax_runtime.py','bounded_runtime.py','task8_native.py','placement.py','relay.py','e2_run.py','e2_tool.py',
+FILES=['ax_runtime.py','bounded_runtime.py','task8_native.py','placement.py','relay.py','e2_run.py','e2_tool.py','e4_schedule.py',
        'e4_runtime.py','e4_database.py','e4_data.py','task7_data.py','e4_tool.py','e4_run.py','e4_tls_probe.py']
 
 
@@ -29,14 +30,18 @@ def cells():
             for scheme in SCHEMES for rtt in (0,50) for load in QUERIES]
 
 
-def prepare(c,root,artifact,kind='pilot'):
-    if kind not in ('pilot','tls-diagnostic'):raise ValueError('Explicit E4 scope required')
+def prepare(c,root,artifact,kind='pilot',repeat_plan=None):
+    if kind not in ('pilot','tls-diagnostic','repeat'):raise ValueError('Explicit E4 scope required')
+    if (kind=='repeat')!=(repeat_plan is not None):raise ValueError('Repeat scope requires explicit frozen plan')
+    schedule=json.loads(repeat_plan.read_text()) if repeat_plan else None
+    planned=e4_schedule.cells(schedule) if kind!='tls-diagnostic' else []
     if dt.datetime.fromisoformat(c['EXPIRES_AT'])-dt.datetime.now(dt.timezone.utc)<dt.timedelta(hours=3):raise ValueError('New E4 pilot requires three hours including cleanup')
     root=root.absolute();root.mkdir(parents=True,mode=0o700,exist_ok=False)
     original=json.loads(artifact.read_text());remote=m.REMOTE+'/e4-'+hashlib.sha256(str(root).encode()).hexdigest()[:12]
     data=io.BytesIO()
     with tarfile.open(fileobj=data,mode='w:gz') as t:
         for name in FILES:t.add(HERE/name,arcname=name)
+        if repeat_plan:t.add(repeat_plan,arcname='repeat-plan.json')
     m.remote(c,'node0',f'''from pathlib import Path
 import sys,tarfile,os,hashlib
 assert Path('{m.REMOTE}/owner').read_text().strip()=='colocation-cloudlab-v1'
@@ -47,7 +52,8 @@ with tarfile.open(fileobj=sys.stdin.buffer,mode='r|gz') as t:t.extractall(p/'cod
 ''',data.getvalue(),timeout=60)
     record={'root':str(root),'remote':remote,'sources':{n:hashlib.sha256((HERE/n).read_bytes()).hexdigest() for n in FILES},
         'dependency_bundle_sha256':original['dependency_bundle_sha256'],'lease_expires_at':c['EXPIRES_AT'],
-        'kind':kind,'planned_cells':cells() if kind=='pilot' else [],'scope':'One repetition per cell, descriptive pilot; no paid models' if kind=='pilot' else 'Connection-only classified TLS probe, not performance data',
+        'kind':kind,'planned_cells':planned,'repeat_plan_sha256':hashlib.sha256(repeat_plan.read_bytes()).hexdigest() if repeat_plan else None,
+        'scope':'Three complete repeated blocks; no paid models' if kind=='repeat' else 'One repetition per cell, descriptive pilot; no paid models' if kind=='pilot' else 'Connection-only classified TLS probe, not performance data',
         'frozen_at':dt.datetime.now(dt.timezone.utc).isoformat()}
     save(root/'prepared.json',record);return record
 
@@ -55,12 +61,15 @@ with tarfile.open(fileobj=sys.stdin.buffer,mode='r|gz') as t:t.extractall(p/'cod
 def launch(c,prepared,driver='e4_run.py'):
     if driver not in ('e4_run.py','e4_tls_probe.py'):raise ValueError('Owned E4 driver required')
     remote=prepared['remote']
+    repeat_args=['--repeat-plan',remote+'/code/repeat-plan.json'] if prepared.get('kind')=='repeat' else []
     record=json.loads(m.remote(c,'node0',f'''from pathlib import Path
-import subprocess,os,json
+import subprocess,os,json,hashlib
 p=Path({remote!r});assert not (p/'controller.json').exists()
+for name,digest in {prepared['sources']!r}.items():assert hashlib.sha256((p/'code'/name).read_bytes()).hexdigest()==digest
+if {prepared.get('repeat_plan_sha256')!r}:assert hashlib.sha256((p/'code/repeat-plan.json').read_bytes()).hexdigest()=={prepared.get('repeat_plan_sha256')!r}
 context=subprocess.check_output(['kubectl','--kubeconfig=/etc/kubernetes/admin.conf','config','current-context'],text=True).strip()
 args=['python3','-u',str(p/'code'/{driver!r}),'--context',context,'--outdir',str(p/'results'),'--exclusive-pools',
- '--bundle',str(p/'dependencies.tar.gz'),'--bundle-sha256',{prepared['dependency_bundle_sha256']!r},'--expires-at',{c['EXPIRES_AT']!r}]
+ '--bundle',str(p/'dependencies.tar.gz'),'--bundle-sha256',{prepared['dependency_bundle_sha256']!r},'--expires-at',{c['EXPIRES_AT']!r}]+{repeat_args!r}
 with (p/'controller.log').open('xb') as log:
  process=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True,
   env={{**os.environ,'KUBECONFIG':'/etc/kubernetes/admin.conf'}})
@@ -117,13 +126,14 @@ def run(c,root,prepared):
             namespace,ips=probes.probes(c,root,create=True)
             baseline=probes.ping_matrix(c,namespace,ips);save(root/'rtt-baseline.json',baseline)
             launch(c,prepared);launched=True
-            for cell in cells():
+            for cell in prepared.get('planned_cells') or cells():
                 ready=wait(c,prepared['remote'],'READY-'+cell['cell']+'.json',1200)
                 if any(ready[k]!=cell[k] for k in ('cell','scheme','load','group_first','group_last')) or ready['extra_rtt_ms']!=cell['rtt']:raise ValueError('Frozen cell identity differs')
                 if cell['group_first']:
                     if shape is not None:raise ValueError('Previous private netem not restored')
                     targets=e1_netem.inspect(c)
-                    shape=e1_netem.Shaping(c,targets,cell['rtt'],root/('netem-'+cell['scheme'].lower()+'-'+str(cell['rtt'])))
+                    network_group=cell.get('network_group',cell['scheme'].lower()+'-'+str(cell['rtt']))
+                    shape=e1_netem.Shaping(c,targets,cell['rtt'],root/('netem-'+network_group))
                     shape.apply()
                     current=probes.ping_matrix(c,namespace,ips)
                     checks=probes.check_rtt(baseline,current,cell['rtt'])
@@ -143,7 +153,7 @@ def run(c,root,prepared):
                 print(json.dumps({'event':'cell','cell':cell['cell'],'correct':True}),flush=True)
                 if cell['group_last']:
                     shape.close();shape=None
-                    mark(c,prepared['remote'],'NETWORK-RESTORED-'+cell['scheme'].lower()+'-'+str(cell['rtt']))
+                    mark(c,prepared['remote'],'NETWORK-RESTORED-'+cell.get('network_group',cell['scheme'].lower()+'-'+str(cell['rtt'])))
             result=wait(c,prepared['remote'],'results.json',240)
             # Results exist from startup; explicitly wait for cleanup completion.
             deadline=time.monotonic()+360
@@ -167,8 +177,8 @@ def run(c,root,prepared):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--config',type=Path,required=True);p.add_argument('--outdir',type=Path,required=True)
-    p.add_argument('--artifact-prepared',type=Path,required=True);a=p.parse_args();c=m.cl.config(a.config)
-    prepared=prepare(c,a.outdir,a.artifact_prepared);run(c,a.outdir,prepared)
+    p.add_argument('--artifact-prepared',type=Path,required=True);p.add_argument('--repeat-plan',type=Path);a=p.parse_args();c=m.cl.config(a.config)
+    prepared=prepare(c,a.outdir,a.artifact_prepared,kind='repeat' if a.repeat_plan else 'pilot',repeat_plan=a.repeat_plan);run(c,a.outdir,prepared)
 
 
 if __name__=='__main__':main()
