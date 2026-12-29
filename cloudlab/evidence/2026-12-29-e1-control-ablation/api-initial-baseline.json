@@ -1,0 +1,13 @@
+{
+  "namespace": "ate-system",
+  "deployment": "ate-api-server",
+  "deployment_uid": "90bf735c-90c4-42f8-aad4-17dcfe0f7a52",
+  "selector_before": null,
+  "selector_after": {
+    "cloudlab-node": "node5"
+  },
+  "pod": "ate-api-server-75876ccf99-7lnnk",
+  "pod_uid": "25a68c7b-7a4c-495f-a573-5c23e0f12240",
+  "node": "node5",
+  "quiescent_before_move": true
+}

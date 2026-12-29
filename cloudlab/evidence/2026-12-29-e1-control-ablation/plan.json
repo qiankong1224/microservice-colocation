@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "actor_count": 9,
+  "fixture_copies": 100,
+  "capacities": {
+    "node1": 1,
+    "node2": 2,
+    "node3": 2,
+    "node4": 2,
+    "node5": 2
+  },
+  "strategies": {
+    "staged": {
+      "placement": {
+        "coordinator": "node1",
+        "sql_region": "node2",
+        "sql_product": "node2",
+        "sql_day": "node3",
+        "validator": "node3",
+        "analysis_region": "node4",
+        "analysis_product": "node4",
+        "analysis_day": "node5",
+        "report": "node5"
+      }
+    },
+    "balanced_random": {
+      "placement": {
+        "analysis_day": "node1",
+        "analysis_product": "node2",
+        "sql_day": "node2",
+        "sql_region": "node3",
+        "coordinator": "node3",
+        "sql_product": "node4",
+        "analysis_region": "node4",
+        "report": "node5",
+        "validator": "node5"
+      }
+    },
+    "actor_cut": {
+      "placement": {
+        "report": "node1",
+        "coordinator": "node2",
+        "validator": "node2",
+        "sql_region": "node3",
+        "analysis_region": "node3",
+        "sql_product": "node4",
+        "analysis_product": "node4",
+        "sql_day": "node5",
+        "analysis_day": "node5"
+      }
+    },
+    "network_aware": {
+      "placement": {
+        "coordinator": "node1",
+        "report": "node2",
+        "validator": "node2",
+        "sql_day": "node3",
+        "analysis_day": "node3",
+        "sql_region": "node4",
+        "analysis_region": "node4",
+        "sql_product": "node5",
+        "analysis_product": "node5"
+      }
+    }
+  },
+  "layout_source": "cloudlab/evidence/2026-12-28-e1-six-node/plan.json",
+  "layout_source_sha256": "31e231a9a792f77b8f84e7974efb57febd48253752183357cc45d10b977d672d",
+  "scope": "Only historical role-to-node layouts copied; no historical calibration or performance predictions"
+}

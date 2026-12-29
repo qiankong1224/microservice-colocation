@@ -1,0 +1,128 @@
+{
+  "status": "failed",
+  "phase": "recovery-e1-probes",
+  "paid_model_calls": 0,
+  "lease_expires_at": "2026-12-30T08:32:00+08:00",
+  "source_git": "37bb860148bf955396c0b9d33c773838e6ba683a",
+  "events": [
+    {
+      "utc": "2026-12-29T09:41:15.164187+00:00",
+      "phase": "initial",
+      "event": "lease_checked"
+    },
+    {
+      "utc": "2026-12-29T09:41:37.987156+00:00",
+      "phase": "e1-prepare",
+      "event": "started"
+    },
+    {
+      "utc": "2026-12-29T09:41:37.987861+00:00",
+      "phase": "e1-prepare",
+      "event": "launched",
+      "pid": 717117
+    },
+    {
+      "utc": "2026-12-29T09:45:15.277940+00:00",
+      "phase": "e1-prepare",
+      "event": "completed"
+    },
+    {
+      "utc": "2026-12-29T09:45:15.278221+00:00",
+      "phase": "e1-validate",
+      "event": "started"
+    },
+    {
+      "utc": "2026-12-29T09:45:15.287730+00:00",
+      "phase": "e1-validate",
+      "event": "launched",
+      "pid": 718814
+    },
+    {
+      "utc": "2026-12-29T10:10:34.222852+00:00",
+      "phase": "e1-validate",
+      "event": "completed"
+    },
+    {
+      "utc": "2026-12-29T10:10:34.223067+00:00",
+      "phase": "e1-run",
+      "event": "started"
+    },
+    {
+      "utc": "2026-12-29T10:10:34.223599+00:00",
+      "phase": "e1-run",
+      "event": "launched",
+      "pid": 731216
+    },
+    {
+      "utc": "2026-12-29T12:09:01.232762+00:00",
+      "phase": "e1-run",
+      "event": "completed"
+    },
+    {
+      "utc": "2026-12-29T12:09:01.233023+00:00",
+      "phase": "e1-cleanup",
+      "event": "started"
+    },
+    {
+      "utc": "2026-12-29T12:09:01.242349+00:00",
+      "phase": "e1-cleanup",
+      "event": "launched",
+      "pid": 787193
+    },
+    {
+      "utc": "2026-12-29T12:10:39.694903+00:00",
+      "phase": "e1-cleanup",
+      "event": "completed"
+    },
+    {
+      "utc": "2026-12-29T12:10:39.695180+00:00",
+      "phase": "e1-analysis",
+      "event": "started"
+    },
+    {
+      "utc": "2026-12-29T12:10:39.704625+00:00",
+      "phase": "e1-analysis",
+      "event": "launched",
+      "pid": 787906
+    },
+    {
+      "utc": "2026-12-29T12:10:40.118623+00:00",
+      "phase": "e1-analysis",
+      "event": "completed"
+    },
+    {
+      "utc": "2026-12-29T12:10:40.118871+00:00",
+      "phase": "e1-figures",
+      "event": "started"
+    },
+    {
+      "utc": "2026-12-29T12:10:40.119486+00:00",
+      "phase": "e1-figures",
+      "event": "launched",
+      "pid": 787918
+    },
+    {
+      "utc": "2026-12-29T12:10:40.233059+00:00",
+      "phase": "e1-figures",
+      "event": "failed",
+      "error_type": "RuntimeError"
+    },
+    {
+      "utc": "2026-12-29T12:10:40.233331+00:00",
+      "phase": "recovery-e1-probes",
+      "event": "started"
+    },
+    {
+      "utc": "2026-12-29T12:10:40.234073+00:00",
+      "phase": "recovery-e1-probes",
+      "event": "launched",
+      "pid": 787919
+    },
+    {
+      "utc": "2026-12-29T12:11:29.168710+00:00",
+      "phase": "recovery-e1-probes",
+      "event": "completed"
+    }
+  ],
+  "error_type": "RuntimeError"
+}

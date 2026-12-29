@@ -1,0 +1,41 @@
+[
+  {
+    "namespace": "ate-system",
+    "deployment": "atenet-egress",
+    "deployment_uid": "9d9736bc-f640-403a-aacc-5c91fb30760f",
+    "selector_before": null,
+    "selector_after": {
+      "cloudlab-node": "node2"
+    },
+    "pod": "atenet-egress-9b4bd6c55-zvw95",
+    "pod_uid": "a222608e-5956-4a6b-9c60-78ab36b91225",
+    "node": "node2",
+    "quiescent_before_move": true
+  },
+  {
+    "namespace": "ate-system",
+    "deployment": "atenet-router",
+    "deployment_uid": "2a68417c-007d-44f1-b500-8e24e4d24a61",
+    "selector_before": null,
+    "selector_after": {
+      "cloudlab-node": "node4"
+    },
+    "pod": "atenet-router-5b77db549c-kqkzz",
+    "pod_uid": "a5ab8735-4cb6-4b1b-a540-0d454d4b5725",
+    "node": "node4",
+    "quiescent_before_move": true
+  },
+  {
+    "namespace": "ax-system",
+    "deployment": "ax-server",
+    "deployment_uid": "1572b8e3-5730-4a6e-8fc5-b196a74a1be1",
+    "selector_before": null,
+    "selector_after": {
+      "cloudlab-node": "node3"
+    },
+    "pod": "ax-server-c69dc8464-2lfgk",
+    "pod_uid": "4478697d-8314-4834-8f69-283a799ccee5",
+    "node": "node3",
+    "quiescent_before_move": true
+  }
+]

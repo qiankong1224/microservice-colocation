@@ -1,0 +1,39 @@
+{
+  "sources": {
+    "cloudlab/agent-executor/ax_runtime.py": "92fb0d1ce36aace3ad40821b00cbe315b8162d55a83bb048fb53f865efc670bd",
+    "cloudlab/agent-executor/placement.py": "e8b72cf5e386c96e3154be296ea0d88472fba7de9b1a4f4abc6200c04aea7667",
+    "cloudlab/agent-executor/relay.py": "80440787d58f3460275eee17c2e7ee42c79a13a134308823b08605818e32b1ea",
+    "cloudlab/agent-executor/task7_data.py": "ebf792c1761fb67bbdf93a63acc4ba9d992a2c080d049d385b6512de2fce257d",
+    "cloudlab/agent-executor/task7_tools.py": "a2b00cfb364c4bc8c504dbabfb20bd09b29ad4b413d7ceaedd6029c49c83b3ab",
+    "cloudlab/agent-executor/task7_agent.py": "a1a23d3c31844e78ff571ef9c7ba935ed2c540c260af085db8ec7039acc581d0",
+    "cloudlab/agent-executor/task8_plan.py": "b40635b6ca7f94b8c2f782246c8da2bf1be41c6cd2e2f8a54583e5d886fd9f90",
+    "cloudlab/agent-executor/task8_native.py": "ddc782555d19c77c482503605a131dd513de081c28b007742253360484db1e5e",
+    "cloudlab/agent-executor/task8_scale.py": "5d7663e65d418343ed084939db7a81bc6e63c590bedb215ad00968b357a62c4c",
+    "cloudlab/agent-executor/task8_scale_reference.py": "25ca8aea6ad31c395ed14bc10132bc4b3032054f5e4f24e7099f0f06d4a476fb",
+    "cloudlab/agent-executor/task8_scale_agent.py": "f5a1cc39b9f9d23a70caadb8dc115c2aca50419f7d36b496b7c4f41cea7afe23",
+    "cloudlab/agent-executor/task8_scale_run.py": "5c117d87956e8d2beed9d2a1855bba6de8baf891c6e3bd6a78e36ededfe02afb",
+    "cloudlab/agent-executor/task8_measure.py": "f2356d8e6b8838b44630999a9c6f5da48e3ad4f2e1facb289198e387d0d7898d",
+    "cloudlab/agent-executor/task8_batch.py": "f8ca8644ada372991a9a71206ed203811c86dfdec17e118616bf301c65042e33",
+    "cloudlab/agent-executor/task8_scale_control.py": "2a0255fb98b0fdcfde41d3648c409b88b344c19b8b4f1809c2373759950666df",
+    "cloudlab/agent-executor/e1_campaign.py": "d3381c1137e7ca8c861acc3f9e8e4e763bfe3632eb85adfcc98ab95304e9e3ba",
+    "cloudlab/agent-executor/e1_netem.py": "11e16c780578f7547eca56f9e1e2fa4021ce4e80798a7f92cf3ba1a168d8fd77",
+    "cloudlab/agent-executor/e1_supervisor.py": "0434552e962022477acb6c26d03ba495151628526d306ae5a72bedb4b1537116",
+    "cloudlab/agent-executor/e1_control_ablation.py": "bc33193461a378fbb026b70e2142e94510a28d8951f23281bd073e1c8f5ad8b3",
+    "cloudlab/agent-executor/final_state_snapshot.py": "73c2fed7ce9c3c46ab68bbb427815de08fd96a9f8e36311da8505d5b3dc75b1e"
+  },
+  "inputs": {
+    "plan.json": "99bafa99198eadf8306b179342917278866c9db63f290840776d99b30387e6c0",
+    "schedule.json": "ce20328127f271a0130a94717b6d6c448ed64ab1c1ce64f903649fe7e97eb653",
+    "targets.json": "c563788a3ed824d9667648f8c1f54c540eff2e06507575932411642c91f2a02c",
+    "native-rtt.json": "1a8b559b6c496253a5308547d540a4b721abffd73a21916675160e3dc6837c67",
+    "infrastructure-baseline.json": "3fae4270e27cfd74343e0d1d49ab8ba6d11a759727d2bd6b7c627f6fabdba318",
+    "probes.json": "4f933befa7953b6c38ba48437c3e668cd1c7e9c6c5eabed59fdc8fbb52ecd10b",
+    "runtime-prepared.json": "3a0104028705dca868fe52ff76b169391076730d661b8ab3812ee0811629406c"
+  },
+  "source_git": "880ed7bfae4c594e7ef895e9f1c9803c6061584c",
+  "created_at": "2026-12-29T09:45:13.545883+00:00",
+  "lease_expires_at": "2026-12-30T08:32:00+08:00",
+  "formal_planned": 48,
+  "api_calls": 0,
+  "helper_binary_sha256": "cacc90e6f64341af43336655c9ca7e358bdafb96950de1f6c6be7ea133c42dbb"
+}

@@ -1,0 +1,81 @@
+{
+  "namespace": "e1-probes-812ebd050d",
+  "removed": true,
+  "api_restored": {
+    "namespace": "ate-system",
+    "deployment": "ate-api-server",
+    "deployment_uid": "90bf735c-90c4-42f8-aad4-17dcfe0f7a52",
+    "selector_before": {
+      "cloudlab-node": "node5"
+    },
+    "selector_after": {
+      "cloudlab-node": "node5"
+    },
+    "pod": "ate-api-server-75876ccf99-h4m65",
+    "pod_uid": "1074580e-55b7-450f-8d54-47655c6f8d3c",
+    "node": "node5",
+    "quiescent_before_move": true
+  },
+  "guard": {
+    "at_utc": "2026-12-29T12:11:26.133480+00:00",
+    "network_unchanged": true,
+    "network_baseline_sha256": "948c48a0993196f6e34c94e84a08d5ca0e904d5aaa4a71822c36eff26d409ccf",
+    "nodes": {
+      "node0": {
+        "free_disk_bytes": 57739309056
+      },
+      "node1": {
+        "free_disk_bytes": 56764153856,
+        "private_interface": "enp4s0f1np1",
+        "private_root_qdisc": [
+          "mq"
+        ]
+      },
+      "node2": {
+        "free_disk_bytes": 57237266432,
+        "private_interface": "enp4s0f1np1",
+        "private_root_qdisc": [
+          "mq"
+        ]
+      },
+      "node3": {
+        "free_disk_bytes": 57893920768,
+        "private_interface": "enp4s0f1np1",
+        "private_root_qdisc": [
+          "mq"
+        ]
+      },
+      "node4": {
+        "free_disk_bytes": 56439144448,
+        "private_interface": "enp4s0f1np1",
+        "private_root_qdisc": [
+          "mq"
+        ]
+      },
+      "node5": {
+        "free_disk_bytes": 57655197696,
+        "private_interface": "enp4s0f1np1",
+        "private_root_qdisc": [
+          "mq"
+        ]
+      }
+    }
+  },
+  "idle": {
+    "active_or_suspended_ax_tasks": 0,
+    "remaining_gateways": 0,
+    "worker_replicas": {
+      "ax-workers": 1,
+      "cloudlab-node2": 1,
+      "cloudlab-node3": 1,
+      "cloudlab-node4": 1,
+      "cloudlab-node5": 1
+    },
+    "experiment_lock_present": false,
+    "controller_credential_present": false,
+    "credential_directory_mode": "0o700",
+    "credential_directory_empty": true,
+    "native_pool_labels_absent": true,
+    "owned_helper_jobs_remaining": 0
+  }
+}
