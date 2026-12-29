@@ -22,16 +22,44 @@ HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]
 
 
+def plot_interpreter(path):
+    # Resolving a venv's python symlink selects the base interpreter and loses
+    # that environment's packages. Keep the executable's original directory.
+    return path.absolute()
+
+
 def run(args):
-    config=args.config.resolve();root=args.outdir.resolve();plot=args.plot_python.resolve()
+    config=args.config.resolve();root=args.outdir.resolve();plot=plot_interpreter(args.plot_python)
+    resume=args.resume_after_e1
     c=e1.m.cl.config(config)
-    if len(e1.m.cl.NODES)!=6 or dt.datetime.fromisoformat(c['EXPIRES_AT'])-dt.datetime.now(dt.timezone.utc)<dt.timedelta(hours=8):raise ValueError('Verified six-node lease with eight hours remaining required')
+    minimum=4 if resume else 8
+    if len(e1.m.cl.NODES)!=6 or dt.datetime.fromisoformat(c['EXPIRES_AT'])-dt.datetime.now(dt.timezone.utc)<dt.timedelta(hours=minimum):raise ValueError('Insufficient verified six-node lease including cleanup reserve')
     if not plot.is_file() or not root.is_relative_to(REPO/'cloudlab/results'):raise ValueError('Local plot interpreter and owned result directory required')
+    # Local-only dependency check before starting any remote work.
+    subprocess.run([str(plot),'-c','import matplotlib'],check=True,capture_output=True,timeout=30,
+        env={**os.environ,'MPLCONFIGDIR':str(REPO/'cloudlab/.state/matplotlib')})
     artifact=json.loads(args.artifact_prepared.read_text())
     if artifact['lease_expires_at']!=c['EXPIRES_AT'] or len(artifact['wheels'])!=9:raise ValueError('Pinned Data artifact must belong to this lease')
-    root.mkdir(parents=True,exist_ok=False);state={'status':'starting','phase':'initial','paid_model_calls':0,'lease_expires_at':c['EXPIRES_AT'],
-        'source_git':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'events':[]}
     status=root/'pipeline.json';active=None;study=root/'e1-control'
+    current_git=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+    if resume:
+        state=json.loads(status.read_text());summary=json.loads((study/'analysis/summary.json').read_text())
+        if state['status']!='failed' or state['lease_expires_at']!=c['EXPIRES_AT'] or summary['primary_runs']!=48 or summary['api_calls']!=0:raise ValueError('Only an already verified complete E1 can continue without resampling')
+        if not any(e['phase']=='e1-figures' and e['event']=='failed' for e in state['events']):raise ValueError('This continuation is restricted to the local plotting failure')
+        frozen=hashlib.sha256((study/'freeze.json').read_bytes()).hexdigest()
+        if (study/'COMPLETED').read_text().strip()!=frozen or (study/'VALIDATED').read_text().strip()!=frozen:raise ValueError('E1 completion freeze mismatch')
+        if hashlib.sha256((study/'formal-journal.jsonl').read_bytes()).hexdigest()!=summary['journal_sha256']:raise ValueError('Analyzed E1 data changed')
+        if any((root/p).exists() for p in ('e4-pilot','e4-repeat','e4-frozen-repeat-plan.json')):raise ValueError('E4 already started; never silently replay a batch')
+        if (study/'figures').exists():raise ValueError('Preserve existing figures; inspect the failed rendering separately')
+        original=status.read_bytes()
+        with (root/'pipeline-at-plot-failure.json').open('xb') as file:file.write(original)
+        state.update(continuation_source_git=current_git,previous_pipeline_sha256=hashlib.sha256(original).hexdigest())
+        state['prior_error_type']=state.pop('error_type',None)
+        state['preserved_e1_sha256']={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
+            [study/'formal-journal.jsonl',study/'analysis/runs.csv',study/'analysis/summary.json',study/'analysis/paired-api-effect.csv']}
+    else:
+        root.mkdir(parents=True,exist_ok=False);state={'status':'starting','phase':'initial','paid_model_calls':0,'lease_expires_at':c['EXPIRES_AT'],
+            'source_git':current_git,'events':[]}
     def event(phase,kind,**fields):
         state['phase']=phase;state['events'].append({'utc':dt.datetime.now(dt.timezone.utc).isoformat(),'phase':phase,'event':kind,**fields})
         status.write_text(json.dumps(state,indent=2)+'\n');print(json.dumps({'phase':phase,'event':kind,**fields}),flush=True)
@@ -57,12 +85,14 @@ def run(args):
         rows=e1.infrastructure(c);(root/name).write_text(json.dumps(rows,indent=2)+'\n');return infrastructure_key(rows)
     try:
         state['status']='running';event('initial','lease_checked');e1.m.cl.network_guard(c)
-        for phase in ('prepare','validate','run'):
-            command('e1-'+phase,py('e1_control_ablation.py',phase,'--config',config,'--output',study),7200 if phase!='run' else 14400)
-        if not (study/'COMPLETED').exists():raise RuntimeError('E1 incomplete; preserve partial block and do not start another study')
-        command('e1-cleanup',py('e1_control_ablation.py','cleanup','--config',config,'--output',study),900)
-        command('e1-analysis',py('e1_control_analyze.py',study,'--output',study/'analysis'),300)
-        command('e1-figures',[str(plot),str(HERE/'round2_present.py'),str(study/'analysis'),'--kind','e1','--output',str(study/'figures')],300)
+        if not resume:
+            for phase in ('prepare','validate','run'):
+                command('e1-'+phase,py('e1_control_ablation.py',phase,'--config',config,'--output',study),7200 if phase!='run' else 14400)
+            if not (study/'COMPLETED').exists():raise RuntimeError('E1 incomplete; preserve partial block and do not start another study')
+            command('e1-cleanup',py('e1_control_ablation.py','cleanup','--config',config,'--output',study),900)
+            command('e1-analysis',py('e1_control_analyze.py',study,'--output',study/'analysis'),300)
+        else:event('continuation','verified_e1_preserved',source_git=current_git)
+        command('e1-figures-recovery' if resume else 'e1-figures',[str(plot),str(HERE/'round2_present.py'),str(study/'analysis'),'--kind','e1','--output',str(study/'figures')],300)
         expected=infrared('e4-infrastructure-baseline.json')
         for kind in ('pilot','repeat'):
             output=root/('e4-'+kind)
@@ -95,6 +125,7 @@ def run(args):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--config',type=Path,required=True);p.add_argument('--outdir',type=Path,required=True)
-    p.add_argument('--plot-python',type=Path,required=True);p.add_argument('--artifact-prepared',type=Path,required=True);a=p.parse_args()
+    p.add_argument('--plot-python',type=Path,required=True);p.add_argument('--artifact-prepared',type=Path,required=True)
+    p.add_argument('--resume-after-e1',action='store_true');a=p.parse_args()
     signal.signal(signal.SIGTERM,lambda *_:(_ for _ in ()).throw(KeyboardInterrupt('Graceful campaign stop')))
     run(a)
