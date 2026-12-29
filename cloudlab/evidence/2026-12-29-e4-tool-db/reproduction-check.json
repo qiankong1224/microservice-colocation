@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "public_archive_recomputation_sha256": {
+    "samples.csv": "e44245a5eef846a0b7222cce26575b2c99d8bd43ac3f753b87665cff2400011a",
+    "checks.json": "7c2e8f154f0428d57ef6edb0bd6064e45cc46411279b6e7ec9b26c267f471679"
+  }
+}

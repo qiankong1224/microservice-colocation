@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "files": {
+    "bird/offline_gold_features.csv": {
+      "sha256": "693ea2e122057cb9aad7c69ac19798305e42a2b7066d85a769abbe9c16343057",
+      "independent_reproduction_equal": true
+    },
+    "bird/online_features.csv": {
+      "sha256": "3d7f48b340cfbb5f3f101f256ef09fd37bb2f54d9f7a9ce2c357b99bb870acfd",
+      "independent_reproduction_equal": true
+    },
+    "bird/schema_inventory.csv": {
+      "sha256": "3fa20a9d88b82b852139e4860523e6a87ad25321bfcb2286f6edc7ceda8572a1",
+      "independent_reproduction_equal": true
+    },
+    "routing/decisions-synthetic.csv": {
+      "sha256": "9be1f059f5f3a26eb3ab683a05cd7d67fa3b9326182544b4630f1b863ccf2278",
+      "independent_reproduction_equal": true
+    },
+    "routing/future-grouped-split.csv": {
+      "sha256": "7128d09ac84f701fdcf5a56bcd31774dd9078253595fbf140db3da53f94b0125",
+      "independent_reproduction_equal": true
+    },
+    "dynamic-dag/candidates-5.csv": {
+      "sha256": "f8972f9a8d6babea368817b0b6ec6ab672f01ca1706dd06244c553a1318274a8",
+      "independent_reproduction_equal": true
+    },
+    "dynamic-dag/candidates-7.csv": {
+      "sha256": "e9e4b78520311541a65f66d7fff5c2eee05b0f5b6eb9a4aa398cc54055c5eb44",
+      "independent_reproduction_equal": true
+    },
+    "dynamic-dag/candidates-9.csv": {
+      "sha256": "0a55844d8c42f38355df4db06da8933a2b64af9c619d6da40facc2dcb31983a7",
+      "independent_reproduction_equal": true
+    },
+    "dynamic-dag/dag-11.json": {
+      "sha256": "aadd88386b06b0d8ffbd326f8c6ef74f2de6ab81a7a59f85e49bb53f24254526",
+      "independent_reproduction_equal": true
+    },
+    "dynamic-dag/dag-15.json": {
+      "sha256": "b3b6a0eb1f6f345839581e33d36ada88411ce77971e6144c285049049c4372bb",
+      "independent_reproduction_equal": true
+    },
+    "dynamic-dag/dag-5.json": {
+      "sha256": "b06d50ec8bef05f2262eaf06472ed7bc7cbd34dbf197fc2c266bb8a78ccfd4fa",
+      "independent_reproduction_equal": true
+    },
+    "dynamic-dag/dag-7.json": {
+      "sha256": "def95bfca8bf1a15b1eac3cd046058126ef5c9948e8a598c085a555c9c5a05a1",
+      "independent_reproduction_equal": true
+    },
+    "dynamic-dag/dag-9.json": {
+      "sha256": "740b2216702e9ae13c679ff8296961fe40431efcdf9e5d6de7a38905824c8f88",
+      "independent_reproduction_equal": true
+    },
+    "dynamic-dag/summary.json": {
+      "sha256": "2bde0b17770dd196433d7f39ab16aa1e8ede97443e7016637dc6df6ed2f84c22",
+      "independent_reproduction_equal": true
+    }
+  },
+  "sqlite_timing_not_expected_bit_identical": true
+}

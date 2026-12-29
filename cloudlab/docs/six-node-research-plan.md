@@ -1,5 +1,7 @@
 # 六节点研究执行记录与冻结规则
 
+> 2026-12-29收尾：[完整阶段报告](six-node-research-report-20261229.md)。E1/E2/E4分别24轮/50次/16格完成；原租约已结束，清理审计在租期内完成。P2为离线准备，无真实模型训练或新物理扩容；以下执行门槛与时间为本次历史记录，不是旧节点访问授权。
+
 ## 范围
 
 用户已确认按新任务书的 E1 → E2 → E4 → E3/E5 路线组织本轮；E1 保留指定九角色、100 份销售 fixture 和三条 SQL/Analysis 分支。旧四角色、九角色 campaign 仅作独立历史记录，不追加、不合并统计。
@@ -25,7 +27,7 @@
 
 ## 已核实的基础设施进展
 
-六节点 Kubernetes 1.37.1/containerd 2.2.6 已 Ready，Flannel 固定 v0.28.10 host-gw；五 worker 的全方向 DNS/ping/HTTP 验证及 AX/Substrate 部署均已通过。AX 固定 v0.4.0-rc.1，Substrate 固定 v1.0.0。E1的24轮与E2的50次生命周期测量已独立校验并归档，入口见 [最新进度](progress.md)；E4正按单独协议开展，不追加进E1/E2统计。
+六节点 Kubernetes 1.37.1/containerd 2.2.6 在租期内已 Ready，Flannel 固定 v0.28.10 host-gw；五 worker 的全方向 DNS/ping/HTTP 验证及 AX/Substrate 部署均已通过。AX 固定 v0.4.0-rc.1，Substrate 固定 v1.0.0。E1的24轮、E2的50次生命周期测量与E4的16格短测已独立校验并归档，入口见 [最新进度](progress.md)，不合并统计。
 
 后续实机验证与 E1 已完成，见[24 轮独立归档](../evidence/2026-12-28-e1-six-node/README.md)。3 个完整区组、72 项检查通过、0 API 调用；50ms 下当前优化布局没有取得相对 staged 的平均加速。控制依赖和大消息成本仍需进一步建模；不修改本批冻结口径。最后快照确认原地址/默认路由不变、私网恢复 mq、AX 临时资源/凭据无残留、五 WorkerPool 各 1。
 

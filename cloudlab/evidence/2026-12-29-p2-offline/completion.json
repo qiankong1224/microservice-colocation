@@ -1,0 +1,8 @@
+{
+  "status": "prepared",
+  "execution_mode": "individual steps and independent one-command reproduction",
+  "actual_model_calls": 0,
+  "paid_api_calls": 0,
+  "actual_AX_tasks_created": 0,
+  "postgresql_restored": false
+}

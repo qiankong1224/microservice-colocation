@@ -1,0 +1,517 @@
+{
+  "status": "verified_payloads",
+  "sqlite": [
+    {
+      "database_id": "california_schools",
+      "bytes": 11116544,
+      "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983",
+      "table_count": 3,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:0bb601505723bbca82f3a1486ec455c0b0b22e8990ceb20b86fbc6d0e26c23de",
+      "payload_layer_digest": "sha256:8569ccfa46196208519bde00dc8b6e560678a03dc8eee9df99fcded4a3783c2b"
+    },
+    {
+      "database_id": "card_games",
+      "bytes": 261820416,
+      "sha256": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227",
+      "table_count": 6,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:e33b0bd6fbc89dabcbcfe056ce343db3729b6d07dd2294ccbc0662e148dd645a",
+      "payload_layer_digest": "sha256:0276b4212ff242b539f9e53b397fdf5fd5d2e6d9c856aeb8b5ae608d51ba8824"
+    },
+    {
+      "database_id": "codebase_community",
+      "bytes": 481419264,
+      "sha256": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d",
+      "table_count": 8,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:d5de47e61f6beba9d632053598ab944a44d43bad0000853d3e730cc5492eb7c5",
+      "payload_layer_digest": "sha256:930386ab044a4b31e0056fb989891671e3cb7e91b12a155a0d94962966ce90db"
+    },
+    {
+      "database_id": "debit_card_specializing",
+      "bytes": 34635776,
+      "sha256": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+      "table_count": 5,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:ca1ea58625c5665629bf7c22777ab6ee227613de0a48745058ad5eae62ebc7eb",
+      "payload_layer_digest": "sha256:5f5105b18d68ca94d8343f0149a1913c401edecdbf2bcc5794306321867ef83a"
+    },
+    {
+      "database_id": "european_football_2",
+      "bytes": 597754880,
+      "sha256": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536",
+      "table_count": 7,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:ce710892605633d68a640bd501a9cd34d302aabec9157bc777476e7cc1b62dc4",
+      "payload_layer_digest": "sha256:abd13f5508b88e42767d43aa1b48c3dd6fba5cabcea94b317253ed553c5ab1c6"
+    },
+    {
+      "database_id": "financial",
+      "bytes": 71294976,
+      "sha256": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+      "table_count": 8,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:d56f3f6545e2535bec8fae451f40a5b0ad2a63fa263f9387efe93b5fc8b49352",
+      "payload_layer_digest": "sha256:da9a4cc478ae9e557ebe09c87bc5de73a6285efc73d5a74216fcda49c9e0ee71"
+    },
+    {
+      "database_id": "formula_1",
+      "bytes": 22360064,
+      "sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d",
+      "table_count": 13,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:b4d5a2da1dde8f8a270ef3d097b710f98d897ee914cb06e5ad53538739457df7",
+      "payload_layer_digest": "sha256:66b2ceb89e1944cae67540af2037956596f34eaf1a206a76b03362035bc586ef"
+    },
+    {
+      "database_id": "student_club",
+      "bytes": 2641920,
+      "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77",
+      "table_count": 8,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:f874e1caf9daa5eea6c21b24a0600e547f3fd2e0fec9402d853ac6cc73f3b840",
+      "payload_layer_digest": "sha256:0a3b5bbc328122c9a8df23b0aa60ee262d6bc23a1ac10d787ff5484f267f172d"
+    },
+    {
+      "database_id": "superhero",
+      "bytes": 237568,
+      "sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1",
+      "table_count": 10,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:c96a0c7f7d3e7d2454b42bba4537da182395b916c121a55e4f2d0d84999dfec8",
+      "payload_layer_digest": "sha256:f08a59d7fa72ee0f719adc00fc1cc3cb6c721699b29146b05a00472c9e516488"
+    },
+    {
+      "database_id": "thrombosis_prediction",
+      "bytes": 7327744,
+      "sha256": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00",
+      "table_count": 3,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:cabfa205b797345599eab26cdbf43e855c88b60323458c2add7837f25c8f4d7e",
+      "payload_layer_digest": "sha256:908b4bb0961baf42e0508b62a70e4301d60ec51952ad7c25b04777bc29bb29a6"
+    },
+    {
+      "database_id": "toxicology",
+      "bytes": 2678784,
+      "sha256": "4df4094208e0799d5e5f0e2b5bc5c415cf87b1208ebaf8f4c14c7af445b682c5",
+      "table_count": 5,
+      "table_names_match_pinned_schema": true,
+      "application_id": 0,
+      "user_version": 0,
+      "source_manifest_digest": "sha256:c3b8424eac6214f50f7e5ac649549ce461e4936483d0bbf610d488916d16818e",
+      "payload_layer_digest": "sha256:4e7958410b66a21959c5e5ec13abf303bc2693a769c30d94cff6064a28b59ca3"
+    }
+  ],
+  "postgresql_dumps": [
+    {
+      "database_id": "california_schools",
+      "bytes": 1820133,
+      "sha256": "686b7540b21b087ed3964f09f30d9643a21e997cae44e4f5dd772a90142eb0ab",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    },
+    {
+      "database_id": "card_games",
+      "bytes": 47833129,
+      "sha256": "0f0a62ebda626c92a610999dc30fb10577ca32ff0341f286a66144d807daa1f5",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    },
+    {
+      "database_id": "codebase_community",
+      "bytes": 129226212,
+      "sha256": "481f796e7b2793ce0ca210a0944be64ba90adf6fe2604f49befbd4ccf0b71263",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    },
+    {
+      "database_id": "debit_card_specializing",
+      "bytes": 2590525,
+      "sha256": "bb282f856a03a8639697136e0f7cbba7c794501848942631fc4808fcb3259e69",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    },
+    {
+      "database_id": "european_football_2",
+      "bytes": 28244062,
+      "sha256": "f67f26bded194daed8d33ac9fd84964b3fce17fa31578d5aff5d8f12d6ab8cda",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    },
+    {
+      "database_id": "financial",
+      "bytes": 11799766,
+      "sha256": "2966f9d1eceffe7af798c0d3db3a8a57081a84b6aeeea939a1fe3bf2dfb0db6b",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    },
+    {
+      "database_id": "formula_1",
+      "bytes": 4542241,
+      "sha256": "a5a57ed7ea0d7874b9fceaeaf90cfbb8d713cc33e762bbb77db12c379fb2bd49",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    },
+    {
+      "database_id": "student_club",
+      "bytes": 363939,
+      "sha256": "3bcf30e70474027c47dfab885c54f93d0b5fa964538680c1ad221ca1096e5a39",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    },
+    {
+      "database_id": "superhero",
+      "bytes": 53384,
+      "sha256": "6edb6808648027a537396a1baf5083de5d8913bae9c701d69a5d9c1e0a259914",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    },
+    {
+      "database_id": "thrombosis_prediction",
+      "bytes": 470653,
+      "sha256": "a68912cc059462b4638ea260916e7e5b6a447b651bc7f6b9b62da0fa21c2bcef",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    },
+    {
+      "database_id": "toxicology",
+      "bytes": 136881,
+      "sha256": "b98f8942d8aa7146cda1a3165ceda22f01f21c41d67538756df3d7b585f9d445",
+      "custom_dump_format": "1.14.0",
+      "header_contains_postgresql_14_12": true,
+      "restored": false
+    }
+  ],
+  "images": {
+    "sqlite": {
+      "california_schools": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-california_schools-c0903eec662e-1e876b3a",
+        "index_digest": "sha256:b8ea3a7fe04f58759b7fe98644e7058b8c4ff525355cb7586febeeb63a0c121a",
+        "manifest_digest": "sha256:0bb601505723bbca82f3a1486ec455c0b0b22e8990ceb20b86fbc6d0e26c23de",
+        "config_digest": "sha256:eeb1c38420466226b315b20e63a86e6b1226dd7b72cf892aa671b2a0555e368e",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "card_games": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-card_games-c98bdb57fe74-1e876b3a",
+        "index_digest": "sha256:c9345f39f69480bd17d9e5356fbaa6f1cda89a069301346fb2460bf18deffb72",
+        "manifest_digest": "sha256:e33b0bd6fbc89dabcbcfe056ce343db3729b6d07dd2294ccbc0662e148dd645a",
+        "config_digest": "sha256:1421f3b57d6bae32ec4dbb4bfce58cd77189657497c6d7affb574d03d489297a",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "codebase_community": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-codebase_community-92101be6d2a9-1e876b3a",
+        "index_digest": "sha256:c5b556a03d347f5db7400cf0d508dcdcd7e4a2b8d49acb9da33388f4fffa6a20",
+        "manifest_digest": "sha256:d5de47e61f6beba9d632053598ab944a44d43bad0000853d3e730cc5492eb7c5",
+        "config_digest": "sha256:681c62926e625380c2e02dd8f4489761d182a7cabe165abad7c50f517b576219",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "debit_card_specializing": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-debit_card_specializing-b3d149ad0574-1e876b3a",
+        "index_digest": "sha256:166de7abfaa4c0b8c60af1a7898abc04c62ff0418935e53191f04adae95d03f8",
+        "manifest_digest": "sha256:ca1ea58625c5665629bf7c22777ab6ee227613de0a48745058ad5eae62ebc7eb",
+        "config_digest": "sha256:d52cf587999c08c6b4b531ff232e9a35f273938a9baaa9fdbdcc8f4600825a0d",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "european_football_2": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-european_football_2-f72f5c9b9903-1e876b3a",
+        "index_digest": "sha256:630db78e1d9d7f1259ecd9a97a3fff99932b24d075a349c8745f5f1a2f16b9d9",
+        "manifest_digest": "sha256:ce710892605633d68a640bd501a9cd34d302aabec9157bc777476e7cc1b62dc4",
+        "config_digest": "sha256:ba3afaa58fa5008068cec2c3fc1b879cf50addafbc1bcac1bbca0899cc27aa13",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "financial": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-financial-d15d89cdb068-1e876b3a",
+        "index_digest": "sha256:c678e1edaa17fe22bb9d4bf45e6621f4750eaa28bba5cdbdda2970e358ecf5ca",
+        "manifest_digest": "sha256:d56f3f6545e2535bec8fae451f40a5b0ad2a63fa263f9387efe93b5fc8b49352",
+        "config_digest": "sha256:08ccdb555a4ec556a8054cd0125eef216f81f4f1978a80475834cad2da1a5a9b",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "formula_1": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-formula_1-79770caf9667-1e876b3a",
+        "index_digest": "sha256:25d76864a497cafdc8e58aaec7553107b82a28cd0edbfea4f3369a86e7c4addd",
+        "manifest_digest": "sha256:b4d5a2da1dde8f8a270ef3d097b710f98d897ee914cb06e5ad53538739457df7",
+        "config_digest": "sha256:7450805ebaeee43442e3977d168c21c0fd87664147dd9d0ca7fa88164223585b",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "student_club": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-student_club-eb89bcfe97ee-1e876b3a",
+        "index_digest": "sha256:a62c4a2ba595b800a0200194495327e80cd7874a83f7a2b1c0b95fdb65e7f385",
+        "manifest_digest": "sha256:f874e1caf9daa5eea6c21b24a0600e547f3fd2e0fec9402d853ac6cc73f3b840",
+        "config_digest": "sha256:9d4d3cc434a464cd9ac783f90133a9b045018daf3ecbea5663d6364d400f020e",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "superhero": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-superhero-75e94a2c3236-1e876b3a",
+        "index_digest": "sha256:047c2c31643ccd07381777b7ceecccf7074a5735cad564c586cbfbca9aee99c2",
+        "manifest_digest": "sha256:c96a0c7f7d3e7d2454b42bba4537da182395b916c121a55e4f2d0d84999dfec8",
+        "config_digest": "sha256:637c90fa73c00e4aecfe27c2fc33c3beb383e3f012f059f735d16524c2d9764d",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "thrombosis_prediction": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-thrombosis_prediction-87583183c3dc-1e876b3a",
+        "index_digest": "sha256:78c9cac364191a9f69541816094b96a3283135bfd3b48117b93b9f9e156f34aa",
+        "manifest_digest": "sha256:cabfa205b797345599eab26cdbf43e855c88b60323458c2add7837f25c8f4d7e",
+        "config_digest": "sha256:f28ed56b4887c4074d660acddfa0550b857c95867efc147fcb7936ebb2d2b10c",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "toxicology": {
+        "repository": "3036197201/bird-mini-dev-sqlite",
+        "tag": "harbor-minidev1024-r1-toxicology-4df4094208e0-1e876b3a",
+        "index_digest": "sha256:45cd9fe1cf8a131af3bc009e30092864c30038c0981c47a75616f982ac0feaa8",
+        "manifest_digest": "sha256:c3b8424eac6214f50f7e5ac649549ce461e4936483d0bbf610d488916d16818e",
+        "config_digest": "sha256:68a949e27176f1fbe8e8e8a94b9132c84dc2b9e468670844f724bb33cbfe088b",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      }
+    },
+    "postgresql": {
+      "california_schools": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-california_schools-28f84180024f-1e876b3a",
+        "index_digest": "sha256:0e8912514a0c472de767df72cecc6c15800a64582a031e3d5c3aaeb43c366df9",
+        "manifest_digest": "sha256:7fb448dddf489b128bf5279d4fa516ce2649a31e9a312d4fe19c779bb93aff97",
+        "config_digest": "sha256:0c71e38a8d58a4b86206058e5a7855dbc094434aaf5cc043c118456e31282c3d",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "card_games": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-card_games-20c0a1fa1e7d-1e876b3a",
+        "index_digest": "sha256:1f3311740ffe19b8f38f4f5b9111b1094c64c949ad218b668d4e18f92d8429ed",
+        "manifest_digest": "sha256:a953ffd0dd394c93be0b07779cec63e8f9a54561c0e536cbd529c2f9548f112e",
+        "config_digest": "sha256:229fa83b337890da91f0da14b2b44c7d6a591f6b4bd831f6eeef96d1df7c3c7a",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "codebase_community": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-codebase_community-8abc5c910c78-1e876b3a",
+        "index_digest": "sha256:781cd2ff2abd4df732ce0a056c524efce985ecb899057bc8108367806123aa1d",
+        "manifest_digest": "sha256:599acb2ed6737948a74597038cb2dba9bb91021726ace2cc410a0bcfa55b9054",
+        "config_digest": "sha256:402612e28b05a1f0e0e994085e35632b313c0605b1b2021cd062e45d304297fb",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "debit_card_specializing": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-debit_card_specializing-95c11dce484e-1e876b3a",
+        "index_digest": "sha256:07d35dab85c031c091ed2e0b49c3b97ddd64e1f23583c61fb3f8fcf438f3a01e",
+        "manifest_digest": "sha256:0a5b389ccdd1921c8a224ad9c06ac52c0d39a091ff7ae2a392b73c26417cc5aa",
+        "config_digest": "sha256:b62a15e58ff00059e4db53889e062a7348faff3c01a885d3c3c8945ca5750a80",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "european_football_2": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-european_football_2-fd634a53f1aa-1e876b3a",
+        "index_digest": "sha256:eac976dc6b19466471200ff6a9523362116c4428a1745f24f2386d14101cd8de",
+        "manifest_digest": "sha256:eb2f73d49cb36a4a85fd1a3f44088bb7150a6bd5758a2fcf6e48236c6cf597ee",
+        "config_digest": "sha256:ea710d90eddb9d89547587e48682f62b67e5bad6e354b4d1d9157ba299240fd9",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "financial": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-financial-6d111d08ed18-1e876b3a",
+        "index_digest": "sha256:55338a993e12a17776921b537997a73b1e54779f419068de5d91d20156308c9c",
+        "manifest_digest": "sha256:0c926b729e93291cdc197f5236d5c29a320450d94b3478ec9d0772442e4608b7",
+        "config_digest": "sha256:2b11a98dc19bcbfef9f9bf88d9e3d7c85d866a9459a2d3b90ea0ad13f7aea90d",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "formula_1": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-formula_1-6d468928b8a5-1e876b3a",
+        "index_digest": "sha256:de7c4d9b15ebaa0eec88203d9b47786c777b7982b6ad9136a542362a733b75b1",
+        "manifest_digest": "sha256:b3cbc93eaf8233be76d603e34ffd11b0f173fbe4375761536beba8a751c628af",
+        "config_digest": "sha256:fb3f51d34493959549dbc72d5728dc6dc9e8321eeda10614a86255c5a617b1b4",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "student_club": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-student_club-3eaa2557daf6-1e876b3a",
+        "index_digest": "sha256:44f4b7f10f080e1f12ca0a39f733e78c13e5da408f141ef2e301870a7e9de517",
+        "manifest_digest": "sha256:0155f50845b438636067516c2c31be4dc636c65c34ab0966eb1f025a30d38c68",
+        "config_digest": "sha256:1dc2f7c1453a4223164116918183fd7e37a8eabf52424e5b0a083b248911dca0",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "superhero": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-superhero-cb9c9aed5b84-1e876b3a",
+        "index_digest": "sha256:868462f884be2224e51890f18d8e47bdc3be9eeb4be8ab747623221b3003c24d",
+        "manifest_digest": "sha256:59ae41cc287465e18cbb04aa43e120ba416e60cc93bcfe1f46007e56bbe95718",
+        "config_digest": "sha256:41b0f2bb67235d79900418032d1105dc55a722fe1b17485edeeda34d2c6b8d9b",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "thrombosis_prediction": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-thrombosis_prediction-c83d993557af-1e876b3a",
+        "index_digest": "sha256:5e432c1fbbbd35ae58eb24067992429d10187dc96f697badcdd8bd2b814059a6",
+        "manifest_digest": "sha256:42593d783aad9728f96375e2c5585d7a514d02af0f132676a064386dfc03d174",
+        "config_digest": "sha256:bd61548605c18197cdaaaf0cbd6f2facdc3f2760a71b23199ae7dcbd0d77ce00",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      },
+      "toxicology": {
+        "repository": "3036197201/bird-mini-dev-postgresql",
+        "tag": "harbor-minidev1024-r1-toxicology-8ea872185622-1e876b3a",
+        "index_digest": "sha256:9a9e6c4f119bdb7284933a6f370f8c06b04fd7d371b72849ede3036bbceae67a",
+        "manifest_digest": "sha256:44e2b449a71170be73f9ed77c486032e92ba62b613b5350defdae6810bc106b8",
+        "config_digest": "sha256:38fa860d06076b05f41618064bfd52b4002c6a50ab725830d37f51be1dc74541",
+        "architecture": "amd64",
+        "os": "linux",
+        "declared_versions": {
+          "PG_MAJOR": "14",
+          "PG_VERSION": "14.12-1.pgdg120+1"
+        }
+      }
+    }
+  },
+  "sqlite_runtime_version": "3.46.1",
+  "sqlite_internal_schema_versions_are_not_release_ids": true,
+  "postgresql_image_declared_version": {
+    "PG_MAJOR": "14",
+    "PG_VERSION": "14.12-1.pgdg120+1"
+  },
+  "postgresql_restored_and_executed": false,
+  "containers_executed": 0,
+  "actual_model_calls": 0
+}

@@ -1,6 +1,7 @@
 """Collect ended E4 owned evidence; private DB storage is never in this root."""
 import argparse
 import base64
+import datetime as dt
 import hashlib
 import io
 import json
@@ -12,6 +13,8 @@ import task8_measure as m
 
 
 def collect(c,root):
+    if dt.datetime.fromisoformat(c['EXPIRES_AT'])<=dt.datetime.now(dt.timezone.utc):
+        raise ValueError('CloudLab lease expired; use local evidence rather than reconnecting old nodes')
     prepared=json.loads((root/'prepared.json').read_text());remote=prepared['remote']
     encoded=m.remote(c,'node0',f'''from pathlib import Path
 import base64,io,json,tarfile,hashlib

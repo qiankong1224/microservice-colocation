@@ -1,0 +1,15 @@
+{
+  "task_id": "synthetic-fixture",
+  "database_id": "synthetic-db",
+  "role": "SQL",
+  "model_id": "mock-cheap",
+  "prompt_version": "mock-v1",
+  "execution_correct": true,
+  "semantic_correct": false,
+  "input_tokens": null,
+  "output_tokens": null,
+  "latency_ms": null,
+  "cost": null,
+  "error_type": "wrong_business_filter",
+  "observation_source": "synthetic"
+}

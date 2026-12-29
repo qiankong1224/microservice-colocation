@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "tasks": 13,
+  "distinct_databases": 11,
+  "results": [
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 1,
+      "gold_row_count": 1,
+      "elapsed_ms": 4.100851991097443,
+      "semantic_correct": null,
+      "task_id": 0,
+      "database_id": "california_schools",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 72,
+      "gold_row_count": 72,
+      "elapsed_ms": 42.04199099331163,
+      "semantic_correct": null,
+      "task_id": 49,
+      "database_id": "card_games",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 1,
+      "gold_row_count": 1,
+      "elapsed_ms": 43.11089099792298,
+      "semantic_correct": null,
+      "task_id": 62,
+      "database_id": "card_games",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 1,
+      "gold_row_count": 1,
+      "elapsed_ms": 130.91082600294612,
+      "semantic_correct": null,
+      "task_id": 118,
+      "database_id": "codebase_community",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 1,
+      "gold_row_count": 1,
+      "elapsed_ms": 469.42993901029695,
+      "semantic_correct": null,
+      "task_id": 149,
+      "database_id": "debit_card_specializing",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 2,
+      "gold_row_count": 2,
+      "elapsed_ms": 50.63709300884511,
+      "semantic_correct": null,
+      "task_id": 163,
+      "database_id": "european_football_2",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 1,
+      "gold_row_count": 1,
+      "elapsed_ms": 2.3558370012324303,
+      "semantic_correct": null,
+      "task_id": 194,
+      "database_id": "financial",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 1,
+      "gold_row_count": 1,
+      "elapsed_ms": 3.051138002774678,
+      "semantic_correct": null,
+      "task_id": 240,
+      "database_id": "formula_1",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 1,
+      "gold_row_count": 1,
+      "elapsed_ms": 0.6871759978821501,
+      "semantic_correct": null,
+      "task_id": 295,
+      "database_id": "student_club",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 18,
+      "gold_row_count": 18,
+      "elapsed_ms": 0.9802340064197779,
+      "semantic_correct": null,
+      "task_id": 332,
+      "database_id": "superhero",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 1,
+      "gold_row_count": 1,
+      "elapsed_ms": 6.176574999699369,
+      "semantic_correct": null,
+      "task_id": 382,
+      "database_id": "thrombosis_prediction",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 1,
+      "gold_row_count": 1,
+      "elapsed_ms": 5.330752988811582,
+      "semantic_correct": null,
+      "task_id": 383,
+      "database_id": "thrombosis_prediction",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    },
+    {
+      "status": "ok",
+      "execution_match": true,
+      "predicted_row_count": 1,
+      "gold_row_count": 1,
+      "elapsed_ms": 3.3175360003951937,
+      "semantic_correct": null,
+      "task_id": 468,
+      "database_id": "toxicology",
+      "purpose": "gold-vs-itself executor smoke; not model accuracy"
+    }
+  ],
+  "official_comparator_fixture_checks": 4,
+  "metric": "strict row-set EX",
+  "actual_model_calls": 0,
+  "model_accuracy_measured": false,
+  "postgresql_queries_executed": 0,
+  "limits": {
+    "pair_hard_seconds": 9,
+    "query_seconds": 3,
+    "rows": 100000,
+    "result_repr_bytes": 8000000,
+    "process_address_space_mib": 512
+  },
+  "sqlite_runtime_version": "3.46.1"
+}

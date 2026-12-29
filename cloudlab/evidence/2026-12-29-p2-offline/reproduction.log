@@ -1,0 +1,21 @@
+{"task_id": 0, "database_id": "california_schools", "status": "ok"}
+{"task_id": 49, "database_id": "card_games", "status": "ok"}
+{"task_id": 62, "database_id": "card_games", "status": "ok"}
+{"task_id": 118, "database_id": "codebase_community", "status": "ok"}
+{"task_id": 149, "database_id": "debit_card_specializing", "status": "ok"}
+{"task_id": 163, "database_id": "european_football_2", "status": "ok"}
+{"task_id": 194, "database_id": "financial", "status": "ok"}
+{"task_id": 240, "database_id": "formula_1", "status": "ok"}
+{"task_id": 295, "database_id": "student_club", "status": "ok"}
+{"task_id": 332, "database_id": "superhero", "status": "ok"}
+{"task_id": 382, "database_id": "thrombosis_prediction", "status": "ok"}
+{"task_id": 383, "database_id": "thrombosis_prediction", "status": "ok"}
+{"task_id": 468, "database_id": "toxicology", "status": "ok"}
+{
+  "status": "prepared",
+  "actual_model_calls": 0,
+  "actual_AX_tasks_created": 0,
+  "paid_api_calls": 0,
+  "postgresql_restored": false,
+  "scope": "local dataset/feature preparation, bounded SQLite executor smoke, synthetic routing, offline DAG"
+}

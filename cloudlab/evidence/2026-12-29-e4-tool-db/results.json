@@ -1,0 +1,2209 @@
+{
+  "status": "completed",
+  "paid_model_calls": 0,
+  "samples": [
+    {
+      "cell": "direct-0-aggregate",
+      "scheme": "Direct",
+      "load": "aggregate",
+      "extra_rtt_ms": 0,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-direct-agent": {
+          "worker_ip": "10.244.4.51",
+          "worker_pod": "cloudlab-node4-797f7cd674-f6l9j",
+          "node": "node4"
+        }
+      },
+      "group_first": true,
+      "group_last": false,
+      "observed": {
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          }
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 78.59525899999653,
+          "execute_and_transfer_ms": 15.167824000002383,
+          "fetch_materialize_ms": 0.023584000004461814,
+          "analysis_ms": 0.0180769999928998,
+          "tool_business_ms": 94.21335999999769,
+          "size_instrumentation_ms": 0.09755899999674966,
+          "raw_rows": 4,
+          "raw_result_json_bytes": 94,
+          "raw_result_sha256": "e20f55dc5437f399569d73c0c3631f92e586220da6fdfaef7317bac1e1f678f4",
+          "final_result_json_bytes": 222,
+          "json_reduction_ratio": 0.42342342342342343,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_end_to_end_ms": 94.5397870000022
+      },
+      "controller_roundtrip_ms": 101.16982299950905,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "direct-0-row-analysis",
+      "scheme": "Direct",
+      "load": "row_analysis",
+      "extra_rtt_ms": 0,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-direct-agent": {
+          "worker_ip": "10.244.4.51",
+          "worker_pod": "cloudlab-node4-797f7cd674-f6l9j",
+          "node": "node4"
+        }
+      },
+      "group_first": false,
+      "group_last": true,
+      "observed": {
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          },
+          "line_count": 10000,
+          "total_revenue_cents": 189887500,
+          "mean_revenue_cents": 18988.75,
+          "median_revenue_cents": 4150.0,
+          "p95_revenue_cents": 54800.0,
+          "high_value_line_count": 500
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 61.53764799999806,
+          "execute_and_transfer_ms": 78.79255000000285,
+          "fetch_materialize_ms": 16.554107999994017,
+          "analysis_ms": 102.47971599999062,
+          "tool_business_ms": 260.086857999994,
+          "size_instrumentation_ms": 74.72306999999034,
+          "raw_rows": 10000,
+          "raw_result_json_bytes": 493769,
+          "raw_result_sha256": "6bceb884c04b69e68d02a96002c35611cee61a3f4f70ff7e28830a348047b87e",
+          "final_result_json_bytes": 389,
+          "json_reduction_ratio": 1269.3290488431876,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_end_to_end_ms": 339.6995459999914
+      },
+      "controller_roundtrip_ms": 345.59938800157397,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "direct-50-aggregate",
+      "scheme": "Direct",
+      "load": "aggregate",
+      "extra_rtt_ms": 50,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-direct-agent": {
+          "worker_ip": "10.244.4.51",
+          "worker_pod": "cloudlab-node4-797f7cd674-f6l9j",
+          "node": "node4"
+        }
+      },
+      "group_first": true,
+      "group_last": false,
+      "observed": {
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          }
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 1670.2616929999863,
+          "execute_and_transfer_ms": 74.19713100000536,
+          "fetch_materialize_ms": 0.017262999989497985,
+          "analysis_ms": 0.015891000003875888,
+          "tool_business_ms": 1744.9850990000186,
+          "size_instrumentation_ms": 0.09244000000308006,
+          "raw_rows": 4,
+          "raw_result_json_bytes": 94,
+          "raw_result_sha256": "e20f55dc5437f399569d73c0c3631f92e586220da6fdfaef7317bac1e1f678f4",
+          "final_result_json_bytes": 222,
+          "json_reduction_ratio": 0.42342342342342343,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_end_to_end_ms": 1745.2116639999815
+      },
+      "controller_roundtrip_ms": 1757.6557389984373,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "direct-50-row-analysis",
+      "scheme": "Direct",
+      "load": "row_analysis",
+      "extra_rtt_ms": 50,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-direct-agent": {
+          "worker_ip": "10.244.4.51",
+          "worker_pod": "cloudlab-node4-797f7cd674-f6l9j",
+          "node": "node4"
+        }
+      },
+      "group_first": false,
+      "group_last": true,
+      "observed": {
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          },
+          "line_count": 10000,
+          "total_revenue_cents": 189887500,
+          "mean_revenue_cents": 18988.75,
+          "median_revenue_cents": 4150.0,
+          "p95_revenue_cents": 54800.0,
+          "high_value_line_count": 500
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 719.115386999988,
+          "execute_and_transfer_ms": 320.75805199997376,
+          "fetch_materialize_ms": 10.525167999986706,
+          "analysis_ms": 35.22367000002191,
+          "tool_business_ms": 1086.2119540000208,
+          "size_instrumentation_ms": 12.729712000009386,
+          "raw_rows": 10000,
+          "raw_result_json_bytes": 493769,
+          "raw_result_sha256": "6bceb884c04b69e68d02a96002c35611cee61a3f4f70ff7e28830a348047b87e",
+          "final_result_json_bytes": 389,
+          "json_reduction_ratio": 1269.3290488431876,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_end_to_end_ms": 1152.538303
+      },
+      "controller_roundtrip_ms": 1158.7760709990107,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-near-agent-0-aggregate",
+      "scheme": "Tool-near-agent",
+      "load": "aggregate",
+      "extra_rtt_ms": 0,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-near-agent-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-near-agent-tool": {
+          "worker_ip": "10.244.4.51",
+          "worker_pod": "cloudlab-node4-797f7cd674-f6l9j",
+          "node": "node4"
+        }
+      },
+      "group_first": true,
+      "group_last": false,
+      "observed": {
+        "work_id": "e4-tool-near-agent-0-aggregate",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          }
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 64.5607659999996,
+          "execute_and_transfer_ms": 16.325800000004165,
+          "fetch_materialize_ms": 0.023033000005057147,
+          "analysis_ms": 0.018545000003200585,
+          "tool_business_ms": 81.59003500000495,
+          "size_instrumentation_ms": 0.11883700000225872,
+          "raw_rows": 4,
+          "raw_result_json_bytes": 94,
+          "raw_result_sha256": "e20f55dc5437f399569d73c0c3631f92e586220da6fdfaef7317bac1e1f678f4",
+          "final_result_json_bytes": 222,
+          "json_reduction_ratio": 0.42342342342342343,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 87.34526300000311,
+          "response_wait_ms": 100.86341300001322,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 188.221231
+      },
+      "controller_roundtrip_ms": 194.70712100155652,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-near-agent-0-row-analysis",
+      "scheme": "Tool-near-agent",
+      "load": "row_analysis",
+      "extra_rtt_ms": 0,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-near-agent-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-near-agent-tool": {
+          "worker_ip": "10.244.4.51",
+          "worker_pod": "cloudlab-node4-797f7cd674-f6l9j",
+          "node": "node4"
+        }
+      },
+      "group_first": false,
+      "group_last": true,
+      "observed": {
+        "work_id": "e4-tool-near-agent-0-row-analysis",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          },
+          "line_count": 10000,
+          "total_revenue_cents": 189887500,
+          "mean_revenue_cents": 18988.75,
+          "median_revenue_cents": 4150.0,
+          "p95_revenue_cents": 54800.0,
+          "high_value_line_count": 500
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 60.73457400000848,
+          "execute_and_transfer_ms": 242.64595299999314,
+          "fetch_materialize_ms": 76.57272199999454,
+          "analysis_ms": 99.45736000000238,
+          "tool_business_ms": 480.23856099999307,
+          "size_instrumentation_ms": 23.072245000008706,
+          "raw_rows": 10000,
+          "raw_result_json_bytes": 493769,
+          "raw_result_sha256": "6bceb884c04b69e68d02a96002c35611cee61a3f4f70ff7e28830a348047b87e",
+          "final_result_json_bytes": 389,
+          "json_reduction_ratio": 1269.3290488431876,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 18.34477399998491,
+          "response_wait_ms": 625.0554599999987,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 643.4129649999818
+      },
+      "controller_roundtrip_ms": 649.6855219993449,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-near-agent-50-aggregate",
+      "scheme": "Tool-near-agent",
+      "load": "aggregate",
+      "extra_rtt_ms": 50,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-near-agent-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-near-agent-tool": {
+          "worker_ip": "10.244.4.51",
+          "worker_pod": "cloudlab-node4-797f7cd674-f6l9j",
+          "node": "node4"
+        }
+      },
+      "group_first": true,
+      "group_last": false,
+      "observed": {
+        "work_id": "e4-tool-near-agent-50-aggregate",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          }
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 934.7163090000095,
+          "execute_and_transfer_ms": 74.14502299999981,
+          "fetch_materialize_ms": 0.016808999987460993,
+          "analysis_ms": 0.01689300000862204,
+          "tool_business_ms": 1009.4495310000013,
+          "size_instrumentation_ms": 0.09495999998421212,
+          "raw_rows": 4,
+          "raw_result_json_bytes": 94,
+          "raw_result_sha256": "e20f55dc5437f399569d73c0c3631f92e586220da6fdfaef7317bac1e1f678f4",
+          "final_result_json_bytes": 222,
+          "json_reduction_ratio": 0.42342342342342343,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 688.431138999988,
+          "response_wait_ms": 1382.5168449999978,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 2070.958719000004
+      },
+      "controller_roundtrip_ms": 2077.3060920000717,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-near-agent-50-row-analysis",
+      "scheme": "Tool-near-agent",
+      "load": "row_analysis",
+      "extra_rtt_ms": 50,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-near-agent-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-near-agent-tool": {
+          "worker_ip": "10.244.4.51",
+          "worker_pod": "cloudlab-node4-797f7cd674-f6l9j",
+          "node": "node4"
+        }
+      },
+      "group_first": false,
+      "group_last": true,
+      "observed": {
+        "work_id": "e4-tool-near-agent-50-row-analysis",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          },
+          "line_count": 10000,
+          "total_revenue_cents": 189887500,
+          "mean_revenue_cents": 18988.75,
+          "median_revenue_cents": 4150.0,
+          "p95_revenue_cents": 54800.0,
+          "high_value_line_count": 500
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 668.5156540000037,
+          "execute_and_transfer_ms": 320.05618200000185,
+          "fetch_materialize_ms": 11.312401999987287,
+          "analysis_ms": 92.87707799998657,
+          "tool_business_ms": 1093.5264940000025,
+          "size_instrumentation_ms": 20.066609000025437,
+          "raw_rows": 10000,
+          "raw_result_json_bytes": 493769,
+          "raw_result_sha256": "6bceb884c04b69e68d02a96002c35611cee61a3f4f70ff7e28830a348047b87e",
+          "final_result_json_bytes": 389,
+          "json_reduction_ratio": 1269.3290488431876,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 319.2501919999984,
+          "response_wait_ms": 1605.5444919999786,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 1924.8072480000076
+      },
+      "controller_roundtrip_ms": 1931.2798000028124,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-near-db-0-aggregate",
+      "scheme": "Tool-near-db",
+      "load": "aggregate",
+      "extra_rtt_ms": 0,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-near-db-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-near-db-tool": {
+          "worker_ip": "10.244.1.120",
+          "worker_pod": "ax-workers-545ddc67b9-wvnsx",
+          "node": "node1"
+        }
+      },
+      "group_first": true,
+      "group_last": false,
+      "observed": {
+        "work_id": "e4-tool-near-db-0-aggregate",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          }
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 67.11413799999377,
+          "execute_and_transfer_ms": 16.295161999991592,
+          "fetch_materialize_ms": 0.04097000000058415,
+          "analysis_ms": 0.02619999999353695,
+          "tool_business_ms": 84.09828199999936,
+          "size_instrumentation_ms": 0.1440989999963449,
+          "raw_rows": 4,
+          "raw_result_json_bytes": 94,
+          "raw_result_sha256": "e20f55dc5437f399569d73c0c3631f92e586220da6fdfaef7317bac1e1f678f4",
+          "final_result_json_bytes": 222,
+          "json_reduction_ratio": 0.42342342342342343,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 121.08507300001747,
+          "response_wait_ms": 104.49494200000231,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 225.59444099999837
+      },
+      "controller_roundtrip_ms": 231.90504699960002,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-near-db-0-row-analysis",
+      "scheme": "Tool-near-db",
+      "load": "row_analysis",
+      "extra_rtt_ms": 0,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-near-db-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-near-db-tool": {
+          "worker_ip": "10.244.1.120",
+          "worker_pod": "ax-workers-545ddc67b9-wvnsx",
+          "node": "node1"
+        }
+      },
+      "group_first": false,
+      "group_last": true,
+      "observed": {
+        "work_id": "e4-tool-near-db-0-row-analysis",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          },
+          "line_count": 10000,
+          "total_revenue_cents": 189887500,
+          "mean_revenue_cents": 18988.75,
+          "median_revenue_cents": 4150.0,
+          "p95_revenue_cents": 54800.0,
+          "high_value_line_count": 500
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 70.80464099999517,
+          "execute_and_transfer_ms": 281.5211030000029,
+          "fetch_materialize_ms": 78.98735099999499,
+          "analysis_ms": 95.6961230000104,
+          "tool_business_ms": 527.8462509999997,
+          "size_instrumentation_ms": 22.916549000001396,
+          "raw_rows": 10000,
+          "raw_result_json_bytes": 493769,
+          "raw_result_sha256": "6bceb884c04b69e68d02a96002c35611cee61a3f4f70ff7e28830a348047b87e",
+          "final_result_json_bytes": 389,
+          "json_reduction_ratio": 1269.3290488431876,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 48.27757799998267,
+          "response_wait_ms": 618.2738009999866,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 666.5678310000089
+      },
+      "controller_roundtrip_ms": 672.7942990000884,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-near-db-50-aggregate",
+      "scheme": "Tool-near-db",
+      "load": "aggregate",
+      "extra_rtt_ms": 50,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-near-db-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-near-db-tool": {
+          "worker_ip": "10.244.1.120",
+          "worker_pod": "ax-workers-545ddc67b9-wvnsx",
+          "node": "node1"
+        }
+      },
+      "group_first": true,
+      "group_last": false,
+      "observed": {
+        "work_id": "e4-tool-near-db-50-aggregate",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          }
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 360.75151699998287,
+          "execute_and_transfer_ms": 14.965115999984846,
+          "fetch_materialize_ms": 0.017178999996758648,
+          "analysis_ms": 0.01158099999543083,
+          "tool_business_ms": 376.2591600000178,
+          "size_instrumentation_ms": 0.0808529999858365,
+          "raw_rows": 4,
+          "raw_result_json_bytes": 94,
+          "raw_result_sha256": "e20f55dc5437f399569d73c0c3631f92e586220da6fdfaef7317bac1e1f678f4",
+          "final_result_json_bytes": 222,
+          "json_reduction_ratio": 0.42342342342342343,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 840.9001859999989,
+          "response_wait_ms": 698.9355339999861,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 1539.848849000009
+      },
+      "controller_roundtrip_ms": 1546.0717770001793,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-near-db-50-row-analysis",
+      "scheme": "Tool-near-db",
+      "load": "row_analysis",
+      "extra_rtt_ms": 50,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-near-db-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-near-db-tool": {
+          "worker_ip": "10.244.1.120",
+          "worker_pod": "ax-workers-545ddc67b9-wvnsx",
+          "node": "node1"
+        }
+      },
+      "group_first": false,
+      "group_last": true,
+      "observed": {
+        "work_id": "e4-tool-near-db-50-row-analysis",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          },
+          "line_count": 10000,
+          "total_revenue_cents": 189887500,
+          "mean_revenue_cents": 18988.75,
+          "median_revenue_cents": 4150.0,
+          "p95_revenue_cents": 54800.0,
+          "high_value_line_count": 500
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 267.8621459999988,
+          "execute_and_transfer_ms": 63.18923599999948,
+          "fetch_materialize_ms": 40.11599699998669,
+          "analysis_ms": 99.18968799999561,
+          "tool_business_ms": 471.05822499997885,
+          "size_instrumentation_ms": 21.708292999989,
+          "raw_rows": 10000,
+          "raw_result_json_bytes": 493769,
+          "raw_result_sha256": "6bceb884c04b69e68d02a96002c35611cee61a3f4f70ff7e28830a348047b87e",
+          "final_result_json_bytes": 389,
+          "json_reduction_ratio": 1269.3290488431876,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 369.9467849999962,
+          "response_wait_ms": 770.7621350000124,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 1140.7215769999937
+      },
+      "controller_roundtrip_ms": 1147.2574899999017,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-remote-0-aggregate",
+      "scheme": "Tool-remote",
+      "load": "aggregate",
+      "extra_rtt_ms": 0,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-remote-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-remote-tool": {
+          "worker_ip": "10.244.3.53",
+          "worker_pod": "cloudlab-node3-6b757bf8f8-s28mz",
+          "node": "node3"
+        }
+      },
+      "group_first": true,
+      "group_last": false,
+      "observed": {
+        "work_id": "e4-tool-remote-0-aggregate",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          }
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 65.15410900000518,
+          "execute_and_transfer_ms": 16.490850000010937,
+          "fetch_materialize_ms": 0.023870999996233877,
+          "analysis_ms": 0.040706999996587,
+          "tool_business_ms": 82.39079899999524,
+          "size_instrumentation_ms": 0.10927599998922233,
+          "raw_rows": 4,
+          "raw_result_json_bytes": 94,
+          "raw_result_sha256": "e20f55dc5437f399569d73c0c3631f92e586220da6fdfaef7317bac1e1f678f4",
+          "final_result_json_bytes": 222,
+          "json_reduction_ratio": 0.42342342342342343,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 121.63788399999476,
+          "response_wait_ms": 101.66712299999858,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 223.3177640000008
+      },
+      "controller_roundtrip_ms": 229.93623800357454,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-remote-0-row-analysis",
+      "scheme": "Tool-remote",
+      "load": "row_analysis",
+      "extra_rtt_ms": 0,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-remote-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-remote-tool": {
+          "worker_ip": "10.244.3.53",
+          "worker_pod": "cloudlab-node3-6b757bf8f8-s28mz",
+          "node": "node3"
+        }
+      },
+      "group_first": false,
+      "group_last": true,
+      "observed": {
+        "work_id": "e4-tool-remote-0-row-analysis",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          },
+          "line_count": 10000,
+          "total_revenue_cents": 189887500,
+          "mean_revenue_cents": 18988.75,
+          "median_revenue_cents": 4150.0,
+          "p95_revenue_cents": 54800.0,
+          "high_value_line_count": 500
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 64.66060799999696,
+          "execute_and_transfer_ms": 309.3585619999999,
+          "fetch_materialize_ms": 17.03709199999537,
+          "analysis_ms": 102.29784100000927,
+          "tool_business_ms": 494.2054430000127,
+          "size_instrumentation_ms": 75.66377199999863,
+          "raw_rows": 10000,
+          "raw_result_json_bytes": 493769,
+          "raw_result_sha256": "6bceb884c04b69e68d02a96002c35611cee61a3f4f70ff7e28830a348047b87e",
+          "final_result_json_bytes": 389,
+          "json_reduction_ratio": 1269.3290488431876,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 32.77899500000103,
+          "response_wait_ms": 638.5117849999915,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 671.3049759999876
+      },
+      "controller_roundtrip_ms": 677.6985040014551,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-remote-50-aggregate",
+      "scheme": "Tool-remote",
+      "load": "aggregate",
+      "extra_rtt_ms": 50,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-remote-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-remote-tool": {
+          "worker_ip": "10.244.3.53",
+          "worker_pod": "cloudlab-node3-6b757bf8f8-s28mz",
+          "node": "node3"
+        }
+      },
+      "group_first": true,
+      "group_last": false,
+      "observed": {
+        "work_id": "e4-tool-remote-50-aggregate",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          }
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 317.56952599999977,
+          "execute_and_transfer_ms": 16.27025400000548,
+          "fetch_materialize_ms": 0.015715000017735292,
+          "analysis_ms": 0.039168999990124576,
+          "tool_business_ms": 334.538431999988,
+          "size_instrumentation_ms": 0.09321100000647675,
+          "raw_rows": 4,
+          "raw_result_json_bytes": 94,
+          "raw_result_sha256": "e20f55dc5437f399569d73c0c3631f92e586220da6fdfaef7317bac1e1f678f4",
+          "final_result_json_bytes": 222,
+          "json_reduction_ratio": 0.42342342342342343,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 895.8953419999887,
+          "response_wait_ms": 552.4307190000002,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 1448.338361999987
+      },
+      "controller_roundtrip_ms": 1454.80206999855,
+      "correct": true,
+      "paid_model_calls": 0
+    },
+    {
+      "cell": "tool-remote-50-row-analysis",
+      "scheme": "Tool-remote",
+      "load": "row_analysis",
+      "extra_rtt_ms": 50,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-remote-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-remote-tool": {
+          "worker_ip": "10.244.3.53",
+          "worker_pod": "cloudlab-node3-6b757bf8f8-s28mz",
+          "node": "node3"
+        }
+      },
+      "group_first": false,
+      "group_last": true,
+      "observed": {
+        "work_id": "e4-tool-remote-50-row-analysis",
+        "result": {
+          "regions": {
+            "east": {
+              "revenue_cents": 20250000,
+              "line_count": 1500
+            },
+            "north": {
+              "revenue_cents": 69400000,
+              "line_count": 3000
+            },
+            "south": {
+              "revenue_cents": 91525000,
+              "line_count": 2500
+            },
+            "west": {
+              "revenue_cents": 8712500,
+              "line_count": 3000
+            }
+          },
+          "line_count": 10000,
+          "total_revenue_cents": 189887500,
+          "mean_revenue_cents": 18988.75,
+          "median_revenue_cents": 4150.0,
+          "p95_revenue_cents": 54800.0,
+          "high_value_line_count": 500
+        },
+        "metrics": {
+          "connect_and_tls_verify_ms": 265.2523389999999,
+          "execute_and_transfer_ms": 69.37958499997876,
+          "fetch_materialize_ms": 10.348548999985496,
+          "analysis_ms": 99.54757799999925,
+          "tool_business_ms": 445.3182379999987,
+          "size_instrumentation_ms": 19.441198999999187,
+          "raw_rows": 10000,
+          "raw_result_json_bytes": 493769,
+          "raw_result_sha256": "6bceb884c04b69e68d02a96002c35611cee61a3f4f70ff7e28830a348047b87e",
+          "final_result_json_bytes": 389,
+          "json_reduction_ratio": 1269.3290488431876,
+          "tls": {
+            "ssl": true,
+            "version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384"
+          },
+          "timing_scope": "execute includes server execution plus buffered network transfer; no unsupported exact split",
+          "byte_scope": "JSON client representation; not PostgreSQL wire bytes"
+        },
+        "agent_tool_metrics": {
+          "request_send_ack_ms": 320.550752999992,
+          "response_wait_ms": 1165.153226000001,
+          "scope": "Actual actor->egress->relay->egress->actor path, not direct host-to-host RPC"
+        },
+        "agent_end_to_end_ms": 1485.7145279999884
+      },
+      "controller_roundtrip_ms": 1491.8563259998336,
+      "correct": true,
+      "paid_model_calls": 0
+    }
+  ],
+  "setup": [
+    {
+      "scheme": "Direct",
+      "tasks": [
+        {
+          "name": "coloc-0d6ea7cdcf4c-direct-agent",
+          "initialize_ms": 64473.46709499834,
+          "dependency_provision_ms": 63704.55817400216
+        }
+      ],
+      "ready_ms": 70451.73573799912,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-direct-agent": {
+          "worker_ip": "10.244.4.51",
+          "worker_pod": "cloudlab-node4-797f7cd674-f6l9j",
+          "node": "node4"
+        }
+      },
+      "identities": [
+        {
+          "task": "coloc-0d6ea7cdcf4c-direct-agent",
+          "task_uid": "4de95a0c-ebf0-43ed-9fc1-4daa7fb9d993",
+          "actor_uid": "9d8839f1-b617-4821-a224-aa504c952637"
+        }
+      ],
+      "safety": {
+        "role": "e4_ro",
+        "superuser": false,
+        "write_and_create_denied": {
+          "insert": true,
+          "temporary_table": true,
+          "public_table": true
+        },
+        "temporary_database_privilege": false,
+        "statement_timeout_enforced": true,
+        "fixed_query_allowlist": true,
+        "tls": {
+          "ssl": true,
+          "version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384"
+        },
+        "libpq_version": 170006
+      },
+      "invalid_query_selector_denied": true,
+      "database_resources_before": {
+        "pod_ref": {
+          "name": "database",
+          "namespace": "coloc-0d6ea7cdcf4c-db",
+          "uid": "21d2549c-d3dd-4439-9fc9-a1d23f9aeae2"
+        },
+        "cpu": {
+          "time": "2026-12-28T16:14:22Z",
+          "usageNanoCores": 12200705,
+          "usageCoreNanoSeconds": 3802231000,
+          "psi": {
+            "full": {
+              "total": 8390,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 8397,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "memory": {
+          "time": "2026-12-28T16:14:22Z",
+          "availableBytes": 1043750912,
+          "usageBytes": 96665600,
+          "workingSetBytes": 29990912,
+          "rssBytes": 6336512,
+          "pageFaults": 245194,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "containers": [
+          {
+            "name": "postgres",
+            "cpu": {
+              "time": "2026-12-28T16:14:13Z",
+              "usageNanoCores": 10824432,
+              "usageCoreNanoSeconds": 3652443000,
+              "psi": {
+                "full": {
+                  "total": 7998,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 8005,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            },
+            "memory": {
+              "time": "2026-12-28T16:14:13Z",
+              "availableBytes": 1046650880,
+              "usageBytes": 93765632,
+              "workingSetBytes": 27090944,
+              "rssBytes": 4485120,
+              "pageFaults": 237700,
+              "majorPageFaults": 0,
+              "psi": {
+                "full": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            }
+          }
+        ],
+        "scope": "Kubelet snapshots around the four-cell layout block; includes idle/calibration, sampling may be coarse."
+      },
+      "database_resources_after": {
+        "pod_ref": {
+          "name": "database",
+          "namespace": "coloc-0d6ea7cdcf4c-db",
+          "uid": "21d2549c-d3dd-4439-9fc9-a1d23f9aeae2"
+        },
+        "cpu": {
+          "time": "2026-12-28T16:15:28Z",
+          "usageNanoCores": 20077774,
+          "usageCoreNanoSeconds": 4690406000,
+          "psi": {
+            "full": {
+              "total": 11132,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 11139,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "memory": {
+          "time": "2026-12-28T16:15:28Z",
+          "availableBytes": 1043128320,
+          "usageBytes": 97288192,
+          "workingSetBytes": 30613504,
+          "rssBytes": 6414336,
+          "pageFaults": 296622,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "containers": [
+          {
+            "name": "postgres",
+            "cpu": {
+              "time": "2026-12-28T16:15:28Z",
+              "usageNanoCores": 16531585,
+              "usageCoreNanoSeconds": 4651895000,
+              "psi": {
+                "full": {
+                  "total": 11019,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 11025,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            },
+            "memory": {
+              "time": "2026-12-28T16:15:28Z",
+              "availableBytes": 1045823488,
+              "usageBytes": 94593024,
+              "workingSetBytes": 27918336,
+              "rssBytes": 4485120,
+              "pageFaults": 295734,
+              "majorPageFaults": 0,
+              "psi": {
+                "full": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            }
+          }
+        ],
+        "scope": "Kubelet snapshots around the four-cell layout block; includes idle/calibration, sampling may be coarse."
+      }
+    },
+    {
+      "scheme": "Tool-near-agent",
+      "tasks": [
+        {
+          "name": "coloc-0d6ea7cdcf4c-tool-near-agent-agent",
+          "initialize_ms": 65364.860599001986,
+          "dependency_provision_ms": 64985.052321000694
+        },
+        {
+          "name": "coloc-0d6ea7cdcf4c-tool-near-agent-tool",
+          "initialize_ms": 65134.09645399952,
+          "dependency_provision_ms": 64795.63732999668
+        }
+      ],
+      "ready_ms": 141804.71899500117,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-near-agent-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-near-agent-tool": {
+          "worker_ip": "10.244.4.51",
+          "worker_pod": "cloudlab-node4-797f7cd674-f6l9j",
+          "node": "node4"
+        }
+      },
+      "identities": [
+        {
+          "task": "coloc-0d6ea7cdcf4c-tool-near-agent-agent",
+          "task_uid": "4c863641-5aa9-4373-89bd-8823223b4056",
+          "actor_uid": "d0348e1c-1c11-4b94-8178-ea4f6e21bbd3"
+        },
+        {
+          "task": "coloc-0d6ea7cdcf4c-tool-near-agent-tool",
+          "task_uid": "30804673-6e14-45c5-88ef-62c772069a79",
+          "actor_uid": "f1a48fed-b618-4ab5-a119-f0eb95bb7c95"
+        }
+      ],
+      "safety": {
+        "role": "e4_ro",
+        "superuser": false,
+        "write_and_create_denied": {
+          "insert": true,
+          "temporary_table": true,
+          "public_table": true
+        },
+        "temporary_database_privilege": false,
+        "statement_timeout_enforced": true,
+        "fixed_query_allowlist": true,
+        "tls": {
+          "ssl": true,
+          "version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384"
+        },
+        "libpq_version": 170006
+      },
+      "invalid_query_selector_denied": true,
+      "database_resources_before": {
+        "pod_ref": {
+          "name": "database",
+          "namespace": "coloc-0d6ea7cdcf4c-db",
+          "uid": "21d2549c-d3dd-4439-9fc9-a1d23f9aeae2"
+        },
+        "cpu": {
+          "time": "2026-12-28T16:17:48Z",
+          "usageNanoCores": 9239866,
+          "usageCoreNanoSeconds": 6088009000,
+          "psi": {
+            "full": {
+              "total": 15427,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 15485,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "memory": {
+          "time": "2026-12-28T16:17:48Z",
+          "availableBytes": 1045544960,
+          "usageBytes": 95035392,
+          "workingSetBytes": 28196864,
+          "rssBytes": 4521984,
+          "pageFaults": 388177,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "containers": [
+          {
+            "name": "postgres",
+            "cpu": {
+              "time": "2026-12-28T16:17:57Z",
+              "usageNanoCores": 12563219,
+              "usageCoreNanoSeconds": 6161326000,
+              "psi": {
+                "full": {
+                  "total": 15520,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 15579,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            },
+            "memory": {
+              "time": "2026-12-28T16:17:57Z",
+              "availableBytes": 1043509248,
+              "usageBytes": 97071104,
+              "workingSetBytes": 30232576,
+              "rssBytes": 6299648,
+              "pageFaults": 394141,
+              "majorPageFaults": 0,
+              "psi": {
+                "full": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            }
+          }
+        ],
+        "scope": "Kubelet snapshots around the four-cell layout block; includes idle/calibration, sampling may be coarse."
+      },
+      "database_resources_after": {
+        "pod_ref": {
+          "name": "database",
+          "namespace": "coloc-0d6ea7cdcf4c-db",
+          "uid": "21d2549c-d3dd-4439-9fc9-a1d23f9aeae2"
+        },
+        "cpu": {
+          "time": "2026-12-28T16:18:55Z",
+          "usageNanoCores": 10132812,
+          "usageCoreNanoSeconds": 6863246000,
+          "psi": {
+            "full": {
+              "total": 18313,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 18383,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "memory": {
+          "time": "2026-12-28T16:18:55Z",
+          "availableBytes": 1045458944,
+          "usageBytes": 95121408,
+          "workingSetBytes": 28282880,
+          "rssBytes": 4587520,
+          "pageFaults": 435043,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "containers": [
+          {
+            "name": "postgres",
+            "cpu": {
+              "time": "2026-12-28T16:19:00Z",
+              "usageNanoCores": 10054057,
+              "usageCoreNanoSeconds": 6872507000,
+              "psi": {
+                "full": {
+                  "total": 18234,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 18298,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            },
+            "memory": {
+              "time": "2026-12-28T16:19:00Z",
+              "availableBytes": 1045872640,
+              "usageBytes": 94707712,
+              "workingSetBytes": 27869184,
+              "rssBytes": 4550656,
+              "pageFaults": 437416,
+              "majorPageFaults": 0,
+              "psi": {
+                "full": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            }
+          }
+        ],
+        "scope": "Kubelet snapshots around the four-cell layout block; includes idle/calibration, sampling may be coarse."
+      }
+    },
+    {
+      "scheme": "Tool-near-db",
+      "tasks": [
+        {
+          "name": "coloc-0d6ea7cdcf4c-tool-near-db-agent",
+          "initialize_ms": 65263.40094700208,
+          "dependency_provision_ms": 64895.13704899946
+        },
+        {
+          "name": "coloc-0d6ea7cdcf4c-tool-near-db-tool",
+          "initialize_ms": 67459.74295899941,
+          "dependency_provision_ms": 67112.86988699794
+        }
+      ],
+      "ready_ms": 143873.55791600203,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-near-db-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-near-db-tool": {
+          "worker_ip": "10.244.1.120",
+          "worker_pod": "ax-workers-545ddc67b9-wvnsx",
+          "node": "node1"
+        }
+      },
+      "identities": [
+        {
+          "task": "coloc-0d6ea7cdcf4c-tool-near-db-agent",
+          "task_uid": "b6a7b5b9-08aa-480c-9b9f-c2ffb00367c2",
+          "actor_uid": "5a13071c-1e2d-408d-b7df-0c46f157e90e"
+        },
+        {
+          "task": "coloc-0d6ea7cdcf4c-tool-near-db-tool",
+          "task_uid": "0cc18270-b2aa-4dbe-972f-d614b20b9496",
+          "actor_uid": "fd954993-ba8f-47b0-98a4-ce7caea8c7a5"
+        }
+      ],
+      "safety": {
+        "role": "e4_ro",
+        "superuser": false,
+        "write_and_create_denied": {
+          "insert": true,
+          "temporary_table": true,
+          "public_table": true
+        },
+        "temporary_database_privilege": false,
+        "statement_timeout_enforced": true,
+        "fixed_query_allowlist": true,
+        "tls": {
+          "ssl": true,
+          "version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384"
+        },
+        "libpq_version": 170006
+      },
+      "invalid_query_selector_denied": true,
+      "database_resources_before": {
+        "pod_ref": {
+          "name": "database",
+          "namespace": "coloc-0d6ea7cdcf4c-db",
+          "uid": "21d2549c-d3dd-4439-9fc9-a1d23f9aeae2"
+        },
+        "cpu": {
+          "time": "2026-12-28T16:21:34Z",
+          "usageNanoCores": 10646756,
+          "usageCoreNanoSeconds": 8537824000,
+          "psi": {
+            "full": {
+              "total": 23857,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 23945,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "memory": {
+          "time": "2026-12-28T16:21:34Z",
+          "availableBytes": 1045467136,
+          "usageBytes": 95113216,
+          "workingSetBytes": 28274688,
+          "rssBytes": 4587520,
+          "pageFaults": 542942,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "containers": [
+          {
+            "name": "postgres",
+            "cpu": {
+              "time": "2026-12-28T16:21:40Z",
+              "usageNanoCores": 12343679,
+              "usageCoreNanoSeconds": 8585189000,
+              "psi": {
+                "full": {
+                  "total": 24235,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 24309,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            },
+            "memory": {
+              "time": "2026-12-28T16:21:40Z",
+              "availableBytes": 1045520384,
+              "usageBytes": 95059968,
+              "workingSetBytes": 28221440,
+              "rssBytes": 4550656,
+              "pageFaults": 546821,
+              "majorPageFaults": 0,
+              "psi": {
+                "full": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            }
+          }
+        ],
+        "scope": "Kubelet snapshots around the four-cell layout block; includes idle/calibration, sampling may be coarse."
+      },
+      "database_resources_after": {
+        "pod_ref": {
+          "name": "database",
+          "namespace": "coloc-0d6ea7cdcf4c-db",
+          "uid": "21d2549c-d3dd-4439-9fc9-a1d23f9aeae2"
+        },
+        "cpu": {
+          "time": "2026-12-28T16:22:37Z",
+          "usageNanoCores": 9686090,
+          "usageCoreNanoSeconds": 9263050000,
+          "psi": {
+            "full": {
+              "total": 26014,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 26102,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "memory": {
+          "time": "2026-12-28T16:22:37Z",
+          "availableBytes": 1045458944,
+          "usageBytes": 95121408,
+          "workingSetBytes": 28282880,
+          "rssBytes": 4587520,
+          "pageFaults": 587555,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "containers": [
+          {
+            "name": "postgres",
+            "cpu": {
+              "time": "2026-12-28T16:22:39Z",
+              "usageNanoCores": 10639229,
+              "usageCoreNanoSeconds": 9256443000,
+              "psi": {
+                "full": {
+                  "total": 26055,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 26130,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            },
+            "memory": {
+              "time": "2026-12-28T16:22:39Z",
+              "availableBytes": 1045565440,
+              "usageBytes": 95014912,
+              "workingSetBytes": 28176384,
+              "rssBytes": 4550656,
+              "pageFaults": 588768,
+              "majorPageFaults": 0,
+              "psi": {
+                "full": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            }
+          }
+        ],
+        "scope": "Kubelet snapshots around the four-cell layout block; includes idle/calibration, sampling may be coarse."
+      }
+    },
+    {
+      "scheme": "Tool-remote",
+      "tasks": [
+        {
+          "name": "coloc-0d6ea7cdcf4c-tool-remote-agent",
+          "initialize_ms": 64313.80526800058,
+          "dependency_provision_ms": 63998.220658999344
+        },
+        {
+          "name": "coloc-0d6ea7cdcf4c-tool-remote-tool",
+          "initialize_ms": 64431.15959300121,
+          "dependency_provision_ms": 64092.83470900118
+        }
+      ],
+      "ready_ms": 140026.98623700053,
+      "placement": {
+        "coloc-0d6ea7cdcf4c-tool-remote-agent": {
+          "worker_ip": "10.244.4.59",
+          "worker_pod": "cloudlab-node4-797f7cd674-lqkfg",
+          "node": "node4"
+        },
+        "coloc-0d6ea7cdcf4c-tool-remote-tool": {
+          "worker_ip": "10.244.3.53",
+          "worker_pod": "cloudlab-node3-6b757bf8f8-s28mz",
+          "node": "node3"
+        }
+      },
+      "identities": [
+        {
+          "task": "coloc-0d6ea7cdcf4c-tool-remote-agent",
+          "task_uid": "3e97b9fb-084e-456f-8e99-039a1abfdf5c",
+          "actor_uid": "8e2b7a3c-4c07-4c34-8265-6d841495016a"
+        },
+        {
+          "task": "coloc-0d6ea7cdcf4c-tool-remote-tool",
+          "task_uid": "dc8565b4-9692-4156-a220-67fa85ed2f99",
+          "actor_uid": "55a7c527-89cf-47f1-b790-28a15d03906a"
+        }
+      ],
+      "safety": {
+        "role": "e4_ro",
+        "superuser": false,
+        "write_and_create_denied": {
+          "insert": true,
+          "temporary_table": true,
+          "public_table": true
+        },
+        "temporary_database_privilege": false,
+        "statement_timeout_enforced": true,
+        "fixed_query_allowlist": true,
+        "tls": {
+          "ssl": true,
+          "version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384"
+        },
+        "libpq_version": 170006
+      },
+      "invalid_query_selector_denied": true,
+      "database_resources_before": {
+        "pod_ref": {
+          "name": "database",
+          "namespace": "coloc-0d6ea7cdcf4c-db",
+          "uid": "21d2549c-d3dd-4439-9fc9-a1d23f9aeae2"
+        },
+        "cpu": {
+          "time": "2026-12-28T16:25:07Z",
+          "usageNanoCores": 10602240,
+          "usageCoreNanoSeconds": 10812524000,
+          "psi": {
+            "full": {
+              "total": 31695,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 31803,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "memory": {
+          "time": "2026-12-28T16:25:07Z",
+          "availableBytes": 1045274624,
+          "usageBytes": 95305728,
+          "workingSetBytes": 28467200,
+          "rssBytes": 4587520,
+          "pageFaults": 687456,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "containers": [
+          {
+            "name": "postgres",
+            "cpu": {
+              "time": "2026-12-28T16:25:14Z",
+              "usageNanoCores": 11028205,
+              "usageCoreNanoSeconds": 10843613000,
+              "psi": {
+                "full": {
+                  "total": 31708,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 31802,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            },
+            "memory": {
+              "time": "2026-12-28T16:25:14Z",
+              "availableBytes": 1045876736,
+              "usageBytes": 94703616,
+              "workingSetBytes": 27865088,
+              "rssBytes": 4550656,
+              "pageFaults": 691355,
+              "majorPageFaults": 0,
+              "psi": {
+                "full": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            }
+          }
+        ],
+        "scope": "Kubelet snapshots around the four-cell layout block; includes idle/calibration, sampling may be coarse."
+      },
+      "database_resources_after": {
+        "pod_ref": {
+          "name": "database",
+          "namespace": "coloc-0d6ea7cdcf4c-db",
+          "uid": "21d2549c-d3dd-4439-9fc9-a1d23f9aeae2"
+        },
+        "cpu": {
+          "time": "2026-12-28T16:26:25Z",
+          "usageNanoCores": 11773389,
+          "usageCoreNanoSeconds": 11727891000,
+          "psi": {
+            "full": {
+              "total": 34498,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 34612,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "memory": {
+          "time": "2026-12-28T16:26:25Z",
+          "availableBytes": 1045458944,
+          "usageBytes": 95121408,
+          "workingSetBytes": 28282880,
+          "rssBytes": 4587520,
+          "pageFaults": 744292,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "containers": [
+          {
+            "name": "postgres",
+            "cpu": {
+              "time": "2026-12-28T16:26:24Z",
+              "usageNanoCores": 12149212,
+              "usageCoreNanoSeconds": 11683202000,
+              "psi": {
+                "full": {
+                  "total": 34350,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 34458,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            },
+            "memory": {
+              "time": "2026-12-28T16:26:24Z",
+              "availableBytes": 1045864448,
+              "usageBytes": 94715904,
+              "workingSetBytes": 27877376,
+              "rssBytes": 4550656,
+              "pageFaults": 743184,
+              "majorPageFaults": 0,
+              "psi": {
+                "full": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                },
+                "some": {
+                  "total": 0,
+                  "avg10": 0,
+                  "avg60": 0,
+                  "avg300": 0
+                }
+              }
+            }
+          }
+        ],
+        "scope": "Kubelet snapshots around the four-cell layout block; includes idle/calibration, sampling may be coarse."
+      }
+    }
+  ],
+  "started_at": "2026-12-28T16:12:26.226576+00:00",
+  "scope": "16-cell functionality/performance pilot; one repetition per cell; scripted SQL selection only",
+  "conditions": {
+    "schemes": [
+      "Direct",
+      "Tool-near-agent",
+      "Tool-near-db",
+      "Tool-remote"
+    ],
+    "loads": [
+      "aggregate",
+      "row_analysis"
+    ],
+    "extra_cross_site_rtt_ms": [
+      0,
+      50
+    ],
+    "copies": 500
+  },
+  "session_id": "coloc-0d6ea7cdcf4c",
+  "database": {
+    "namespace": "coloc-0d6ea7cdcf4c-db",
+    "namespace_uid": "03b40c62-4871-45ce-b392-f4631bb28e65",
+    "node": "node1",
+    "pod_uid": "21d2549c-d3dd-4439-9fc9-a1d23f9aeae2",
+    "pod_ip": "10.244.1.141",
+    "image": "docker.io/library/postgres@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+    "host": "db.coloc-0d6ea7cdcf4c-db.svc.cluster.local",
+    "port": 5433,
+    "read_only_role": "e4_ro",
+    "tls": "private CA / verify-full / direct TLS / SNI",
+    "no_public_service": true,
+    "resources": {
+      "requests": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "limits": {
+        "cpu": "2",
+        "memory": "1Gi"
+      }
+    }
+  },
+  "unauthorized_network_probe": {
+    "unauthorized_tcp_allowed": false
+  },
+  "database_private_files_removed": true,
+  "finished_at": "2026-12-28T16:26:58.349835+00:00"
+}

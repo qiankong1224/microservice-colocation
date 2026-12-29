@@ -1,0 +1,23 @@
+{
+  "README.md": "de0a4d574e794283815f80e2c61a2d822aa1941640188d64111176ff7592d528",
+  "analysis/checks.json": "7c2e8f154f0428d57ef6edb0bd6064e45cc46411279b6e7ec9b26c267f471679",
+  "analysis/samples.csv": "e44245a5eef846a0b7222cce26575b2c99d8bd43ac3f753b87665cff2400011a",
+  "deployment-probe-cleanup.json": "b57052b20453a6880ac0eabbee5542456cfd40c108dd579d78141bddacea0a22",
+  "figures/business.pdf": "a0cd3f42d9c5664659b3488732e2f27f77575833a53af5ff10d2c639651934c2",
+  "figures/business.png": "95eb809a7d63d435ccbdb2c3f8a5364064a4f35660dd04aad5cf16d21e473c1b",
+  "figures/business.svg": "5e8cb3c8e7e67ea70c37ec40da90fdd80edb9c3fa51a236714322569198fe90a",
+  "figures/provenance.json": "ea36fa8b307e4992367d3d5873f7598e715902a7c88c0798006746f2529905b0",
+  "figures/traffic.pdf": "7f9677eb73a09cdad193e454a80aa744dac81c41a55843a2318aa003f15da8ae",
+  "figures/traffic.png": "46cfecdd11ca6e81b3e2098b7742893ed67bd1755549a819f6301681a6b948a7",
+  "figures/traffic.svg": "7f69277325cd2f49cbbf7c54d536dba42bde60195cd4f33f9c9d92fa0cdd4006",
+  "final-state-after-p1.json": "65dfc402510cea2ef621631f46cc057c65dfe968fa86e74219c4d09ebf9b4fea",
+  "infrastructure-after.json": "6a1d93eeda6ed1d0b522147f646fc49f16611c3cd5eaaba13c19de92fa9e011b",
+  "infrastructure-before.json": "0e2dc569c1e3574a3caf23d449af771e88c47021e0e7569aba51941dced2a354",
+  "infrastructure-check.json": "c93daeae369e068c8807bc4d3328607c7a22cf4540b5522140df87cd5035c3cc",
+  "prepared.json": "5412e21ba73f3407e362a631343b6ceccffade7e802e919ef2415b0867ee34bd",
+  "raw-controller-measurements.tar.gz": "1e51e7f2232b3e2204015d8d8b10ebb479a7dd9ad5e05254996eac7541eb44dd",
+  "raw-runtime-and-results.tar.gz": "c960e30cc043235b1ecbb2eaca50fa205cb3637130746a525305219eb2364255",
+  "reproduction-check.json": "86791f865404bf9be72bd00cc483592f0d33d82099175e88cc6e1aca5589fb9a",
+  "results.json": "dbfcb946938e2889ce25ce15b01076b0e6854a7c4e95ad843e593cbb1665e650",
+  "supervisor.json": "b5260af3b8be2610f1816118b67b882dc2000b892f9f6fb621740144f91cad2c"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "interfaces_exercised",
+  "policies": [
+    "fixed-cheap",
+    "fixed-strong",
+    "role-based",
+    "difficulty-aware",
+    "irt-based",
+    "workflow-aware",
+    "verification-aware"
+  ],
+  "decisions": 3500,
+  "input_questions": 500,
+  "profile_source": "synthetic",
+  "profiles": [
+    {
+      "model_id": "mock-cheap",
+      "ability": 0.4,
+      "estimated_latency_ms": 300,
+      "estimated_cost_units": 1,
+      "source": "synthetic"
+    },
+    {
+      "model_id": "mock-strong",
+      "ability": 2.0,
+      "estimated_latency_ms": 1200,
+      "estimated_cost_units": 6,
+      "source": "synthetic"
+    }
+  ],
+  "quality_predictor": "untrained feature heuristic, not fitted IRT",
+  "actual_model_calls": 0,
+  "measured_model_observations": 0,
+  "models_trained": 0,
+  "future_partitions": {
+    "future_train": [
+      "codebase_community",
+      "toxicology",
+      "formula_1",
+      "card_games",
+      "european_football_2",
+      "california_schools",
+      "debit_card_specializing"
+    ],
+    "future_validation": [
+      "financial",
+      "student_club"
+    ],
+    "future_test": [
+      "thrombosis_prediction",
+      "superhero"
+    ]
+  },
+  "partition_status": "prospective design only; no labels fitted or held-out score computed",
+  "leakage_controls": [
+    "database-disjoint future split",
+    "same question/dialects remain in same group",
+    "gold SQL/difficulty/answers excluded from router input"
+  ],
+  "caveat": "Using the entire Mini-Dev for preparation leaves no independent final benchmark; reserve a different untouched test set before publishing generalization claims"
+}

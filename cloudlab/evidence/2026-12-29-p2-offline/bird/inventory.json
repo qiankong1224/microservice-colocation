@@ -1,0 +1,63 @@
+{
+  "status": "prepared",
+  "hf_revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+  "github_revision": "1c49a375e76c471e218564da3f4617513d33e371",
+  "release": "Mini-Dev 1024",
+  "dialects": {
+    "sqlite": {
+      "tasks": 500,
+      "databases": 11,
+      "difficulty_counts": {
+        "challenging": 460,
+        "moderate": 32,
+        "simple": 8
+      },
+      "gold_feature_parse_failures": [],
+      "file_sha256": "926af2a0d1b47e5d0d15a7aa8a34d4721007f4550a881555b6a89496b54a2606"
+    },
+    "postgresql": {
+      "tasks": 500,
+      "databases": 11,
+      "difficulty_counts": {
+        "challenging": 460,
+        "moderate": 32,
+        "simple": 8
+      },
+      "gold_feature_parse_failures": [],
+      "file_sha256": "ff8b561724d8e643bc906434e9e612cc43a782a385764f1c288ffe82c73cbc2c"
+    },
+    "mysql": {
+      "tasks": 500,
+      "databases": 11,
+      "difficulty_counts": {
+        "challenging": 460,
+        "moderate": 32,
+        "simple": 8
+      },
+      "gold_feature_parse_failures": [],
+      "file_sha256": "4012f6afbcbe12733e64ac563192ff80d87a2664d55f41fe55a3bc71e15cfdc6"
+    }
+  },
+  "unique_questions": 500,
+  "total_dialect_queries": 1500,
+  "non_sql_fields_identical": true,
+  "online_feature_rows": 1500,
+  "online_branch_count_context": 3,
+  "online_role_context": "SQL",
+  "gold_sql_used_for_online_routing": false,
+  "publisher_cross_dialect_exceptions": [
+    132,
+    172,
+    175,
+    177,
+    184,
+    185,
+    216
+  ],
+  "actual_model_calls": 0,
+  "license_card": "cc-by-sa-4.0",
+  "upstream_database_licenses": "Not exhaustively audited; keep database payloads local",
+  "publisher_execution_claim_is_not_our_validation": true,
+  "semantic_ground_truth_revalidated": false,
+  "sqlglot_version": "30.41.0"
+}

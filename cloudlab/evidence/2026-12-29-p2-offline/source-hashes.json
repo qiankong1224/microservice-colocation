@@ -1,0 +1,19 @@
+{
+  "cloudlab/research/README.md": "6ad01f4003dd26122d3f37d0d5b96ef9bd2ea9ae9909fd243db241cc047915d3",
+  "cloudlab/research/__init__.py": "99f78a74c6950a1b12a7bfde3885f68191e66f56e23c6fa7c3a537ca71639b0b",
+  "cloudlab/research/archive_p2.py": "89a1ae4536f9bff041912c574640dc670cfb1e1d7b40a0d01fa76d3df33eac80",
+  "cloudlab/research/bird_download_lock.json": "2abc471193c02bfa117f3887de3c90ae2315f6d3d0770f27380ccdc091eeb029",
+  "cloudlab/research/bird_eval.py": "9288a973818f1570bc80f5b63efdbdf06a50c15b6619f98b30c9216bde948a41",
+  "cloudlab/research/bird_oci.py": "89aa26be5aeced1f4b230ca9ddbc2f02d51f8666597070cd7ba974969921a6ae",
+  "cloudlab/research/bird_oci_lock.json": "42c3ea0a2a9243797ee2a95728e619378a12c87ee0b645bf2aa84f3eee12c568",
+  "cloudlab/research/bird_prepare.py": "9e0a68791ab18c7fe858a468358c3c48fca942c27684a9f700009da83db752dd",
+  "cloudlab/research/cost_catalog.py": "940f42b325dc9b734d7dd73ee1ba9cfb658d27b355b3f205d26a02287700dc6e",
+  "cloudlab/research/database_inventory.py": "bda2a0b3947273b3a97d9975ad17e0b5c632b7bf80c6e4bcd32cb621c6eb1309",
+  "cloudlab/research/dynamic_dag.py": "20ff11c77f8b54dee06749ad3309d06355055c11f8e67c3f8107b7781d09ffc3",
+  "cloudlab/research/e4_repeat_plan.py": "5672606667207b2de1317ce4f914e9dc0f83809e38f441b7a2e45f42865060a8",
+  "cloudlab/research/requirements.txt": "b96a792804d68312a52532edbed3b7b217ab44d83cfd2c99959a61f77dbf3ffa",
+  "cloudlab/research/routing_demo.py": "c9f7aed0be39b568ebdf98fcaaedb49744eb4325892aa965e6b7a8f714ed074e",
+  "cloudlab/research/routing_features.py": "3e4c30fa1d406848b87932815b63aea424ac1274a210ee715d0c9e1840f4d6d1",
+  "cloudlab/research/routing_policies.py": "caa71de6a5e91732c7896a3e7863d786b56f7c03fbef8010056bd1cc3047b3a5",
+  "cloudlab/research/run_offline.py": "7f706fb1abb05795dfd4497de65e5048ead55f8e096ed5a990ffb836f40f9ec0"
+}

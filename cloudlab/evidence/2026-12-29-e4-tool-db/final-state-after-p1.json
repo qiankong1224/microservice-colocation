@@ -1,0 +1,51 @@
+{
+  "verified_at_utc": "2026-12-28T16:31:49.209256+00:00",
+  "task": "Six-node E1/E2/E4 research cleanup audit",
+  "original_addresses_and_default_routes_unchanged": true,
+  "baseline_sha256": "4328bdab0b7410dc9a2344c2b9eee34cf7d28b410df0d6b01f0ffab7caee3138",
+  "current_sha256": "4328bdab0b7410dc9a2344c2b9eee34cf7d28b410df0d6b01f0ffab7caee3138",
+  "private_qdisc_roots": {
+    "node1": [
+      "mq"
+    ],
+    "node2": [
+      "mq"
+    ],
+    "node3": [
+      "mq"
+    ],
+    "node4": [
+      "mq"
+    ],
+    "node5": [
+      "mq"
+    ]
+  },
+  "private_interfaces": {
+    "node1": "enp6s0f1np1",
+    "node2": "enp4s0f1np1",
+    "node3": "enp4s0f1np1",
+    "node4": "enp4s0f1np1",
+    "node5": "enp4s0f1np1"
+  },
+  "final_state": {
+    "active_or_suspended_ax_tasks": 0,
+    "remaining_gateways": 0,
+    "worker_replicas": {
+      "ax-workers": 1,
+      "cloudlab-node2": 1,
+      "cloudlab-node3": 1,
+      "cloudlab-node4": 1,
+      "cloudlab-node5": 1
+    },
+    "experiment_lock_present": false,
+    "controller_credential_present": false,
+    "credential_directory_mode": "0o700",
+    "credential_directory_empty": true,
+    "native_pool_labels_absent": true,
+    "owned_helper_jobs_remaining": 0,
+    "remaining_workspaces": 0,
+    "temporary_research_namespaces": [],
+    "temporary_db_private_directories": []
+  }
+}

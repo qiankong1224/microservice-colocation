@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 
 from e4_campaign import cells
+from e4_run import SCHEMES
 from e4_data import reference
 
 
@@ -22,9 +23,14 @@ def analyze(root):
         if not setup['invalid_query_selector_denied'] or not setup['safety']['statement_timeout_enforced'] or not all(setup['safety']['write_and_create_denied'].values()) or setup['safety']['tls']['ssl'] is not True:raise ValueError('Database security check failed')
         wanted_count=1 if setup['scheme']=='Direct' else 2
         if len({x['actor_uid'] for x in setup['identities']})!=wanted_count:raise ValueError('Tasks are not independent actors')
+        places=setup['placement'];agents=[v for k,v in places.items() if k.endswith('-agent')];tools=[v for k,v in places.items() if k.endswith('-tool')]
+        if len(agents)!=1 or agents[0]['node']!='node4':raise ValueError('SQL Agent physical placement drift')
+        target=SCHEMES[setup['scheme']]
+        if (target is None and tools) or (target is not None and (len(tools)!=1 or tools[0]['node']!=target)):raise ValueError('Tool physical placement drift')
     rows=[];digests={};counts={}
     for sample in result['samples']:
         plan=wanted[sample['cell']];observation=sample['observed'];metrics=observation['metrics']
+        if sample['scheme']!=plan['scheme'] or sample['load']!=plan['load'] or sample['extra_rtt_ms']!=plan['rtt']:raise ValueError('Frozen condition identity drift')
         if sample['correct'] is not True or sample['paid_model_calls']!=0 or observation['result']!=reference(plan['load']):raise ValueError('Independent result arithmetic failed')
         if metrics['tls']['ssl'] is not True or metrics['raw_rows']!=(4 if plan['load']=='aggregate' else 10000):raise ValueError('TLS/real row count mismatch')
         if metrics['raw_result_json_bytes']>8*1024**2 or metrics['final_result_json_bytes']<=0:raise ValueError('Result limits')
@@ -40,6 +46,20 @@ def analyze(root):
             'agent_tool_response_wait_ms':observation.get('agent_tool_metrics',{}).get('response_wait_ms'),
             **{k:metrics[k] for k in ('connect_and_tls_verify_ms','execute_and_transfer_ms','fetch_materialize_ms','analysis_ms','tool_business_ms','size_instrumentation_ms','raw_rows','raw_result_json_bytes','final_result_json_bytes','json_reduction_ratio')},
             'private_nic_tx_bytes':tx,'private_nic_rx_bytes':rx,'correct':True,'paid_model_calls':0}
+        if plan['scheme']!='Direct':
+            # Deterministic source-protocol serialization of the observed reply;
+            # separate from in-actor measured raw/final sizes and NIC wire totals.
+            setup=next(s for s in result['setup'] if s['scheme']==plan['scheme'])
+            agent=next(k for k in setup['placement'] if k.endswith('-agent'))
+            tool=next(k for k in setup['placement'] if k.endswith('-tool'))
+            request={'work_id':'e4-'+sample['cell'],'load':plan['load']}
+            response={k:v for k,v in observation.items() if k not in ('agent_tool_metrics','agent_end_to_end_ms')}
+            compact=lambda item:json.dumps(item,separators=(',',':'))
+            row['derived_agent_tool_request_body_bytes']=len(json.dumps({'to':tool,'msg':compact(request)}).encode())
+            row['derived_tool_reply_json_bytes']=len(compact(response).encode())
+            row['derived_tool_reply_relay_body_bytes']=len(json.dumps({'to':agent,'msg':compact(response)}).encode())
+        else:
+            row.update(derived_agent_tool_request_body_bytes=0,derived_tool_reply_json_bytes=0,derived_tool_reply_relay_body_bytes=0)
         if not math.isfinite(row['agent_end_to_end_ms']) or row['agent_end_to_end_ms']<0:raise ValueError('Invalid end-to-end duration')
         rows.append(row)
     for name in {p['scheme'].lower()+'-'+str(p['rtt']) for p in wanted.values()}:
@@ -59,7 +79,9 @@ def analyze(root):
             'Agent/Tool and database paths traverse shared egress/relay; same host is not direct DB loopback.',
             'execute_and_transfer_ms combines server execution and buffered transfer; fetch_materialize_ms is client row conversion.',
             'JSON representation sizes are not PostgreSQL wire bytes; physical NIC counters include background/control.',
+            'Intermediate Tool RPC byte fields are deterministic source-protocol reserializations of observed replies, including measurement metadata, not packet captures.',
             'Kubelet database CPU/memory snapshots cover full four-cell blocks, including idle/calibration, and may be coarse.',
+            'Single fixed-order observations do not isolate cache, time trend, same-host resource contention or per-sandbox CPU throttling.',
             'Startup/dependency preparation is separately recorded, not included in ready Agent business latency.']}
     (output/'checks.json').write_text(json.dumps(checks,indent=2)+'\n')
     return checks

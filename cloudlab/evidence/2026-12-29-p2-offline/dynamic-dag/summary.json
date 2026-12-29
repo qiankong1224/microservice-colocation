@@ -1,0 +1,184 @@
+{
+  "status": "offline_prepared",
+  "results": [
+    {
+      "branch_count": 1,
+      "agent_count": 5,
+      "capacity": {
+        "node1": 1,
+        "node2": 1,
+        "node3": 1,
+        "node4": 1,
+        "node5": 1
+      },
+      "fits_previously_verified_slots": true,
+      "capacity_source": "historically verified slot ceiling",
+      "candidate_count": 120,
+      "exact_candidates_evaluated": 120,
+      "exact_objective_ms": 150.712384,
+      "heuristic_objective_ms": 150.712384,
+      "heuristic_optimality_gap_percent": 0.0,
+      "heuristic_evaluations": 124,
+      "placement": {
+        "Coordinator": "node4",
+        "SQL_1": "node3",
+        "Analysis_1": "node2",
+        "Report": "node1",
+        "Quality": "node5"
+      },
+      "execution_allowed": false,
+      "cost_source": "illustrative synthetic, not calibrated",
+      "actual_model_calls": 0
+    },
+    {
+      "branch_count": 2,
+      "agent_count": 7,
+      "capacity": {
+        "node1": 1,
+        "node2": 2,
+        "node3": 2,
+        "node4": 1,
+        "node5": 1
+      },
+      "fits_previously_verified_slots": true,
+      "capacity_source": "historically verified slot ceiling",
+      "candidate_count": 1260,
+      "exact_candidates_evaluated": 1260,
+      "exact_objective_ms": 150.744384,
+      "heuristic_objective_ms": 150.744384,
+      "heuristic_optimality_gap_percent": 0.0,
+      "heuristic_evaluations": 194,
+      "placement": {
+        "Coordinator": "node4",
+        "SQL_1": "node3",
+        "Analysis_1": "node2",
+        "SQL_2": "node3",
+        "Analysis_2": "node2",
+        "Report": "node1",
+        "Quality": "node5"
+      },
+      "execution_allowed": false,
+      "cost_source": "illustrative synthetic, not calibrated",
+      "actual_model_calls": 0
+    },
+    {
+      "branch_count": 3,
+      "agent_count": 9,
+      "capacity": {
+        "node1": 1,
+        "node2": 2,
+        "node3": 2,
+        "node4": 2,
+        "node5": 2
+      },
+      "fits_previously_verified_slots": true,
+      "capacity_source": "historically verified slot ceiling",
+      "candidate_count": 22680,
+      "exact_candidates_evaluated": 22680,
+      "exact_objective_ms": 175.828192,
+      "heuristic_objective_ms": 175.828192,
+      "heuristic_optimality_gap_percent": 0.0,
+      "heuristic_evaluations": 548,
+      "placement": {
+        "Coordinator": "node5",
+        "SQL_1": "node4",
+        "Analysis_1": "node3",
+        "SQL_2": "node5",
+        "Analysis_2": "node3",
+        "SQL_3": "node4",
+        "Analysis_3": "node1",
+        "Report": "node2",
+        "Quality": "node2"
+      },
+      "execution_allowed": false,
+      "cost_source": "illustrative synthetic, not calibrated",
+      "actual_model_calls": 0
+    },
+    {
+      "branch_count": 4,
+      "agent_count": 11,
+      "capacity": {
+        "node1": 2,
+        "node2": 3,
+        "node3": 2,
+        "node4": 2,
+        "node5": 2
+      },
+      "fits_previously_verified_slots": false,
+      "capacity_source": "hypothetical offline capacity, never deployed",
+      "candidate_count": 415800,
+      "exact_candidates_evaluated": 0,
+      "exact_objective_ms": null,
+      "heuristic_objective_ms": 150.790144,
+      "heuristic_optimality_gap_percent": null,
+      "heuristic_evaluations": 916,
+      "placement": {
+        "Coordinator": "node2",
+        "SQL_1": "node4",
+        "Analysis_1": "node1",
+        "SQL_2": "node3",
+        "Analysis_2": "node5",
+        "SQL_3": "node5",
+        "Analysis_3": "node3",
+        "SQL_4": "node4",
+        "Analysis_4": "node1",
+        "Report": "node2",
+        "Quality": "node2"
+      },
+      "execution_allowed": false,
+      "cost_source": "illustrative synthetic, not calibrated",
+      "actual_model_calls": 0
+    },
+    {
+      "branch_count": 6,
+      "agent_count": 15,
+      "capacity": {
+        "node1": 3,
+        "node2": 3,
+        "node3": 3,
+        "node4": 3,
+        "node5": 3
+      },
+      "fits_previously_verified_slots": false,
+      "capacity_source": "hypothetical offline capacity, never deployed",
+      "candidate_count": 168168000,
+      "exact_candidates_evaluated": 0,
+      "exact_objective_ms": null,
+      "heuristic_objective_ms": 150.91814399999998,
+      "heuristic_optimality_gap_percent": null,
+      "heuristic_evaluations": 1984,
+      "placement": {
+        "Coordinator": "node2",
+        "SQL_1": "node3",
+        "Analysis_1": "node5",
+        "SQL_2": "node4",
+        "Analysis_2": "node1",
+        "SQL_3": "node4",
+        "Analysis_3": "node3",
+        "SQL_4": "node5",
+        "Analysis_4": "node3",
+        "SQL_5": "node1",
+        "Analysis_5": "node4",
+        "SQL_6": "node1",
+        "Analysis_6": "node5",
+        "Report": "node2",
+        "Quality": "node2"
+      },
+      "execution_allowed": false,
+      "cost_source": "illustrative synthetic, not calibrated",
+      "actual_model_calls": 0
+    }
+  ],
+  "network_extra_rtt_ms": 50,
+  "seed": 332418,
+  "max_restarts": 4,
+  "max_local_steps": 50,
+  "actual_AX_tasks_created": 0,
+  "actual_model_calls": 0,
+  "limitations": [
+    "No live lease",
+    "No concurrency/queueing/interference model",
+    "Proxy/control-path costs illustrative, not validated predictions",
+    "No model quality optimization performed"
+  ]
+}

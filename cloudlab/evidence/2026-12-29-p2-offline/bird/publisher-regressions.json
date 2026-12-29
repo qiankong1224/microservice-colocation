@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "task_id": 62,
+      "database_id": "card_games",
+      "publisher_scalar_count": 7,
+      "passed": true
+    },
+    {
+      "task_id": 383,
+      "database_id": "thrombosis_prediction",
+      "publisher_scalar_count": 4,
+      "passed": true
+    }
+  ],
+  "semantic_correctness_independently_established": false,
+  "source": "pinned publisher manifest regression counts",
+  "actual_model_calls": 0
+}

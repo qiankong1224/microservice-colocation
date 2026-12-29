@@ -1,6 +1,7 @@
 """Collect an ended E2 controller's owned evidence, never dependency binaries."""
 import argparse
 import base64
+import datetime as dt
 import hashlib
 import io
 import json
@@ -11,6 +12,8 @@ import task8_measure as m
 
 
 def collect(c,root):
+    if dt.datetime.fromisoformat(c['EXPIRES_AT'])<=dt.datetime.now(dt.timezone.utc):
+        raise ValueError('CloudLab lease expired; use the already collected local archive, not old SSH nodes')
     prepared=json.loads((root/'prepared.json').read_text());remote=prepared['remote']
     encoded=m.remote(c,'node0',f'''from pathlib import Path
 import base64,io,json,tarfile,hashlib

@@ -1,0 +1,129 @@
+{
+  "same_infrastructure": true,
+  "stable_pod_count": 10,
+  "scope": "Read-only physical node and Pod UID check of persistent AX/Substrate control/proxy/storage services; worker replicas and owned relay excluded",
+  "before": [
+    {
+      "namespace": "ate-system",
+      "name": "ate-api-server-57b5b74fdd-2qj7p",
+      "uid": "66b64c85-ce31-4c6e-92bf-5d48781f4818",
+      "node": "node5"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "ate-controller-5ff7d7c685-mhzkz",
+      "uid": "02d507bb-3ea9-43ca-a83e-591aa364b2e3",
+      "node": "node3"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "ate-idp-server-5dc6b9d7c4-xr6vx",
+      "uid": "6b2d3627-37fa-4e56-81fb-84ae1266b535",
+      "node": "node5"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "atenet-egress-747cdd5b49-g929w",
+      "uid": "a62e9eac-65c9-425c-8252-39ca4cbbf841",
+      "node": "node2"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "atenet-router-5f7b55786c-f9crx",
+      "uid": "ddf77e6f-6d7f-4517-91b2-35ca7c0a85ae",
+      "node": "node4"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "k8s-credential-provider-76967f66b6-zlknr",
+      "uid": "95a8b28d-1f43-4d30-8d55-ad301cdc9048",
+      "node": "node3"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "postgres-0",
+      "uid": "71c7b473-96e5-481f-8843-0b65c7163b8e",
+      "node": "node1"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "rustfs-56fcb6f968-jzwbb",
+      "uid": "d7c194b7-051d-4f2e-892e-d94f54180978",
+      "node": "node1"
+    },
+    {
+      "namespace": "ax-system",
+      "name": "ax-postgres-0",
+      "uid": "f7d4cf60-9016-4387-aa68-8c77c0c64977",
+      "node": "node1"
+    },
+    {
+      "namespace": "ax-system",
+      "name": "ax-server-5c7d6ddff5-5b479",
+      "uid": "a5819809-e7aa-4d6b-bdc0-c85cb52aeef6",
+      "node": "node3"
+    }
+  ],
+  "after": [
+    {
+      "namespace": "ate-system",
+      "name": "ate-api-server-57b5b74fdd-2qj7p",
+      "uid": "66b64c85-ce31-4c6e-92bf-5d48781f4818",
+      "node": "node5"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "ate-controller-5ff7d7c685-mhzkz",
+      "uid": "02d507bb-3ea9-43ca-a83e-591aa364b2e3",
+      "node": "node3"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "ate-idp-server-5dc6b9d7c4-xr6vx",
+      "uid": "6b2d3627-37fa-4e56-81fb-84ae1266b535",
+      "node": "node5"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "atenet-egress-747cdd5b49-g929w",
+      "uid": "a62e9eac-65c9-425c-8252-39ca4cbbf841",
+      "node": "node2"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "atenet-router-5f7b55786c-f9crx",
+      "uid": "ddf77e6f-6d7f-4517-91b2-35ca7c0a85ae",
+      "node": "node4"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "k8s-credential-provider-76967f66b6-zlknr",
+      "uid": "95a8b28d-1f43-4d30-8d55-ad301cdc9048",
+      "node": "node3"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "postgres-0",
+      "uid": "71c7b473-96e5-481f-8843-0b65c7163b8e",
+      "node": "node1"
+    },
+    {
+      "namespace": "ate-system",
+      "name": "rustfs-56fcb6f968-jzwbb",
+      "uid": "d7c194b7-051d-4f2e-892e-d94f54180978",
+      "node": "node1"
+    },
+    {
+      "namespace": "ax-system",
+      "name": "ax-postgres-0",
+      "uid": "f7d4cf60-9016-4387-aa68-8c77c0c64977",
+      "node": "node1"
+    },
+    {
+      "namespace": "ax-system",
+      "name": "ax-server-5c7d6ddff5-5b479",
+      "uid": "a5819809-e7aa-4d6b-bdc0-c85cb52aeef6",
+      "node": "node3"
+    }
+  ]
+}

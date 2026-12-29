@@ -21,7 +21,7 @@
 | [SOCK，USENIX ATC 2018](https://www.usenix.org/system/files/conference/atc18/atc18-oakes.pdf) | 优化容器创建路径，并用预导入依赖的 zygote 派生新隔离执行环境。 | 导入缓存、镜像缓存、新实例创建应分别计时；warm Python 进程不能称为 zygote 克隆。 |
 | [Kubernetes Agent Sandbox 官方说明](https://raw.githubusercontent.com/kubernetes-sigs/agent-sandbox/main/README.md) | Sandbox/Template/Claim/WarmPool 管理；底层隔离委托给 RuntimeClass 对应运行时。 | 这是另一套编排器，不能视作 AX 已支持 WarmPool 或安全重置；不要在 E1 中替换运行时。 |
 
-冻结 AX 源码已经具有 Create/Suspend/Resume/Delete Task 入口，见 `agent-executor/vendor/ax-rc/internal/server/server.go`。需要进一步实测 Workspace 和快照具体保留哪些状态。`placement-helper` 选择 ROOTFS fidelity；不能据此承诺 Python 内存快照或跨任务克隆。尚未完成跨任务可信克隆和权限重新绑定验收；任意代码、用户可写依赖层或跨安全域任务默认新建独立环境。
+冻结 AX 源码具有 Create/Suspend/Resume/Delete Task 入口，见 `agent-executor/vendor/ax-rc/internal/server/server.go`。E2现已实测可信ROOTFS Workspace克隆、Task UID隔离及setup Gateway不继承，见[完整记录](../evidence/2026-12-28-e2-lifecycle/README.md)。这些能力不等于Python内存快照、任意脏任务安全恢复或完整权限重绑定；任意代码、用户可写依赖完整性未知或跨安全域任务仍默认新建独立环境。
 
 ## 数据位置与 ACN
 
@@ -34,6 +34,8 @@
 [Mini-Dev 官方 README](https://raw.githubusercontent.com/bird-bench/mini_dev/main/README.md) 同时描述原始 500 题/11 库、后续 V2 和 2026 更新；版本不能混用。README 的 V2 总数与分项相加也不能直接作为实际数据计数，应在锁定版本下载后逐文件清点。官方推荐 Hugging Face 为规范数据来源，提供 SQLite/MySQL/PostgreSQL split 和 EX 评测入口。
 
 准备阶段应冻结数据 revision、文件 SHA、数据库清单、题目数和难度字段覆盖率，再运行只读执行核查。README 许可证标为 CC BY-SA 4.0；数据库上游许可仍需逐项检查。E1 使用合成销售数据，与 BIRD 无关。未获得模型测试授权前，不运行仓库中调用 API 的示例脚本。
+
+本轮已完成上述离线准备，锁定Mini-Dev1024：三方言各500题/11库，实际难度8/32/460；13题SQLite执行smoke通过，PG14.12转储仅校验未恢复。七路由接口以合成参数验证，未训练。详见[准备代码与边界](../research/README.md)。
 
 ## 首选研究问题
 

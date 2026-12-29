@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "cells": 16,
+  "n_per_cell": 1,
+  "paid_model_calls": 0,
+  "independent_result_arithmetic": true,
+  "identical_raw_sql_result_sha256_across_schemes": {
+    "aggregate": "e20f55dc5437f399569d73c0c3631f92e586220da6fdfaef7317bac1e1f678f4",
+    "row_analysis": "6bceb884c04b69e68d02a96002c35611cee61a3f4f70ff7e28830a348047b87e"
+  },
+  "database_write_create_and_timeout_checks": true,
+  "independent_actor_ids": true,
+  "database_private_files_removed": true,
+  "private_netem_restored": true,
+  "limitations": [
+    "One observation per cell; descriptive functionality/performance pilot only.",
+    "Agent/Tool and database paths traverse shared egress/relay; same host is not direct DB loopback.",
+    "execute_and_transfer_ms combines server execution and buffered transfer; fetch_materialize_ms is client row conversion.",
+    "JSON representation sizes are not PostgreSQL wire bytes; physical NIC counters include background/control.",
+    "Intermediate Tool RPC byte fields are deterministic source-protocol reserializations of observed replies, including measurement metadata, not packet captures.",
+    "Kubelet database CPU/memory snapshots cover full four-cell blocks, including idle/calibration, and may be coarse.",
+    "Single fixed-order observations do not isolate cache, time trend, same-host resource contention or per-sandbox CPU throttling.",
+    "Startup/dependency preparation is separately recorded, not included in ready Agent business latency."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "branch_count": 4,
+  "agent_count": 11,
+  "nodes": [
+    {
+      "id": "Coordinator",
+      "role": "Coordinator",
+      "illustrative_work_ms": 10
+    },
+    {
+      "id": "SQL_1",
+      "role": "SQL",
+      "illustrative_work_ms": 25
+    },
+    {
+      "id": "Analysis_1",
+      "role": "Analysis",
+      "illustrative_work_ms": 30
+    },
+    {
+      "id": "SQL_2",
+      "role": "SQL",
+      "illustrative_work_ms": 25
+    },
+    {
+      "id": "Analysis_2",
+      "role": "Analysis",
+      "illustrative_work_ms": 30
+    },
+    {
+      "id": "SQL_3",
+      "role": "SQL",
+      "illustrative_work_ms": 25
+    },
+    {
+      "id": "Analysis_3",
+      "role": "Analysis",
+      "illustrative_work_ms": 30
+    },
+    {
+      "id": "SQL_4",
+      "role": "SQL",
+      "illustrative_work_ms": 25
+    },
+    {
+      "id": "Analysis_4",
+      "role": "Analysis",
+      "illustrative_work_ms": 30
+    },
+    {
+      "id": "Report",
+      "role": "Report",
+      "illustrative_work_ms": 15
+    },
+    {
+      "id": "Quality",
+      "role": "Quality",
+      "illustrative_work_ms": 20
+    }
+  ],
+  "edges": [
+    {
+      "source": "Coordinator",
+      "target": "SQL_1",
+      "bytes": 256
+    },
+    {
+      "source": "SQL_1",
+      "target": "Analysis_1",
+      "bytes": 12000
+    },
+    {
+      "source": "Analysis_1",
+      "target": "Report",
+      "bytes": 512
+    },
+    {
+      "source": "Coordinator",
+      "target": "SQL_2",
+      "bytes": 256
+    },
+    {
+      "source": "SQL_2",
+      "target": "Analysis_2",
+      "bytes": 16000
+    },
+    {
+      "source": "Analysis_2",
+      "target": "Report",
+      "bytes": 512
+    },
+    {
+      "source": "Coordinator",
+      "target": "SQL_3",
+      "bytes": 256
+    },
+    {
+      "source": "SQL_3",
+      "target": "Analysis_3",
+      "bytes": 20000
+    },
+    {
+      "source": "Analysis_3",
+      "target": "Report",
+      "bytes": 512
+    },
+    {
+      "source": "Coordinator",
+      "target": "SQL_4",
+      "bytes": 256
+    },
+    {
+      "source": "SQL_4",
+      "target": "Analysis_4",
+      "bytes": 24000
+    },
+    {
+      "source": "Analysis_4",
+      "target": "Report",
+      "bytes": 512
+    },
+    {
+      "source": "Report",
+      "target": "Quality",
+      "bytes": 512
+    }
+  ],
+  "execution_allowed": false,
+  "actual_model_calls": 0,
+  "scope": "offline DAG only; no runtime resource allocation"
+}

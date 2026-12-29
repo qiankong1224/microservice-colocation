@@ -1,0 +1,77 @@
+{
+  "hf_revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+  "github_revision": "1c49a375e76c471e218564da3f4617513d33e371",
+  "license": "cc-by-sa-4.0",
+  "files": {
+    "hf/README.md": {
+      "url": "https://huggingface.co/datasets/birdsql/bird_mini_dev/raw/5b256b5a9c17478f06ed6912612e9a14d17065c8/README.md",
+      "bytes": 6442,
+      "sha256": "ca606afa71af7ed78b6cb72dccb9108d28ff8e3eaefc521cec044337b5e2d639"
+    },
+    "hf/manifest.json": {
+      "url": "https://huggingface.co/datasets/birdsql/bird_mini_dev/raw/5b256b5a9c17478f06ed6912612e9a14d17065c8/data/manifest.json",
+      "bytes": 2195,
+      "sha256": "66ddb0e39e4ee6a443abff8e8f915674ec1602a36e9f1c763f4750414bcf4611"
+    },
+    "hf/schemas/sqlite.json": {
+      "url": "https://huggingface.co/datasets/birdsql/bird_mini_dev/raw/5b256b5a9c17478f06ed6912612e9a14d17065c8/baseline_inference/schemas/sqlite.json",
+      "bytes": 77936,
+      "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b"
+    },
+    "hf/schemas/postgresql.json": {
+      "url": "https://huggingface.co/datasets/birdsql/bird_mini_dev/raw/5b256b5a9c17478f06ed6912612e9a14d17065c8/baseline_inference/schemas/postgresql.json",
+      "bytes": 79957,
+      "sha256": "32b57c6e29601c6b6da629f38472c63b057279a14c4bb2678a20d4663a1d0799"
+    },
+    "hf/data/mini_dev_sqlite.jsonl": {
+      "url": "https://huggingface.co/datasets/birdsql/bird_mini_dev/raw/5b256b5a9c17478f06ed6912612e9a14d17065c8/data/mini_dev_sqlite.jsonl",
+      "bytes": 471159,
+      "sha256": "926af2a0d1b47e5d0d15a7aa8a34d4721007f4550a881555b6a89496b54a2606"
+    },
+    "hf/data/mini_dev_postgresql.jsonl": {
+      "url": "https://huggingface.co/datasets/birdsql/bird_mini_dev/raw/5b256b5a9c17478f06ed6912612e9a14d17065c8/data/mini_dev_postgresql.jsonl",
+      "bytes": 524715,
+      "sha256": "ff8b561724d8e643bc906434e9e612cc43a782a385764f1c288ffe82c73cbc2c"
+    },
+    "hf/schemas/mysql.json": {
+      "url": "https://huggingface.co/datasets/birdsql/bird_mini_dev/raw/5b256b5a9c17478f06ed6912612e9a14d17065c8/baseline_inference/schemas/mysql.json",
+      "bytes": 76862,
+      "sha256": "5b02cc1dcef5d505687ed5e02964fe6c7708aa755e9abc70a17a1243f858e0ce"
+    },
+    "github/evaluation/evaluation_ex.py": {
+      "url": "https://raw.githubusercontent.com/bird-bench/mini_dev/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_ex.py",
+      "bytes": 4779,
+      "sha256": "da1bbcd4530be83692d7c650c814ea9704bb710d0c953eb75d02ccb38233cf89"
+    },
+    "github/README.md": {
+      "url": "https://raw.githubusercontent.com/bird-bench/mini_dev/1c49a375e76c471e218564da3f4617513d33e371/README.md",
+      "bytes": 20074,
+      "sha256": "29a66ebe19085aceaa94beb49b05f03e09eb09784b409078b8615e8500fa869e"
+    },
+    "hf/data/mini_dev_mysql.jsonl": {
+      "url": "https://huggingface.co/datasets/birdsql/bird_mini_dev/raw/5b256b5a9c17478f06ed6912612e9a14d17065c8/data/mini_dev_mysql.jsonl",
+      "bytes": 474422,
+      "sha256": "4012f6afbcbe12733e64ac563192ff80d87a2664d55f41fe55a3bc71e15cfdc6"
+    },
+    "github/evaluation/evaluation_utils.py": {
+      "url": "https://raw.githubusercontent.com/bird-bench/mini_dev/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_utils.py",
+      "bytes": 4314,
+      "sha256": "f6943d249caac5aeaef9bce21d43dbf29dcef85a0c965a76df032a9542f308bf"
+    },
+    "github/evaluation/evaluation_f1.py": {
+      "url": "https://raw.githubusercontent.com/bird-bench/mini_dev/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_f1.py",
+      "bytes": 7829,
+      "sha256": "ba2700ee09b0c34d7e203788544757e6e6d6c99c0425bb92b3daa3927eee29bf"
+    },
+    "github/evaluation/run_evaluation.sh": {
+      "url": "https://raw.githubusercontent.com/bird-bench/mini_dev/1c49a375e76c471e218564da3f4617513d33e371/evaluation/run_evaluation.sh",
+      "bytes": 2700,
+      "sha256": "22e9f3e0254cf92895c40b08e08f52c846be76a8b22479f413f9ff3714c1ee87"
+    },
+    "github/evaluation/evaluation_ves.py": {
+      "url": "https://raw.githubusercontent.com/bird-bench/mini_dev/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_ves.py",
+      "bytes": 7535,
+      "sha256": "c23d606c002fd9eb75c17ce3cbabdc26d0a791b8291615a75cbf5e9c98ae67df"
+    }
+  }
+}

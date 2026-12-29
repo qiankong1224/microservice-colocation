@@ -1,0 +1,20 @@
+{
+  "toolchain": "go1.27.4 linux/amd64",
+  "network": "GOPROXY=off GOSUMDB=off",
+  "packages": [
+    {
+      "path": "cloudlab/agent-executor",
+      "command": "go test -mod=readonly -count=1 ./...",
+      "exit_code": 0,
+      "result": "ok github.com/google/ax/cloudlabbootstrap 0.004s",
+      "tests": 3
+    },
+    {
+      "path": "cloudlab/agent-executor/placement-helper",
+      "command": "go test -mod=readonly -count=1 ./...",
+      "exit_code": 0,
+      "result": "ok github.com/google/ax/cloudlabplacement 0.004s",
+      "tests": 3
+    }
+  ]
+}
